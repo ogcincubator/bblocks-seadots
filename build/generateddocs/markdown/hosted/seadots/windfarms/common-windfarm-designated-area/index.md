@@ -18,18 +18,20 @@ The property set extends the EMODnet Human Activities windfarm attributes with t
 | Group | Properties | Sources |
 |---|---|---|
 | EMODnet core | `name`, `country`, `n_turbines`, `power_mw`, `status`, `type_inst`, `year`, `updateyear`, `dist_coast`, `area_sqkm`, `notes` | EMODnet, OSM, NVE, PL |
-| Status and time | `status_detail`, `status_as_of`, `year_semantics`, `year_is_assumed`, `operational_date`, `offshore` | OSM, NVE, PL |
+| Status and time | `status_detail`, `status_as_of`, `year_semantics`, `year_is_assumed`, `operational_date`, `valid_from`, `offshore` | OSM, NVE, PL |
 | Organisations | `operator` (array), `owner`, `developer` | OSM, NVE, PL |
 | Licensing and administration | `licence_status`, `licensing_case`, `admin_units`, `electricity_price_area`, `mean_annual_production_gwh` | NVE |
-| Provenance | `source_type` (`osm` \| `emodnet` \| `national`), `source_dataset`, `source_reference`, `source_record_id`, `source_snapshot_date`, `last_updated` | all |
-| Location provenance | `location_status`, `location_method`, `location_reference`, `same_as` | all |
+| Provenance | `source_type` (`osm` \| `emodnet` \| `national`), `source_dataset`, `source_reference`, `source_record_id`, `source_snapshot_date`, `last_updated`, `update_date`, `metadata_record` | all |
+| Location provenance | `location_status`, `location_method`, `location_reference`, `positional_accuracy_m`, `same_as` | all |
 
 `status` uses the EMODnet vocabulary (`Planned`, `Approved`, `Construction`, `Production`, `Dismantled`), and the source wording is kept in `status_detail`. `licence_status` is the licensing authority's wording and is kept separate from the operational status. Geometry is a Polygon or MultiPolygon for a designated area, a Point when the source only publishes a location (EMODnet), or `null` when no geometry is available. In the `null` case `location_status` is `unmatched` and `location_method` says why.
 
 Every feature is one source record. Records of the same wind farm from different sources are not merged. Instead they are linked with `same_as`, so conflicting values stay visible. For example, OSM tags Baltic Power as an operating plant (`power=plant`), while EMODnet reports it as under construction with 1,140 MW against OSM's 1,200 MW.
 
+`last_updated` is a date-time and `update_date` is a date, for sources that only give the day. Both map to `dcterms:modified` with the matching datatype. `metadata_record` links the wind farm to its catalogue record with `foaf:isPrimaryTopicOf`, as in GeoDCAT-AP. `valid_from` follows the INSPIRE `validFrom` lifecycle attribute.
+
 Not carried over from the source blocks:
-- `nve_turbine_details`, which is device-level and belongs in the turbine block;
+- `nve_turbine_details`, which describes turbines and belongs in the turbine block;
 - `shape_leng` and `shape_area`, which are GIS artefacts of the EMODnet service;
 - the record-matching scores from the Polish block (`MatchCandidate`). The block-specific `location_emodnet_ids` becomes the general `same_as`.
 
@@ -41,6 +43,10 @@ The example FeatureCollection has 12 records:
 - **EMODnet** (WFS `emodnet:windfarms`, retrieved 2026-11-04): the five records for the same farms, matched by name.
 - **NVE**: the Smøla onshore record from [emodnet-compliant-windfarm-no](../emodnet-compliant-windfarm-no/).
 - **Polish national pipeline**: the illustrative record from [emodnet-compliant-windfarm-pl](../emodnet-compliant-windfarm-pl/).
+
+Both examples from [emodnet-compliant-windfarm-no](../emodnet-compliant-windfarm-no/) are also given on their own:
+- `nve-smola-windfarm-area.json`: Smøla;
+- `north-sea-demo-windfarm-area.json`: the illustrative North Sea demonstrator, with its fields renamed to this model's properties (see `examples.yaml`).
 
 ## Semantics
 
@@ -141,9 +147,14 @@ The Baltic Power wind farm area converted from [OSM relation 21402440](https://w
     "same_as": [
       "https://www.openstreetmap.org/way/1532855580",
       "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.268"
-    ]
+    ],
+    "valid_from": null,
+    "update_date": null,
+    "metadata_record": null,
+    "positional_accuracy_m": null
   }
 }
+
 ```
 
 #### jsonld
@@ -235,7 +246,11 @@ The Baltic Power wind farm area converted from [OSM relation 21402440](https://w
     "same_as": [
       "https://www.openstreetmap.org/way/1532855580",
       "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.268"
-    ]
+    ],
+    "valid_from": null,
+    "update_date": null,
+    "metadata_record": null,
+    "positional_accuracy_m": null
   }
 }
 ```
@@ -245,7 +260,7 @@ The Baltic Power wind farm area converted from [OSM relation 21402440](https://w
 @prefix : <https://w3id.org/ogc/hosted/seadots/emodnet/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix owf: <https://w3id.org/ogc/hosted/seadots/windfarm#> .
+@prefix owf: <https://w3id.org/ogc/hosted/seadots/windfarm/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -369,7 +384,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "same_as": [
           "https://www.openstreetmap.org/way/1532855580",
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.268"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -695,7 +714,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "same_as": [
           "https://www.openstreetmap.org/way/1560193205",
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.270"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -947,7 +970,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.272"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1050,7 +1077,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
           "https://www.openstreetmap.org/way/1560146691",
           "https://www.openstreetmap.org/way/1560132096",
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.275"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1097,7 +1128,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.276"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1147,7 +1182,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21402440"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1197,7 +1236,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21410256"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1247,7 +1290,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/way/1560193204"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1297,7 +1344,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21409513"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1347,7 +1398,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21409512"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1392,7 +1447,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_status": "unmatched",
         "location_method": "geometry not taken from the NVE facility page",
         "location_reference": null,
-        "same_as": null
+        "same_as": null,
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1434,7 +1493,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_status": "unmatched",
         "location_method": null,
         "location_reference": null,
-        "same_as": null
+        "same_as": null,
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     }
   ]
@@ -1534,7 +1597,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "same_as": [
           "https://www.openstreetmap.org/way/1532855580",
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.268"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -1860,7 +1927,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "same_as": [
           "https://www.openstreetmap.org/way/1560193205",
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.270"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2112,7 +2183,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.272"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2215,7 +2290,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
           "https://www.openstreetmap.org/way/1560146691",
           "https://www.openstreetmap.org/way/1560132096",
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.275"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2262,7 +2341,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://ows.emodnet-humanactivities.eu/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=emodnet:windfarms&featureID=windfarms.276"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2312,7 +2395,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21402440"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2362,7 +2449,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21410256"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2412,7 +2503,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/way/1560193204"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2462,7 +2557,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21409513"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2512,7 +2611,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_reference": null,
         "same_as": [
           "https://www.openstreetmap.org/relation/21409512"
-        ]
+        ],
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2557,7 +2660,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_status": "unmatched",
         "location_method": "geometry not taken from the NVE facility page",
         "location_reference": null,
-        "same_as": null
+        "same_as": null,
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     },
     {
@@ -2599,7 +2706,11 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
         "location_status": "unmatched",
         "location_method": null,
         "location_reference": null,
-        "same_as": null
+        "same_as": null,
+        "valid_from": null,
+        "update_date": null,
+        "metadata_record": null,
+        "positional_accuracy_m": null
       }
     }
   ]
@@ -2611,7 +2722,7 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
 @prefix : <https://w3id.org/ogc/hosted/seadots/emodnet/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix owf: <https://w3id.org/ogc/hosted/seadots/windfarm#> .
+@prefix owf: <https://w3id.org/ogc/hosted/seadots/windfarm/> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -2887,6 +2998,352 @@ FeatureCollection with one feature per source record: five Polish Baltic wind fa
 
 ```
 
+
+### NVE Smøla wind farm (Norwegian register)
+The onshore Smøla wind farm from the [emodnet-compliant-windfarm-no](../emodnet-compliant-windfarm-no/) block, in this model. Counties and municipalities become `admin_units`, and licensing and production data keep their own properties. NVE's turbine details are left out, because turbines are modelled in the turbine block. NVE gives no geometry on the facility page, so geometry is null.
+
+#### json
+```json
+{
+  "type": "Feature",
+  "id": "https://www.nve.no/energi/energisystem/vindkraft-paa-land/data-for-utbygde-vindkraftverk-i-norge/vindkraftverk-sider/vindkraftverk/?id=9591",
+  "geometry": null,
+  "properties": {
+    "name": "Smøla",
+    "country": "Norway",
+    "n_turbines": 66,
+    "power_mw": 145.8,
+    "status": "Production",
+    "status_detail": null,
+    "status_as_of": null,
+    "type_inst": null,
+    "offshore": false,
+    "year": "2005",
+    "year_semantics": "year of entry into operation",
+    "year_is_assumed": null,
+    "updateyear": null,
+    "operational_date": "2005-11-21",
+    "dist_coast": null,
+    "area_sqkm": null,
+    "operator": null,
+    "owner": "SMØLA VIND 2 AS",
+    "developer": null,
+    "licence_status": "Konsesjon gitt",
+    "licensing_case": "https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?id=3&type=A",
+    "admin_units": [
+      "Møre og Romsdal",
+      "Smøla"
+    ],
+    "electricity_price_area": "NO 3",
+    "mean_annual_production_gwh": 316.9,
+    "notes": "NVE onshore wind power plant example. Geometry is null here because this worked example uses the facility detail page; obtain the facility geometry from the NVE GIS distribution for mapping.",
+    "source_type": "national",
+    "source_dataset": "NVE wind power plants (vindkraftverk)",
+    "source_reference": "https://www.nve.no/energi/energisystem/vindkraft-paa-land/data-for-utbygde-vindkraftverk-i-norge/vindkraftverk-sider/vindkraftverk/?id=9591",
+    "source_record_id": "9591",
+    "source_snapshot_date": null,
+    "last_updated": null,
+    "location_status": "unmatched",
+    "location_method": "geometry not taken from the NVE facility page",
+    "location_reference": null,
+    "same_as": null,
+    "valid_from": null,
+    "update_date": null,
+    "metadata_record": null,
+    "positional_accuracy_m": null
+  }
+}
+
+```
+
+#### jsonld
+```jsonld
+{
+  "@context": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/windfarms/common-windfarm-designated-area/context.jsonld",
+  "type": "Feature",
+  "id": "https://www.nve.no/energi/energisystem/vindkraft-paa-land/data-for-utbygde-vindkraftverk-i-norge/vindkraftverk-sider/vindkraftverk/?id=9591",
+  "geometry": null,
+  "properties": {
+    "name": "Sm\u00f8la",
+    "country": "Norway",
+    "n_turbines": 66,
+    "power_mw": 145.8,
+    "status": "Production",
+    "status_detail": null,
+    "status_as_of": null,
+    "type_inst": null,
+    "offshore": false,
+    "year": "2005",
+    "year_semantics": "year of entry into operation",
+    "year_is_assumed": null,
+    "updateyear": null,
+    "operational_date": "2005-11-21",
+    "dist_coast": null,
+    "area_sqkm": null,
+    "operator": null,
+    "owner": "SM\u00d8LA VIND 2 AS",
+    "developer": null,
+    "licence_status": "Konsesjon gitt",
+    "licensing_case": "https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?id=3&type=A",
+    "admin_units": [
+      "M\u00f8re og Romsdal",
+      "Sm\u00f8la"
+    ],
+    "electricity_price_area": "NO 3",
+    "mean_annual_production_gwh": 316.9,
+    "notes": "NVE onshore wind power plant example. Geometry is null here because this worked example uses the facility detail page; obtain the facility geometry from the NVE GIS distribution for mapping.",
+    "source_type": "national",
+    "source_dataset": "NVE wind power plants (vindkraftverk)",
+    "source_reference": "https://www.nve.no/energi/energisystem/vindkraft-paa-land/data-for-utbygde-vindkraftverk-i-norge/vindkraftverk-sider/vindkraftverk/?id=9591",
+    "source_record_id": "9591",
+    "source_snapshot_date": null,
+    "last_updated": null,
+    "location_status": "unmatched",
+    "location_method": "geometry not taken from the NVE facility page",
+    "location_reference": null,
+    "same_as": null,
+    "valid_from": null,
+    "update_date": null,
+    "metadata_record": null,
+    "positional_accuracy_m": null
+  }
+}
+```
+
+#### ttl
+```ttl
+@prefix : <https://w3id.org/ogc/hosted/seadots/emodnet/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix owf: <https://w3id.org/ogc/hosted/seadots/windfarm/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://www.nve.no/energi/energisystem/vindkraft-paa-land/data-for-utbygde-vindkraftverk-i-norge/vindkraftverk-sider/vindkraftverk/?id=9591> a geojson:Feature ;
+    dcterms:description "NVE onshore wind power plant example. Geometry is null here because this worked example uses the facility detail page; obtain the facility geometry from the NVE GIS distribution for mapping." ;
+    dcterms:identifier "9591" ;
+    dcterms:source <https://www.nve.no/energi/energisystem/vindkraft-paa-land/data-for-utbygde-vindkraftverk-i-norge/vindkraftverk-sider/vindkraftverk/?id=9591> ;
+    dcterms:title "Smøla" ;
+    owf:administrativeUnit "Møre og Romsdal",
+        "Smøla" ;
+    owf:conditionOfFacility :Production ;
+    owf:country :Norway ;
+    owf:electricityPriceArea "NO 3" ;
+    owf:licenceStatus "Konsesjon gitt" ;
+    owf:licensingCase <https://www.nve.no/konsesjon/konsesjonssaker/konsesjonssak?id=3&type=A> ;
+    owf:locationMethod "geometry not taken from the NVE facility page" ;
+    owf:locationStatus owf:LocationUnmatched ;
+    owf:meanAnnualProductionGWh 316.9 ;
+    owf:nTurbines 66 ;
+    owf:offshore false ;
+    owf:operationalDate "2005-11-21"^^xsd:date ;
+    owf:ownerName "SMØLA VIND 2 AS" ;
+    owf:powerMW 145.8 ;
+    owf:sourceDataset "NVE wind power plants (vindkraftverk)" ;
+    owf:sourceType owf:NationalSource ;
+    owf:year "2005" ;
+    owf:yearSemantics "year of entry into operation" .
+
+
+```
+
+
+### North Sea demonstrator wind farm (illustrative)
+The illustrative record from [emodnet-compliant-windfarm-no](../emodnet-compliant-windfarm-no/) with its fields renamed to this model: `identifier` → `source_record_id`, `lifecycleStatus` → `status`/`status_detail`, `turbineCount` → `n_turbines`, `installedCapacityMW` → `power_mw`, `commissioningDate` → `operational_date`, `sourceDataset` → `source_reference`, `remarks` → `notes`, and `country` "NL" → "Netherlands" (NL is that concept's INSPIRE CountryCode notation). `validFrom`, `updateDate`, `metadataRecord` and `positionalAccuracyM` map to `valid_from`, `update_date`, `metadata_record` and `positional_accuracy_m`. All URLs and values are placeholders from the source example.
+
+#### json
+```json
+{
+  "type": "Feature",
+  "id": "https://example.org/wind-farms/north-sea-demo-01",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          4.9,
+          54.2
+        ],
+        [
+          4.98,
+          54.2
+        ],
+        [
+          4.98,
+          54.26
+        ],
+        [
+          4.9,
+          54.26
+        ],
+        [
+          4.9,
+          54.2
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "name": "North Sea Demonstrator Offshore Wind Farm",
+    "country": "Netherlands",
+    "n_turbines": 24,
+    "power_mw": 288,
+    "status": "Production",
+    "status_detail": "operational",
+    "status_as_of": null,
+    "type_inst": null,
+    "offshore": null,
+    "year": null,
+    "year_semantics": null,
+    "year_is_assumed": null,
+    "updateyear": "2026",
+    "operational_date": "2025-01-01",
+    "dist_coast": null,
+    "area_sqkm": null,
+    "operator": [
+      "Example Offshore Energy B.V."
+    ],
+    "owner": null,
+    "developer": null,
+    "licence_status": null,
+    "licensing_case": null,
+    "admin_units": null,
+    "electricity_price_area": null,
+    "mean_annual_production_gwh": null,
+    "notes": "Illustrative record; replace all example URLs and values with the authoritative provider data and metadata record before publication.",
+    "source_type": "national",
+    "source_dataset": null,
+    "source_reference": "https://example.org/datasets/north-sea-demo-wind-farm.geojson",
+    "source_record_id": "NS-DEMO-01",
+    "source_snapshot_date": null,
+    "last_updated": null,
+    "location_status": "source-provided",
+    "location_method": "polygon supplied with the source record",
+    "location_reference": null,
+    "same_as": null,
+    "valid_from": "2025-01-01",
+    "update_date": "2026-07-01",
+    "metadata_record": "https://example.org/metadata/north-sea-demo-wind-farm",
+    "positional_accuracy_m": 10
+  }
+}
+
+```
+
+#### jsonld
+```jsonld
+{
+  "@context": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/windfarms/common-windfarm-designated-area/context.jsonld",
+  "type": "Feature",
+  "id": "https://example.org/wind-farms/north-sea-demo-01",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          4.9,
+          54.2
+        ],
+        [
+          4.98,
+          54.2
+        ],
+        [
+          4.98,
+          54.26
+        ],
+        [
+          4.9,
+          54.26
+        ],
+        [
+          4.9,
+          54.2
+        ]
+      ]
+    ]
+  },
+  "properties": {
+    "name": "North Sea Demonstrator Offshore Wind Farm",
+    "country": "Netherlands",
+    "n_turbines": 24,
+    "power_mw": 288,
+    "status": "Production",
+    "status_detail": "operational",
+    "status_as_of": null,
+    "type_inst": null,
+    "offshore": null,
+    "year": null,
+    "year_semantics": null,
+    "year_is_assumed": null,
+    "updateyear": "2026",
+    "operational_date": "2025-01-01",
+    "dist_coast": null,
+    "area_sqkm": null,
+    "operator": [
+      "Example Offshore Energy B.V."
+    ],
+    "owner": null,
+    "developer": null,
+    "licence_status": null,
+    "licensing_case": null,
+    "admin_units": null,
+    "electricity_price_area": null,
+    "mean_annual_production_gwh": null,
+    "notes": "Illustrative record; replace all example URLs and values with the authoritative provider data and metadata record before publication.",
+    "source_type": "national",
+    "source_dataset": null,
+    "source_reference": "https://example.org/datasets/north-sea-demo-wind-farm.geojson",
+    "source_record_id": "NS-DEMO-01",
+    "source_snapshot_date": null,
+    "last_updated": null,
+    "location_status": "source-provided",
+    "location_method": "polygon supplied with the source record",
+    "location_reference": null,
+    "same_as": null,
+    "valid_from": "2025-01-01",
+    "update_date": "2026-07-01",
+    "metadata_record": "https://example.org/metadata/north-sea-demo-wind-farm",
+    "positional_accuracy_m": 10
+  }
+}
+```
+
+#### ttl
+```ttl
+@prefix : <https://w3id.org/ogc/hosted/seadots/emodnet/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix owf: <https://w3id.org/ogc/hosted/seadots/windfarm/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://example.org/wind-farms/north-sea-demo-01> a geojson:Feature ;
+    dcterms:description "Illustrative record; replace all example URLs and values with the authoritative provider data and metadata record before publication." ;
+    dcterms:identifier "NS-DEMO-01" ;
+    dcterms:modified "2026-07-01"^^xsd:date ;
+    dcterms:source <https://example.org/datasets/north-sea-demo-wind-farm.geojson> ;
+    dcterms:title "North Sea Demonstrator Offshore Wind Farm" ;
+    foaf:isPrimaryTopicOf <https://example.org/metadata/north-sea-demo-wind-farm> ;
+    geojson:geometry [ a geojson:Polygon ;
+            geojson:coordinates ( ( ( 4.9e+00 5.42e+01 ) ( 4.98e+00 5.42e+01 ) ( 4.98e+00 5.426e+01 ) ( 4.9e+00 5.426e+01 ) ( 4.9e+00 5.42e+01 ) ) ) ] ;
+    owf:conditionOfFacility :Production ;
+    owf:country :Netherlands ;
+    owf:locationMethod "polygon supplied with the source record" ;
+    owf:locationStatus owf:LocationSourceProvided ;
+    owf:nTurbines 24 ;
+    owf:operationalDate "2025-01-01"^^xsd:date ;
+    owf:operatorName "Example Offshore Energy B.V." ;
+    owf:positionalAccuracyM 10.0 ;
+    owf:powerMW 288.0 ;
+    owf:sourceType owf:NationalSource ;
+    owf:statusDetail "operational" ;
+    owf:updateYear "2026" ;
+    owf:validFrom "2025-01-01"^^xsd:date .
+
+
+```
+
 ## Schema
 
 ```yaml
@@ -2970,7 +3427,7 @@ $defs:
               $ref: '#/$defs/nullableString'
               description: Country name, as used by EMODnet (e.g. "Poland"); null
                 when the source does not state it.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#country
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/country
               x-jsonld-type: '@vocab'
               x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/emodnet/
             n_turbines:
@@ -2980,7 +3437,7 @@ $defs:
               minimum: 0
               description: Number of turbines in the wind farm (a count, not the devices
                 themselves).
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#nTurbines
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/nTurbines
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#integer
             power_mw:
               type:
@@ -2988,7 +3445,7 @@ $defs:
               - 'null'
               minimum: 0
               description: Installed or planned capacity of the wind farm in MW.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#powerMW
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/powerMW
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#decimal
             status:
               enum:
@@ -2999,61 +3456,70 @@ $defs:
               - Dismantled
               - null
               description: Project status using the EMODnet status vocabulary.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#conditionOfFacility
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/conditionOfFacility
               x-jsonld-type: '@vocab'
             status_detail:
               $ref: '#/$defs/nullableString'
               description: Status wording or tag as given by the source, before normalisation.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#statusDetail
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/statusDetail
             status_as_of:
               type:
               - string
               - 'null'
               format: date
               description: Date on which the status was reported.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#statusAsOf
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/statusAsOf
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#date
             type_inst:
               $ref: '#/$defs/nullableString'
               description: Foundation / installation type as published by EMODnet
                 (e.g. Grounded, Floating).
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#installationType
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/installationType
             offshore:
               type:
               - boolean
               - 'null'
               description: Whether the wind farm is offshore.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#offshore
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/offshore
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#boolean
             year:
               $ref: '#/$defs/nullableString'
               description: Year associated with the project; see year_semantics for
                 its meaning.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#year
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/year
             year_semantics:
               $ref: '#/$defs/nullableString'
               description: What the year represents, e.g. reported project year or
                 planned start of operation.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#yearSemantics
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/yearSemantics
             year_is_assumed:
               type:
               - boolean
               - 'null'
               description: True when the year is an estimate rather than an explicit
                 source statement.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#yearIsAssumed
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/yearIsAssumed
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#boolean
             updateyear:
               $ref: '#/$defs/nullableString'
               description: Year the source record was last updated (EMODnet updateyear).
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#updateYear
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/updateYear
             operational_date:
               type:
               - string
               - 'null'
               format: date
-              description: Date the wind farm entered operation.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#operationalDate
+              description: Date the wind farm entered operation (commissioning date).
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/operationalDate
+              x-jsonld-type: http://www.w3.org/2001/XMLSchema#date
+            valid_from:
+              type:
+              - string
+              - 'null'
+              format: date
+              description: Date from which the record describes the wind farm (INSPIRE
+                validFrom).
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/validFrom
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#date
             dist_coast:
               type:
@@ -3061,7 +3527,7 @@ $defs:
               - 'null'
               minimum: 0
               description: Distance to the coast in metres, as published by EMODnet.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#distanceToCoast
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/distanceToCoast
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#decimal
             area_sqkm:
               type:
@@ -3069,7 +3535,7 @@ $defs:
               - 'null'
               minimum: 0
               description: "Area of the designated area polygon in km\xB2."
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#areaSqKm
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/areaSqKm
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#decimal
             operator:
               type:
@@ -3079,25 +3545,25 @@ $defs:
               items:
                 type: string
               description: Operating organisation(s).
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#operatorName
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/operatorName
               x-jsonld-container: '@set'
             owner:
               $ref: '#/$defs/nullableString'
               description: Owning organisation.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#ownerName
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/ownerName
             developer:
               $ref: '#/$defs/nullableString'
               description: Developing organisation.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#developerName
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/developerName
             licence_status:
               $ref: '#/$defs/nullableString'
               description: Licensing status as worded by the licensing authority,
                 independent of the operational status.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#licenceStatus
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/licenceStatus
             licensing_case:
               $ref: '#/$defs/nullableUri'
               description: URI of the licensing case.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#licensingCase
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/licensingCase
               x-jsonld-type: '@id'
             admin_units:
               type:
@@ -3107,19 +3573,19 @@ $defs:
                 type: string
               description: Administrative units (counties, municipalities) the wind
                 farm lies in.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#administrativeUnit
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/administrativeUnit
               x-jsonld-container: '@set'
             electricity_price_area:
               $ref: '#/$defs/nullableString'
               description: Electricity price (bidding) area.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#electricityPriceArea
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/electricityPriceArea
             mean_annual_production_gwh:
               type:
               - number
               - 'null'
               minimum: 0
               description: Mean annual electrical production in GWh.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#meanAnnualProductionGWh
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/meanAnnualProductionGWh
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#decimal
             notes:
               $ref: '#/$defs/nullableString'
@@ -3130,12 +3596,12 @@ $defs:
               - emodnet
               - national
               description: Kind of source the record comes from.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#sourceType
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/sourceType
               x-jsonld-type: '@vocab'
             source_dataset:
               $ref: '#/$defs/nullableString'
               description: Name of the source dataset.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#sourceDataset
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/sourceDataset
             source_reference:
               type: string
               format: uri
@@ -3152,7 +3618,7 @@ $defs:
               - 'null'
               format: date
               description: Date the source snapshot was retrieved.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#sourceSnapshotDate
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/sourceSnapshotDate
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#date
             last_updated:
               type:
@@ -3162,6 +3628,21 @@ $defs:
               description: Time of the last edit of the source record.
               x-jsonld-id: http://purl.org/dc/terms/modified
               x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+            update_date:
+              type:
+              - string
+              - 'null'
+              format: date
+              description: Date of the last update of the source record, when the
+                source gives a date rather than a time.
+              x-jsonld-id: http://purl.org/dc/terms/modified
+              x-jsonld-type: http://www.w3.org/2001/XMLSchema#date
+            metadata_record:
+              $ref: '#/$defs/nullableUri'
+              description: URI of the catalogue (metadata) record describing the wind
+                farm data.
+              x-jsonld-id: http://xmlns.com/foaf/0.1/isPrimaryTopicOf
+              x-jsonld-type: '@id'
             location_status:
               enum:
               - source-provided
@@ -3170,17 +3651,25 @@ $defs:
               - unmatched
               description: How the geometry was obtained; unmatched when geometry
                 is null.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#locationStatus
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/locationStatus
               x-jsonld-type: '@vocab'
             location_method:
               $ref: '#/$defs/nullableString'
               description: How the geometry was obtained or why it is missing.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#locationMethod
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/locationMethod
             location_reference:
               $ref: '#/$defs/nullableUri'
               description: URI of a source supporting the location.
-              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm#locationReference
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/locationReference
               x-jsonld-type: '@id'
+            positional_accuracy_m:
+              type:
+              - number
+              - 'null'
+              minimum: 0
+              description: Absolute positional accuracy of the geometry in metres.
+              x-jsonld-id: https://w3id.org/ogc/hosted/seadots/windfarm/positionalAccuracyM
+              x-jsonld-type: http://www.w3.org/2001/XMLSchema#decimal
             same_as:
               type:
               - array
@@ -3204,26 +3693,27 @@ x-jsonld-extra-terms:
   coordinates:
     x-jsonld-id: https://purl.org/geojson/vocab#coordinates
     x-jsonld-container: '@list'
-  WindfarmArea: https://w3id.org/ogc/hosted/seadots/windfarm#WindfarmArea
-  osm: https://w3id.org/ogc/hosted/seadots/windfarm#OpenStreetMapSource
-  emodnet: https://w3id.org/ogc/hosted/seadots/windfarm#EmodnetSource
-  national: https://w3id.org/ogc/hosted/seadots/windfarm#NationalSource
-  source-provided: https://w3id.org/ogc/hosted/seadots/windfarm#LocationSourceProvided
-  mapped: https://w3id.org/ogc/hosted/seadots/windfarm#LocationMapped
-  anticipated: https://w3id.org/ogc/hosted/seadots/windfarm#LocationAnticipated
-  unmatched: https://w3id.org/ogc/hosted/seadots/windfarm#LocationUnmatched
+  WindfarmArea: https://w3id.org/ogc/hosted/seadots/windfarm/WindfarmArea
+  osm: https://w3id.org/ogc/hosted/seadots/windfarm/OpenStreetMapSource
+  emodnet: https://w3id.org/ogc/hosted/seadots/windfarm/EmodnetSource
+  national: https://w3id.org/ogc/hosted/seadots/windfarm/NationalSource
+  source-provided: https://w3id.org/ogc/hosted/seadots/windfarm/LocationSourceProvided
+  mapped: https://w3id.org/ogc/hosted/seadots/windfarm/LocationMapped
+  anticipated: https://w3id.org/ogc/hosted/seadots/windfarm/LocationAnticipated
+  unmatched: https://w3id.org/ogc/hosted/seadots/windfarm/LocationUnmatched
 x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/emodnet/
 x-jsonld-prefixes:
   geojson: https://purl.org/geojson/vocab#
-  owf: https://w3id.org/ogc/hosted/seadots/windfarm#
+  owf: https://w3id.org/ogc/hosted/seadots/windfarm/
   dcterms: http://purl.org/dc/terms/
   xsd: http://www.w3.org/2001/XMLSchema#
+  foaf: http://xmlns.com/foaf/0.1/
   prov: http://www.w3.org/ns/prov#
 x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.windfarms.common-windfarm-designated-area
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-11-05'
 
 ```
 
@@ -3296,9 +3786,10 @@ Links to the schema:
     "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
     "oa": "http://www.w3.org/ns/oa#",
     "dct": "http://purl.org/dc/terms/",
-    "owf": "https://w3id.org/ogc/hosted/seadots/windfarm#",
+    "owf": "https://w3id.org/ogc/hosted/seadots/windfarm/",
     "dcterms": "http://purl.org/dc/terms/",
     "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
     "prov": "http://www.w3.org/ns/prov#",
     "name": "dct:title",
     "country": {
@@ -3339,6 +3830,10 @@ Links to the schema:
     "updateyear": "owf:updateYear",
     "operational_date": {
       "@id": "owf:operationalDate",
+      "@type": "xsd:date"
+    },
+    "valid_from": {
+      "@id": "owf:validFrom",
       "@type": "xsd:date"
     },
     "dist_coast": {
@@ -3388,6 +3883,14 @@ Links to the schema:
       "@id": "dct:modified",
       "@type": "xsd:dateTime"
     },
+    "update_date": {
+      "@id": "dct:modified",
+      "@type": "xsd:date"
+    },
+    "metadata_record": {
+      "@id": "foaf:isPrimaryTopicOf",
+      "@type": "@id"
+    },
     "location_status": {
       "@id": "owf:locationStatus",
       "@type": "@vocab"
@@ -3396,6 +3899,10 @@ Links to the schema:
     "location_reference": {
       "@id": "owf:locationReference",
       "@type": "@id"
+    },
+    "positional_accuracy_m": {
+      "@id": "owf:positionalAccuracyM",
+      "@type": "xsd:decimal"
     },
     "same_as": {
       "@id": "prov:alternateOf",

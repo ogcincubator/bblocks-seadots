@@ -222,14 +222,14 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
 @prefix ns2: <https://w3id.org/ogc/stac/cf/> .
-@prefix ns3: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns3: <http://www.iana.org/assignments/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -240,7 +240,7 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:title "SeaDOTs generic data item" ;
     rdfs:seeAlso [ rdfs:label "SeaDOTs Catalog Data bblock" ;
             dcterms:type "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns3:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ] ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
@@ -252,7 +252,7 @@ This block is the shared base for catalog input records, catalog output records,
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "data" ;
-    stac:hasAsset [ ns3:data <https://example.org/seadots/catalog-data.nc> ] ;
+    stac:hasAsset [ ns1:data <https://example.org/seadots/catalog-data.nc> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
@@ -456,14 +456,14 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns1: <https://w3id.org/ogc/stac/cf/> .
 @prefix ns2: <https://w3id.org/ogc/stac/assets/> .
-@prefix ns3: <https://w3id.org/ogc/stac/cf/> .
+@prefix ns3: <http://www.iana.org/assignments/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -471,24 +471,24 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:date "2026-05-26T00:00:00+00:00"^^xsd:dateTime ;
     dcterms:description "Example area-of-interest input for a SeaDOTs execution." ;
     dcterms:title "Utsira area of interest" ;
-    rdfs:seeAlso [ rdfs:label "Utsira surroundings AOI" ;
-            dcterms:type "application/geo+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.area-of-interest/examples/utsira_surroundings_aoi.json> ],
-        [ dcterms:type "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
-        [ rdfs:label "SeaDOTs inputs" ;
+    rdfs:seeAlso [ rdfs:label "SeaDOTs inputs" ;
             dcterms:type "application/json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/collection> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-inputs> ] ;
+            ns3:relation <http://www.iana.org/assignments/relation/collection> ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-inputs> ],
+        [ dcterms:type "application/schema+json" ;
+            ns3:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
+        [ rdfs:label "Utsira surroundings AOI" ;
+            dcterms:type "application/geo+json" ;
+            ns3:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.area-of-interest/examples/utsira_surroundings_aoi.json> ] ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 4.7e+00 5.91e+01 ) ( 5e+00 5.91e+01 ) ( 5e+00 5.94e+01 ) ( 4.7e+00 5.94e+01 ) ( 4.7e+00 5.91e+01 ) ) ) ] ;
     cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
             qudt:hasUnit "m2" ;
-            ns3:name "area" ] ;
+            ns1:name "area" ] ;
     seadots:collection "seadots-inputs" ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
@@ -503,7 +503,7 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
             qudt:hasUnit "m2" ;
-            ns3:name "area" ] ;
+            ns1:name "area" ] ;
     stac:hasAssetroles "data"^^xsd:string,
         "input"^^xsd:string .
 
@@ -720,15 +720,15 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
 @prefix ns2: <https://w3id.org/ogc/stac/cf/> .
-@prefix ns3: <http://www.iana.org/assignments/> .
+@prefix ns3: <https://w3id.org/ogc/stac/assets/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -736,21 +736,21 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:date "2026-05-26T09:03:00+00:00"^^xsd:dateTime ;
     dcterms:description "Example output product generated by a SeaDOTs execution." ;
     dcterms:title "Reef biomass result" ;
-    rdfs:seeAlso [ ns3:relation <http://www.iana.org/assignments/relation/derived_from> ;
+    rdfs:seeAlso [ ns1:relation <http://www.iana.org/assignments/relation/derived_from> ;
             oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ],
-        [ rdfs:label "Reef biomass structured result" ;
-            dcterms:type "application/geo+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.reef-effect-output/examples/reef_biomass_result.json> ],
-        [ ns3:relation <http://www.iana.org/assignments/relation/via> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/execution/reef-effect-run-001> ],
         [ dcterms:type "application/schema+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
         [ rdfs:label "SeaDOTs outputs" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/collection> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-outputs> ] ;
+            ns1:relation <http://www.iana.org/assignments/relation/collection> ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-outputs> ],
+        [ ns1:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/execution/reef-effect-run-001> ],
+        [ rdfs:label "Reef biomass structured result" ;
+            dcterms:type "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.reef-effect-output/examples/reef_biomass_result.json> ] ;
     prov:wasDerivedFrom <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
@@ -763,7 +763,7 @@ This block is the shared base for catalog input records, catalog output records,
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "output" ;
-    stac:hasAsset [ ns1:data <file:///reef-effect-output/examples/reef_biomass_result.json> ] ;
+    stac:hasAsset [ ns3:data <file:///reef-effect-output/examples/reef_biomass_result.json> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
@@ -911,12 +911,12 @@ This block is the shared base for catalog input records, catalog output records,
 ```ttl
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
-@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -931,7 +931,7 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:title "Harvest time series scenario Scen M3 sample catalog record" ;
     rdfs:seeAlso [ rdfs:label "SeaDOTs Catalog Data bblock" ;
             dcterms:type "application/schema+json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ] ;
     geojson:bbox ( 7.642602e+00 5.439246e+01 7.680002e+00 5.43991e+01 ) ;
     geojson:geometry [ a geojson:MultiPoint ;
@@ -939,7 +939,7 @@ This block is the shared base for catalog input records, catalog output records,
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "data" ;
-    stac:hasAsset [ ns1:data <file:///harvest-timeseries-scen-m3-source/examples/harvest-timeseries-scen-m3-sample.geojson> ] ;
+    stac:hasAsset [ ns2:data <file:///harvest-timeseries-scen-m3-source/examples/harvest-timeseries-scen-m3-sample.geojson> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
@@ -990,11 +990,11 @@ properties:
         - input
         - output
         description: Data role in a SeaDOTs catalog or workflow context.
-        x-jsonld-id: https://w3id.org/ogc/hosted/seadots/catalog#role
+        x-jsonld-id: https://w3id.org/ogc/hosted/seadots/catalog/role
       convention:
         type: string
         description: Optional metadata convention declaration, e.g. CF-1.10.
-        x-jsonld-id: https://w3id.org/ogc/hosted/seadots/catalog#metadataConvention
+        x-jsonld-id: https://w3id.org/ogc/hosted/seadots/catalog/metadataConvention
       derivedFrom:
         type: array
         description: Source data records or artefacts from which this data item was
@@ -1488,7 +1488,7 @@ x-jsonld-extra-terms:
   schema:
     x-jsonld-id: http://purl.org/dc/terms/conformsTo
     x-jsonld-type: '@id'
-x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog#
+x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog/
 x-jsonld-prefixes:
   geojson: https://purl.org/geojson/vocab#
   rdfs: http://www.w3.org/2000/01/rdf-schema#
@@ -1504,7 +1504,7 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   qudt: http://qudt.org/schema/qudt/
   cf: https://stac-extensions.github.io/cf/v0.2.0/schema.json#
-  seadots: https://w3id.org/ogc/hosted/seadots/catalog#
+  seadots: https://w3id.org/ogc/hosted/seadots/catalog/
   dcterms: http://purl.org/dc/terms/
   owl: http://www.w3.org/2002/07/owl#
   rdf: http://www.w3.org/1999/02/22-rdf-syntax-ns#
@@ -1516,7 +1516,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.catalog-data
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-11-05'
 
 ```
 
@@ -1531,7 +1531,7 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
-    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "Feature": "geojson:Feature",
     "FeatureCollection": "geojson:FeatureCollection",
     "GeometryCollection": "geojson:GeometryCollection",
@@ -2301,7 +2301,7 @@ Links to the schema:
     "osc": "https://w3id.org/ogc/stac/osc/",
     "qudt": "http://qudt.org/schema/qudt/",
     "cf": "https://stac-extensions.github.io/cf/v0.2.0/schema.json#",
-    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "dcterms": "http://purl.org/dc/terms/",
     "role": "seadots:role",
     "convention": "seadots:metadataConvention",

@@ -46,7 +46,7 @@ Use this block when the data asset is an Excel/CSV/Parquet survey export and you
     "description": "Questionnaire export describing public perceptions of saltmarsh management and coastal ecosystem services.",
     "datetime": "2024-03-01T00:00:00Z",
     "role": "data",
-    "license": "CC BY-NC-SA 4.0",
+    "license": "CC-BY-NC-SA-4.0",
     "table:columns": [
       {
         "name": "caseid",
@@ -146,7 +146,7 @@ Use this block when the data asset is an Excel/CSV/Parquet survey export and you
     "description": "Questionnaire export describing public perceptions of saltmarsh management and coastal ecosystem services.",
     "datetime": "2024-03-01T00:00:00Z",
     "role": "data",
-    "license": "CC BY-NC-SA 4.0",
+    "license": "CC-BY-NC-SA-4.0",
     "table:columns": [
       {
         "name": "caseid",
@@ -237,7 +237,7 @@ Use this block when the data asset is an Excel/CSV/Parquet survey export and you
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix survey: <https://example.org/seadots/survey#> .
 @prefix table: <https://stac-extensions.github.io/table/v1.2.0/schema.json#> .
@@ -246,7 +246,7 @@ Use this block when the data asset is an Excel/CSV/Parquet survey export and you
 
 <file:///github/workspace/saltmarsh-perceptions-norway> dcterms:date "2024-03-01T00:00:00+00:00"^^xsd:dateTime ;
     dcterms:description "Questionnaire export describing public perceptions of saltmarsh management and coastal ecosystem services." ;
-    dcterms:license "CC BY-NC-SA 4.0" ;
+    dcterms:license "CC-BY-NC-SA-4.0" ;
     dcterms:title "Saltmarsh perceptions survey (Norway)" ;
     dcterms:type "Feature" ;
     rdfs:seeAlso [ rdfs:label "Do citizens value climate change mitigation over biodiversity protection? Exploring citizen support for salt marsh management" ;
@@ -387,7 +387,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.catalog-data-tabular-survey
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-11-05'
 
 ```
 
@@ -402,7 +402,7 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
-    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "Feature": "geojson:Feature",
     "FeatureCollection": "geojson:FeatureCollection",
     "GeometryCollection": "geojson:GeometryCollection",
@@ -1186,7 +1186,7 @@ Links to the schema:
     "osc": "https://w3id.org/ogc/stac/osc/",
     "qudt": "http://qudt.org/schema/qudt/",
     "cf": "https://stac-extensions.github.io/cf/v0.2.0/schema.json#",
-    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "dcterms": "http://purl.org/dc/terms/",
     "table": "https://stac-extensions.github.io/table/v1.2.0/schema.json#",
     "survey": "https://example.org/seadots/survey#",

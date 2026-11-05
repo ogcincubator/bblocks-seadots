@@ -281,14 +281,14 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
-@prefix ns2: <http://www.iana.org/assignments/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -304,22 +304,22 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
     dcterms:title "North Sea temperature forecast cube" ;
     rdfs:seeAlso [ rdfs:label "ILIAD STAC/DCAT multidimensional data profile" ;
             dcterms:type "application/schema+json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/profile> ;
+            ns1:relation <http://www.iana.org/assignments/relation/profile> ;
             oa:hasTarget <bblocks://ogc.hosted.iliad.api.features.stac_multidim_data> ],
         [ rdfs:label "SeaDOTs Catalog Data bblock" ;
             dcterms:type "application/schema+json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
         [ rdfs:label "SeaDOTs Catalog Data Multidimensional bblock" ;
             dcterms:type "application/schema+json" ;
-            ns2:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data-multidim> ] ;
     geojson:bbox ( 2e+00 5.6e+01 9e+00 6.1e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 2e+00 5.6e+01 ) ( 9e+00 5.6e+01 ) ( 9e+00 6.1e+01 ) ( 2e+00 6.1e+01 ) ( 2e+00 5.6e+01 ) ) ) ] ;
     seadots:itemType "record" ;
     stac:end_datetime "2026-06-11T00:00:00+00:00"^^xsd:dateTime ;
-    stac:hasAsset [ ns1:netcdf <https://example.org/seadots/north-sea-temperature-forecast.nc> ] ;
+    stac:hasAsset [ ns2:netcdf <https://example.org/seadots/north-sea-temperature-forecast.nc> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/datacube/v2.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
@@ -912,7 +912,7 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
@@ -938,45 +938,29 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
             ns2:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data-multidim> ] ;
     cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Eastward Surface Sea Water Velocity (U)" ;
-            qudt:unit <http://qudt.org/vocab/unit/m/s> ;
-            foaf:name "surface_eastward_sea_water_velocity"^^rdfs:Literal ],
+            dcterms:description "Sea Surface Temperature (SST)" ;
+            qudt:unit <http://qudt.org/vocab/unit/degC> ;
+            foaf:name "sea_water_temperature"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "Sea Water Salinity (SSS)" ;
             qudt:unit <http://qudt.org/vocab/unit/0.001> ;
             foaf:name "sea_water_salinity"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Sea Surface Temperature (SST)" ;
-            qudt:unit <http://qudt.org/vocab/unit/degC> ;
-            foaf:name "sea_water_temperature"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "biomass of harvested mussels N" ;
-            qudt:unit <http://qudt.org/vocab/unit/mol-N/m3> ;
-            foaf:name "biomass of harvested mussels N"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "biomass of harvested mussels C" ;
             qudt:unit <http://qudt.org/vocab/unit/mol-C/m3> ;
             foaf:name "biomass of harvested mussels C"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "chlorophyll mass concentration" ;
-            qudt:unit <http://qudt.org/vocab/unit/s> ;
-            foaf:name "total mass concentration of chlorophyll in sea_water"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "oxygen concentration in the water" ;
-            qudt:unit <http://qudt.org/vocab/unit/degree> ;
-            foaf:name "concentration of oxygen in sea_water"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "silicate in the water" ;
-            qudt:unit <http://qudt.org/vocab/unit/s> ;
-            foaf:name "concentration of sio4 in sea_water"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "number of mussels per qubic meter" ;
-            qudt:unit <http://qudt.org/vocab/unit/m*1e-3> ;
-            foaf:name "number of mussels per qubic meter"^^rdfs:Literal ],
+            dcterms:description "Eastward Surface Sea Water Velocity (U)" ;
+            qudt:unit <http://qudt.org/vocab/unit/m/s> ;
+            foaf:name "surface_eastward_sea_water_velocity"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "nitrat in the water" ;
             qudt:unit <http://qudt.org/vocab/unit/m> ;
             foaf:name "concentration of no3 in sea_water"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "biomass of harvested mussels N" ;
+            qudt:unit <http://qudt.org/vocab/unit/mol-N/m3> ;
+            foaf:name "biomass of harvested mussels N"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "phospate in the water" ;
             qudt:unit <http://qudt.org/vocab/unit/s> ;
@@ -984,7 +968,23 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "Northward Surface Sea Water Velocity (V)" ;
             qudt:unit <http://qudt.org/vocab/unit/m/s> ;
-            foaf:name "surface_northward_sea_water_velocity"^^rdfs:Literal ] ;
+            foaf:name "surface_northward_sea_water_velocity"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "number of mussels per qubic meter" ;
+            qudt:unit <http://qudt.org/vocab/unit/m*1e-3> ;
+            foaf:name "number of mussels per qubic meter"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "oxygen concentration in the water" ;
+            qudt:unit <http://qudt.org/vocab/unit/degree> ;
+            foaf:name "concentration of oxygen in sea_water"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "chlorophyll mass concentration" ;
+            qudt:unit <http://qudt.org/vocab/unit/s> ;
+            foaf:name "total mass concentration of chlorophyll in sea_water"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "silicate in the water" ;
+            qudt:unit <http://qudt.org/vocab/unit/s> ;
+            foaf:name "concentration of sio4 in sea_water"^^rdfs:Literal ] ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.8" ;
     seadots:role "data" ;
@@ -1059,33 +1059,37 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
 <https://example.org/seadots/german-case/schism-wwm_3Dinterp_10.nc> dcterms:format "application/x-netcdf" ;
     dcterms:title "NetCDF data cube" ;
     cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "nitrat in the water" ;
-            qudt:unit <http://qudt.org/vocab/unit/m> ;
-            foaf:name "concentration of no3 in sea_water"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "biomass of harvested mussels N" ;
-            qudt:unit <http://qudt.org/vocab/unit/mol-N/m3> ;
-            foaf:name "biomass of harvested mussels N"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "phospate in the water" ;
-            qudt:unit <http://qudt.org/vocab/unit/s> ;
-            foaf:name "concentration of po4 in sea_water"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "number of mussels per qubic meter" ;
-            qudt:unit <http://qudt.org/vocab/unit/m*1e-3> ;
-            foaf:name "number of mussels per qubic meter"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "silicate in the water" ;
-            qudt:unit <http://qudt.org/vocab/unit/s> ;
-            foaf:name "concentration of sio4 in sea_water"^^rdfs:Literal ],
+            dcterms:description "Sea Water Salinity (SSS)" ;
+            qudt:unit <http://qudt.org/vocab/unit/0.001> ;
+            foaf:name "sea_water_salinity"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "oxygen concentration in the water" ;
             qudt:unit <http://qudt.org/vocab/unit/degree> ;
             foaf:name "concentration of oxygen in sea_water"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Sea Water Salinity (SSS)" ;
-            qudt:unit <http://qudt.org/vocab/unit/0.001> ;
-            foaf:name "sea_water_salinity"^^rdfs:Literal ],
+            dcterms:description "Northward Surface Sea Water Velocity (V)" ;
+            qudt:unit <http://qudt.org/vocab/unit/m/s> ;
+            foaf:name "surface_northward_sea_water_velocity"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "biomass of harvested mussels N" ;
+            qudt:unit <http://qudt.org/vocab/unit/mol-N/m3> ;
+            foaf:name "biomass of harvested mussels N"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "nitrat in the water" ;
+            qudt:unit <http://qudt.org/vocab/unit/m> ;
+            foaf:name "concentration of no3 in sea_water"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "number of mussels per qubic meter" ;
+            qudt:unit <http://qudt.org/vocab/unit/m*1e-3> ;
+            foaf:name "number of mussels per qubic meter"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "phospate in the water" ;
+            qudt:unit <http://qudt.org/vocab/unit/s> ;
+            foaf:name "concentration of po4 in sea_water"^^rdfs:Literal ],
+        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
+            dcterms:description "silicate in the water" ;
+            qudt:unit <http://qudt.org/vocab/unit/s> ;
+            foaf:name "concentration of sio4 in sea_water"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "biomass of harvested mussels C" ;
             qudt:unit <http://qudt.org/vocab/unit/mol-C/m3> ;
@@ -1098,10 +1102,6 @@ python3 _sources/catalog-data-multidim/scripts/build_catalog_data_multidim_recor
             dcterms:description "Eastward Surface Sea Water Velocity (U)" ;
             qudt:unit <http://qudt.org/vocab/unit/m/s> ;
             foaf:name "surface_eastward_sea_water_velocity"^^rdfs:Literal ],
-        [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Northward Surface Sea Water Velocity (V)" ;
-            qudt:unit <http://qudt.org/vocab/unit/m/s> ;
-            foaf:name "surface_northward_sea_water_velocity"^^rdfs:Literal ],
         [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
             dcterms:description "Sea Surface Temperature (SST)" ;
             qudt:unit <http://qudt.org/vocab/unit/degC> ;
@@ -1601,8 +1601,8 @@ x-jsonld-extra-terms:
     x-jsonld-context:
       '@base': http://qudt.org/vocab/unit/
     x-jsonld-type: '@id'
-  role: https://w3id.org/ogc/hosted/seadots/catalog#role
-  convention: https://w3id.org/ogc/hosted/seadots/catalog#metadataConvention
+  role: https://w3id.org/ogc/hosted/seadots/catalog/role
+  convention: https://w3id.org/ogc/hosted/seadots/catalog/metadataConvention
   cf:parameter:
     x-jsonld-id: https://stac-extensions.github.io/cf/v0.2.0/schema.json#parameter
     x-jsonld-container: '@set'
@@ -2363,7 +2363,7 @@ x-jsonld-extra-terms:
   Observation: http://www.w3.org/ns/sosa/Observation
   schema.name: https://schema.org/name
   QuantityKind: http://qudt.org/schema/qudt/QuantityKind
-x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog#
+x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog/
 x-jsonld-prefixes:
   geojson: https://purl.org/geojson/vocab#
   rdfs: http://www.w3.org/2000/01/rdf-schema#
@@ -2379,7 +2379,7 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   qudt: http://qudt.org/schema/qudt/
   cf: https://stac-extensions.github.io/cf/v0.2.0/schema.json#
-  seadots: https://w3id.org/ogc/hosted/seadots/catalog#
+  seadots: https://w3id.org/ogc/hosted/seadots/catalog/
   dcterms: http://purl.org/dc/terms/
   vcard: http://www.w3.org/2006/vcard/ns#
   owl: http://www.w3.org/2002/07/owl#
@@ -2391,7 +2391,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.catalog-data-multidim
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-11-05'
 
 ```
 
@@ -2406,7 +2406,7 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
-    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "Feature": "geojson:Feature",
     "FeatureCollection": "geojson:FeatureCollection",
     "GeometryCollection": "geojson:GeometryCollection",
@@ -4186,7 +4186,7 @@ Links to the schema:
     "osc": "https://w3id.org/ogc/stac/osc/",
     "qudt": "http://qudt.org/schema/qudt/",
     "cf": "https://stac-extensions.github.io/cf/v0.2.0/schema.json#",
-    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "dcterms": "http://purl.org/dc/terms/",
     "@version": 1.1
   }

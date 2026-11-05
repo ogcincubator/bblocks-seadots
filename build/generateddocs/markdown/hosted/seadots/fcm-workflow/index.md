@@ -345,7 +345,7 @@ a service.
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <https://schema.org/> .
-@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog#> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://w3id.org/ogc/hosted/seadots/catalog/workflow/fcm-solver> a prov:Plan,
@@ -356,13 +356,13 @@ a service.
     dcterms:hasVersion "0.1.0" ;
     dcterms:method "Iterate x <- f(transpose(W) x) from num_trials random initial states; cluster the converged endpoints; report per-cluster centroids and componentwise spread." ;
     dcterms:title "Fuzzy cognitive map solver (FuzzyCognitiveMapTools.jl)" ;
-    rdfs:seeAlso [ dcterms:format "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.fcm-workflow> ],
-        [ rdfs:label "FuzzyCognitiveMapTools.jl source repository" ;
+    rdfs:seeAlso [ rdfs:label "FuzzyCognitiveMapTools.jl source repository" ;
             dcterms:format "text/html" ;
             ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <https://gitlab.sintef.no/seadots-eu-project/tools/fuzzycognitivemaptools.jl> ] ;
+            oa:hasTarget <https://gitlab.sintef.no/seadots-eu-project/tools/fuzzycognitivemaptools.jl> ],
+        [ dcterms:format "application/schema+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.fcm-workflow> ] ;
     dcat:keyword "digital-twin",
         "fuzzy-cognitive-map",
         "open-science",
@@ -980,7 +980,7 @@ x-jsonld-extra-terms:
   softwareVersion: https://schema.org/softwareVersion
   programmingLanguage: https://schema.org/programmingLanguage
   applicationPackage:
-    x-jsonld-id: https://w3id.org/ogc/hosted/seadots/catalog#applicationPackage
+    x-jsonld-id: https://w3id.org/ogc/hosted/seadots/catalog/applicationPackage
     x-jsonld-type: '@id'
   inputs:
     x-jsonld-context:
@@ -988,9 +988,9 @@ x-jsonld-extra-terms:
         '@id': http://purl.org/dc/terms/conformsTo
         '@type': '@id'
       required:
-        '@id': https://w3id.org/ogc/hosted/seadots/catalog#required
+        '@id': https://w3id.org/ogc/hosted/seadots/catalog/required
         '@type': http://www.w3.org/2001/XMLSchema#boolean
-      role: https://w3id.org/ogc/hosted/seadots/catalog#role
+      role: https://w3id.org/ogc/hosted/seadots/catalog/role
     x-jsonld-id: https://w3id.org/apkg/terms/inputs
     x-jsonld-container: '@set'
   outputs:
@@ -999,12 +999,12 @@ x-jsonld-extra-terms:
         '@id': http://purl.org/dc/terms/conformsTo
         '@type': '@id'
       required:
-        '@id': https://w3id.org/ogc/hosted/seadots/catalog#required
+        '@id': https://w3id.org/ogc/hosted/seadots/catalog/required
         '@type': http://www.w3.org/2001/XMLSchema#boolean
-      role: https://w3id.org/ogc/hosted/seadots/catalog#role
+      role: https://w3id.org/ogc/hosted/seadots/catalog/role
     x-jsonld-id: https://w3id.org/apkg/terms/outputs
     x-jsonld-container: '@set'
-x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog#
+x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog/
 x-jsonld-prefixes:
   geojson: https://purl.org/geojson/vocab#
   rdfs: http://www.w3.org/2000/01/rdf-schema#
@@ -1016,7 +1016,7 @@ x-jsonld-prefixes:
   prov: http://www.w3.org/ns/prov#
   oa: http://www.w3.org/ns/oa#
   schema: https://schema.org/
-  seadots: https://w3id.org/ogc/hosted/seadots/catalog#
+  seadots: https://w3id.org/ogc/hosted/seadots/catalog/
   apkg: https://w3id.org/apkg/terms/
   fcm: https://w3id.org/ogc/hosted/seadots/fcm/
   fcmact: https://w3id.org/ogc/hosted/seadots/fcm/activation/
@@ -1032,7 +1032,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.fcm-workflow
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-11-05'
 
 ```
 
@@ -1047,7 +1047,7 @@ Links to the schema:
 ```jsonld
 {
   "@context": {
-    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "@vocab": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "Feature": "geojson:Feature",
     "FeatureCollection": "geojson:FeatureCollection",
     "GeometryCollection": "geojson:GeometryCollection",
@@ -1596,7 +1596,7 @@ Links to the schema:
     "thns": "https://w3id.org/ogc/stac/themes/",
     "schema": "https://schema.org/",
     "dcterms": "http://purl.org/dc/terms/",
-    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog#",
+    "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "apkg": "https://w3id.org/apkg/terms/",
     "fcm": "https://w3id.org/ogc/hosted/seadots/fcm/",
     "fcmact": "fcm:activation/",

@@ -38,12 +38,6 @@ GeoJSON FeatureCollection profile for raw IMR / MAREANO Marbunn benthic biomass 
 
 Generic, reusable CSVW + GeoParquet 1.1 metadata header envelope shape (fileName, source, parquetSchema, geo). Dataset-specific GeoParquet profiles reference this schema via $ref rather than redefining the envelope inline.
 
-### `ogc.hosted.seadots.national-windfarm-source` — Polish national offshore windfarm source record
-
-**Type:** schema
-
-Raw project records compiled from Polish national reporting. Retains the published input fields and has no source-provided geometry; a separate, explicit crosswalk can associate projects with EMODnet locations for the harmonized view.
-
 ### `ogc.hosted.seadots.obis-mareano-checklist` — OBIS MAREANO Checklist
 
 **Type:** schema
@@ -86,17 +80,17 @@ Core ontology for signed, weighted fuzzy cognitive maps: concept nodes, influenc
 
 Provides a common model for defining property relationships bound to the ontology
 
+### `ogc.hosted.seadots.windfarms.crowdsourced-designated-area-pl` — Polish national offshore windfarm source record
+
+**Type:** schema
+
+Raw project records compiled from Polish national reporting. Retains the published input fields and has no source-provided geometry; a separate, explicit crosswalk can associate projects with EMODnet locations for the harmonized view.
+
 ### `ogc.hosted.seadots.windfarms.windfarm-openstreetmap` — OpenStreetMap offshore wind source feature collection
 
 **Type:** schema
 
 Source-aligned profile of the supplied Polish Baltic offshore wind GeoJSON snapshot dated 2026-10-27. It preserves OSM node, way, and relation types, numeric OSM identifiers, raw tags, relation members, supplied GeoJSON geometry including null, and source attribution.
-
-### `ogc.hosted.seadots.windfarms.windfarm-designated-area-emodnet` — EMODnet windfarm
-
-**Type:** schema
-
-GeoJSON representation of EMODnet Human Activities windfarms, aligned with the official WFS/XSD field names and actual data cmoing from the service, optionality, nullability, and value types.
 
 ### `ogc.hosted.seadots.linkeddata.marineProtectionProperties` — Marine Protection Properties
 
@@ -146,17 +140,11 @@ GeoJSON representation of a wind farm as a designated area or project, without i
 
 GeoJSON representation of a single wind turbine (Feature with Point geometry) or a FeatureCollection of turbines, with harmonised properties: manufacturer, model, rated power, hub height, rotor diameter, rotor axis, operator, condition, and the wind farm it belongs to.
 
-### `ogc.hosted.seadots.windfarms.emodnet-compliant-windfarm-no` — Norwegian NVE windfarm extension for EMODnet
+### `ogc.hosted.seadots.windfarms.windfarm-designated-area-emodnet` — EMODnet windfarm
 
 **Type:** schema
 
-Example profile that maps a Norwegian Water Resources and Energy Directorate (NVE) windfarm record to the EMODnet windfarm model and preserves Norway-specific licensing, ownership, production, and turbine details.
-
-### `ogc.hosted.seadots.windfarms.emodnet-compliant-windfarm-pl` — Polish windfarm extension for EMODnet
-
-**Type:** schema
-
-Independent Polish windfarm integration block combining EMODnet fields with national project, reporting, provenance, and explicit location-crosswalk information. It supports EMODnet records and sparse national-source records, including unmatched projects with null geometry.
+GeoJSON representation of EMODnet Human Activities windfarms, aligned with the official WFS/XSD field names and actual data cmoing from the service, optionality, nullability, and value types.
 
 ### `ogc.hosted.seadots.linkeddata.marineProtectionFeature` — Marine Protection Feature
 
@@ -181,6 +169,12 @@ GeoJSON Feature profile reproducing the 36-attribute schema of the EMODnet Human
 **Type:** schema
 
 GeoJSON Feature profile reproducing the attribute schema of the EMODnet Human Activities layer emodnet:marineprotectedareas (MPAs reported to the Regional Sea Conventions, rsc = HELCOM or OSPAR) with unchanged field names and types. Target profile for publishing HELCOM MPAs through OGC API - Features in EMODnet form.
+
+### `ogc.hosted.seadots.windfarms.emodnet-compliant-windfarm-pl` — Polish windfarm extension for EMODnet
+
+**Type:** schema
+
+Independent Polish windfarm integration block combining EMODnet fields with national project, reporting, provenance, and explicit location-crosswalk information. It supports EMODnet records and sparse national-source records, including unmatched projects with null geometry.
 
 ### `ogc.hosted.seadots.fcm-sequence` — FCM sequence
 
