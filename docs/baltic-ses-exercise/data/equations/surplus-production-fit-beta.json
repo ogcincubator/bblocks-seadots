@@ -1,0 +1,91 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:surplus-production-fit-beta",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Density dependence β",
+  "toProperty": "urn:baltic-ses:parameter:beta",
+  "equation": "(\\alpha, \\beta) = \\arg\\min \\sum_{t \\ge 1974} \\left(S_t - \\alpha x_t + \\beta x_t^{2}\\right)^{2}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:beta",
+    "type": "prov:Entity",
+    "name": "Density dependence",
+    "mathExpression": "(\\alpha, \\beta) = \\arg\\min \\sum_{t \\ge 1974} \\left(S_t - \\alpha x_t + \\beta x_t^{2}\\right)^{2}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:surplusObserved",
+      "urn:baltic-ses:variable:sprat-ssb"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:OtherOperator",
+      "aggregatesOver": "urn:baltic-ses:vocab:AssessmentYear",
+      "indexSymbol": "t"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "S_t",
+      "symbolAliases": [
+        "S"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:surplusObserved",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:AssessmentYear",
+      "equationRole": "input",
+      "operator": "other",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:surplusObserved",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Observed surplus production in assessment year t."
+    },
+    {
+      "symbol": "x_t",
+      "symbolAliases": [
+        "SSB_t"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-ssb",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:AssessmentYear",
+      "equationRole": "input",
+      "operator": "other",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#SSB",
+          "bindingRole": "primary",
+          "validityScope": "ICES SAG SummaryTable, spr.27.22-32, assessment 2025; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        },
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-22378#SSB",
+          "bindingRole": "alternate",
+          "validityScope": "assessment 2026 (freshness check, part 6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-22378"
+        }
+      ],
+      "explanation": "ICES spawning-stock biomass in year t."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:surplus-production-fit",
+  "pipelineStep": "urn:baltic-ses:equation:surplus-production-fit",
+  "implementedBy": "../../ses_model.py#fit_surplus_production",
+  "explanation": "Least-squares fit without intercept; α and β are estimated jointly, so the same equation defines both."
+}

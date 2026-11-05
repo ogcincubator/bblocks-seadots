@@ -1,0 +1,121 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:pv-net-revenue-per-gw",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Present value of one GW's net revenue",
+  "toProperty": "urn:baltic-ses:vocab:pvNetRevenuePerGW",
+  "equation": "V_{GW} = \\frac{p_e - c_{e1}}{r + \\delta}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:pvNetRevenuePerGW",
+    "type": "prov:Entity",
+    "name": "Present value of one GW's net revenue",
+    "mathExpression": "V_{GW} = \\frac{p_e - c_{e1}}{r + \\delta}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:parameter:pe",
+      "urn:baltic-ses:parameter:cofe1",
+      "urn:baltic-ses:parameter:roi",
+      "urn:baltic-ses:parameter:dl"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "p_e",
+      "symbolAliases": [
+        "pe"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:pe",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-GigaW-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:pe",
+          "bindingRole": "primary",
+          "validityScope": "main notebook: auction price × assumed CF 0.45",
+          "evidence": "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
+        },
+        {
+          "variable": "urn:baltic-ses:vocab:windRevenuePerGW",
+          "bindingRole": "alternate",
+          "validityScope": "production extension: modelled capacity factor"
+        }
+      ],
+      "explanation": "Wind revenue per GW and year."
+    },
+    {
+      "symbol": "c_{e1}",
+      "symbolAliases": [
+        "cofe1"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cofe1",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-GigaW-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cofe1",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wind operating cost per GW and year."
+    },
+    {
+      "symbol": "r",
+      "symbolAliases": [
+        "roi"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:roi",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:roi",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:economic-inputs"
+        }
+      ],
+      "explanation": "Discount rate."
+    },
+    {
+      "symbol": "\\delta",
+      "symbolAliases": [
+        "dl"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:dl",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:dl",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Depreciation rate."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-exercise-indicators",
+    "name": "Baltic SES exercise indicators (stored run)",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_exercise_product.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:wind-benefit",
+  "pipelineStep": "urn:baltic-ses:equation:wind-benefit",
+  "implementedBy": "../../ses_exercise_product.py#build_tables",
+  "explanation": "Compared with p_I: close to it means wind just breaks even."
+}

@@ -1,0 +1,70 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wind-revenue-modelled",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wind revenue per GW with the modelled CF",
+  "toProperty": "urn:baltic-ses:vocab:windRevenuePerGW",
+  "equation": "p_e = 10^{-3}\\,p_{auc} \\cdot 8760 \\cdot CF",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:windRevenuePerGW",
+    "type": "prov:Entity",
+    "name": "Wind revenue per GW per year (p_e)",
+    "mathExpression": "p_e = 10^{-3}\\,p_{auc} \\cdot 8760 \\cdot CF",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:offshore-wind-auction-price-2025",
+      "urn:baltic-ses:parameter:capacity_factor"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "p_{auc}",
+      "symbolAliases": [
+        "offshore_wind_auction_price_2025"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:offshore-wind-auction-price-2025",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:economic-inputs#offshore_wind_auction_price_2025",
+          "bindingRole": "primary",
+          "validityScope": "row of economic_inputs.csv",
+          "evidence": "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
+        }
+      ],
+      "explanation": "Offshore wind auction price, EUR/MWh."
+    },
+    {
+      "symbol": "CF",
+      "fromProperty": "urn:baltic-ses:parameter:capacity_factor",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:capacity_factor",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Capacity-weighted net CF of the contracted pipeline."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:wind-revenue",
+  "pipelineStep": "urn:baltic-ses:equation:wind-revenue",
+  "implementedBy": "../../ses_production.py#ses_wind_value",
+  "explanation": "Equation-level record for wind revenue per gw with the modelled cf; symbols[] is the complete symbol table."
+}

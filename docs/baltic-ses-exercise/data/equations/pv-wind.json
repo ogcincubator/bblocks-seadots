@@ -1,0 +1,145 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:pv-wind",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Present value, wind (with terminal value)",
+  "toProperty": "urn:baltic-ses:vocab:pvWind",
+  "equation": "PV_w = \\sum_{t=0}^{25} \\frac{b_{w,t}}{(1 + r)^{t+1}} + \\frac{p_I w_{25} (1 - \\delta)}{(1 + r)^{26}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:pvWind",
+    "type": "prov:Entity",
+    "name": "Present value, wind benefit",
+    "mathExpression": "PV_w = \\sum_{t=0}^{25} \\frac{b_{w,t}}{(1 + r)^{t+1}} + \\frac{p_I w_{25} (1 - \\delta)}{(1 + r)^{26}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:windBenefit",
+      "urn:baltic-ses:parameter:roi",
+      "urn:baltic-ses:parameter:Iwp",
+      "urn:baltic-ses:vocab:windCapacity",
+      "urn:baltic-ses:parameter:dl"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:SimulationYear",
+      "indexSymbol": "t"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "b_{w,t}",
+      "symbolAliases": [
+        "b_w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windBenefit",
+      "variableKind": "extensiveQuantity",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:SimulationYear",
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windBenefit",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wind net benefit in year t."
+    },
+    {
+      "symbol": "r",
+      "symbolAliases": [
+        "roi"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:roi",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:roi",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:economic-inputs"
+        }
+      ],
+      "explanation": "Discount rate."
+    },
+    {
+      "symbol": "p_I",
+      "symbolAliases": [
+        "Iwp"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:Iwp",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:Iwp",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:baltica2-investment"
+        }
+      ],
+      "explanation": "Investment cost per GW."
+    },
+    {
+      "symbol": "w_{25}",
+      "symbolAliases": [
+        "w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windCapacity",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windCapacity",
+          "bindingRole": "primary",
+          "validityScope": "column wind_capacity of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Wind capacity in the last simulated year (2050)."
+    },
+    {
+      "symbol": "\\delta",
+      "symbolAliases": [
+        "dl"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:dl",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "subtract",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:dl",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Depreciation rate."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:present-value",
+  "pipelineStep": "urn:baltic-ses:equation:present-value",
+  "implementedBy": "../../ses_model.py#present_values",
+  "explanation": "Equation-level record for present value, wind (with terminal value); symbols[] is the complete symbol table."
+}

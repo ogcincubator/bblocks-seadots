@@ -1,0 +1,78 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wind-revenue-assumed",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wind revenue per GW and year",
+  "toProperty": "urn:baltic-ses:parameter:pe",
+  "equation": "p_e = 10^{-3}\\,p_{auc} \\cdot 8760 \\cdot CF",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:pe",
+    "type": "prov:Entity",
+    "name": "Wind revenue per GW per year",
+    "mathExpression": "p_e = 10^{-3}\\,p_{auc} \\cdot 8760 \\cdot CF",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:offshore-wind-auction-price-2025",
+      "urn:baltic-ses:variable:capacity-factor"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "p_{auc}",
+      "symbolAliases": [
+        "offshore_wind_auction_price_2025"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:offshore-wind-auction-price-2025",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:economic-inputs#offshore_wind_auction_price_2025",
+          "bindingRole": "primary",
+          "validityScope": "row of economic_inputs.csv",
+          "evidence": "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
+        }
+      ],
+      "explanation": "Offshore wind auction price, EUR/MWh."
+    },
+    {
+      "symbol": "CF",
+      "symbolAliases": [
+        "capacity_factor"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:capacity-factor",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:economic-inputs#capacity_factor",
+          "bindingRole": "primary",
+          "validityScope": "row of economic_inputs.csv",
+          "evidence": "urn:baltic-ses:dataset:economic-inputs"
+        },
+        {
+          "variable": "urn:baltic-ses:parameter:capacity_factor",
+          "bindingRole": "alternate",
+          "validityScope": "production extension: capacity-weighted net CF of the contracted pipeline"
+        }
+      ],
+      "explanation": "Capacity factor (assumed 0.45 in the main notebook)."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:wind-revenue",
+  "pipelineStep": "urn:baltic-ses:equation:wind-revenue",
+  "implementedBy": "../../ses_model.py#build_parameter_set",
+  "explanation": "EUR/MWh × 8760 h × CF × 1000 MW/GW / 10^6 EUR/M EUR. The production extension uses the same formula with its modelled CF."
+}

@@ -1,0 +1,113 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:gross-cf",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Gross capacity factor",
+  "toProperty": "urn:baltic-ses:vocab:grossCapacityFactor",
+  "equation": "CF_{gross} = \\frac{\\sum_b h_b P(v_b)}{P_r \\sum_b h_b}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:grossCapacityFactor",
+    "type": "prov:Entity",
+    "name": "Gross capacity factor of a free-standing turbine",
+    "mathExpression": "CF_{gross} = \\frac{\\sum_b h_b P(v_b)}{P_r \\sum_b h_b}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:hours-in-bin",
+      "urn:baltic-ses:variable:turbine-power",
+      "urn:baltic-ses:variable:rated-power"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:WeightedSum",
+      "aggregatesOver": "urn:baltic-ses:vocab:WindSpeedBin",
+      "indexSymbol": "b"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "h_b",
+      "symbolAliases": [
+        "counts"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:hours-in-bin",
+      "variableKind": "timeCoefficient",
+      "dimensionKind": "quantitykind:Time",
+      "indexed": true,
+      "index": "b",
+      "indexedBy": "urn:baltic-ses:vocab:WindSpeedBin",
+      "equationRole": "input",
+      "operator": "weightedSum",
+      "unit": "http://qudt.org/vocab/unit/HR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "primary",
+          "validityScope": "ICON-EU 2023-2025 at hub height",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        },
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "alternate",
+          "validityScope": "DMI HARMONIE-AROME 2025; ERA5 at 100 m",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        }
+      ],
+      "explanation": "Hours in wind-speed bin b."
+    },
+    {
+      "symbol": "P(v_b)",
+      "symbolAliases": [
+        "P"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:turbine-power",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": true,
+      "index": "b",
+      "indexedBy": "urn:baltic-ses:vocab:WindSpeedBin",
+      "equationRole": "input",
+      "operator": "weightedSum",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:turbine-power",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Power curve used (central estimate: midpoint curve)."
+    },
+    {
+      "symbol": "P_r",
+      "symbolAliases": [
+        "rated_kw"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:rated-power",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/MegaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#rated_kw",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Rated power of the turbine."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:gross-cf",
+  "pipelineStep": "urn:baltic-ses:equation:gross-cf",
+  "implementedBy": "../../ses_production.py#gross_capacity_factor",
+  "explanation": "Equation-level record for gross capacity factor; symbols[] is the complete symbol table."
+}

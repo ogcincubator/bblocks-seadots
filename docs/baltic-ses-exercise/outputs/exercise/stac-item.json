@@ -1,0 +1,446 @@
+{
+  "type": "Feature",
+  "itemType": "record",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/prov/v1.0.0/schema.json"
+  ],
+  "id": "baltic-ses-exercise-20261105T100230Z",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          30.3,
+          53.0
+        ],
+        [
+          30.3,
+          65.9
+        ],
+        [
+          9.4,
+          65.9
+        ],
+        [
+          9.4,
+          53.0
+        ],
+        [
+          30.3,
+          53.0
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    9.4,
+    53.0,
+    30.3,
+    65.9
+  ],
+  "properties": {
+    "title": "Baltic SES digital twin: scenario indicators for sprat and offshore wind",
+    "description": "ODD Protocol model description — Overview, Design concepts and Details.\n\nPURPOSE: Compare fishery, offshore-wind and passive-use benefits of four scenarios for Baltic sprat and the Polish offshore wind pipeline, 2025–2050, with the two-stock social–ecological model of Case-example II.\n\nENTITIES AND STATE VARIABLES: fish biomass x (Mt, calibrated on ICES SSB of spr.27.22-32), wind capacity w (GW), catch q (Mt/yr) and investment I_w (GW/yr).\n\nPROCESS OVERVIEW: annual steps; logistic growth G(x,w) = (α − ε₁w)x − βx²; x_{t+1} = x_t + G − q_t; w_{t+1} = w_t + I_w − δw_t; benefits b_f, b_w, b_p discounted at r; terminal value of the fleet added to wind.\n\nCALIBRATION: α = 0.483/yr, β = 0.211 per Mt·yr from a surplus-production fit (R² = 0.09); B_MSY = 1.15 Mt, MSY = 0.277 Mt/yr.\n\nSCENARIOS: S0 No wind, ICES rule: PV total 1,952 EUR m, 8 years in the green Kobe zone, 0 years below Blim; S1 Contracted wind, ICES rule: PV total 1,695 EUR m, 8 years in the green Kobe zone, 0 years below Blim; S2 Full wind, rule, strong links: PV total 1,417 EUR m, 7 years in the green Kobe zone, 0 years below Blim; S3 Contracted wind, fixed 2024 catch: PV total 274 EUR m, 0 years in the green Kobe zone, 23 years below Blim.\n\nINDICATORS: every column of the result tables is a ses:OutputVariable or ses:Indicator of data/model_inputs.jsonld, with its definition, formula, interpretation and thresholds.\n\nPROVENANCE AND LICENSING: ICES data under the ICES data policy; EMODnet and national reporting as cited in the input records. The linked assets contain every input snapshot and result table of this run.",
+    "datetime": "2026-11-05T10:02:30+00:00",
+    "start_datetime": "2025-01-01T00:00:00Z",
+    "end_datetime": "2050-12-31T23:59:59Z",
+    "license": "various",
+    "role": "output",
+    "derivedFrom": [
+      "inputs/ices_sprat_spr_27_22-32_2025_summary.json",
+      "inputs/ices_sprat_spr_27_22-32_2025_refpoints.json",
+      "inputs/ices_sprat_spr_27_22-32_2026_summary.json",
+      "inputs/economic_inputs.json",
+      "inputs/polish_offshore_wind_pipeline.json",
+      "inputs/emodnet_windfarms_poland_2026-10-26.json"
+    ]
+  },
+  "wasGeneratedBy": {
+    "provType": "Activity",
+    "id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
+    "endedAtTime": "2026-11-05T10:02:30+00:00",
+    "wasAssociatedWith": {
+      "provType": "SoftwareAgent",
+      "id": "../../baltic_ses_exercise.ipynb",
+      "name": "Baltic SES exercise notebook (ses_model.py)"
+    },
+    "used": [
+      "inputs/ices_sprat_spr_27_22-32_2025_summary.json",
+      "inputs/ices_sprat_spr_27_22-32_2025_refpoints.json",
+      "inputs/ices_sprat_spr_27_22-32_2026_summary.json",
+      "inputs/economic_inputs.json",
+      "inputs/polish_offshore_wind_pipeline.json",
+      "inputs/emodnet_windfarms_poland_2026-10-26.json"
+    ],
+    "generated": [
+      "stac-item.json"
+    ],
+    "startedAtTime": "2026-11-05T10:02:26+00:00"
+  },
+  "assets": {
+    "data": {
+      "href": "baltic-ses-exercise.gpkg",
+      "type": "application/geopackage+sqlite3",
+      "title": "Harmonised wind-farm records (EMODnet points, national projects) and their candidate links",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "result_context": {
+      "href": "exercise-results.context.jsonld",
+      "type": "application/ld+json",
+      "title": "JSON-LD context of the result tables",
+      "roles": [
+        "metadata"
+      ]
+    },
+    "scenario_trajectories": {
+      "href": "scenario_trajectories.csv",
+      "type": "text/csv",
+      "title": "Scenario trajectories 2025–2050 with yearly indicators",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "scenario_trajectories_jsonld": {
+      "href": "scenario_trajectories.jsonld",
+      "type": "application/ld+json",
+      "title": "Scenario trajectories 2025–2050 with yearly indicators (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "scenario_indicators": {
+      "href": "scenario_indicators.csv",
+      "type": "text/csv",
+      "title": "Headline indicators per scenario",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "scenario_indicators_jsonld": {
+      "href": "scenario_indicators.jsonld",
+      "type": "application/ld+json",
+      "title": "Headline indicators per scenario (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "calibration_history": {
+      "href": "calibration_history.csv",
+      "type": "text/csv",
+      "title": "ICES history, surplus production and the growth fit",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "calibration_history_jsonld": {
+      "href": "calibration_history.jsonld",
+      "type": "application/ld+json",
+      "title": "ICES history, surplus production and the growth fit (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "calibration_summary": {
+      "href": "calibration_summary.csv",
+      "type": "text/csv",
+      "title": "Calibration results, reference points and single-value indicators",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "calibration_summary_jsonld": {
+      "href": "calibration_summary.jsonld",
+      "type": "application/ld+json",
+      "title": "Calibration results, reference points and single-value indicators (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "investment_paths": {
+      "href": "investment_paths.csv",
+      "type": "text/csv",
+      "title": "Wind investment paths from the national pipeline",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "investment_paths_jsonld": {
+      "href": "investment_paths.jsonld",
+      "type": "application/ld+json",
+      "title": "Wind investment paths from the national pipeline (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "harvest_rate_search": {
+      "href": "harvest_rate_search.csv",
+      "type": "text/csv",
+      "title": "Total present value of constant harvest rates",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "harvest_rate_search_jsonld": {
+      "href": "harvest_rate_search.jsonld",
+      "type": "application/ld+json",
+      "title": "Total present value of constant harvest rates (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "sustainable_fishery_returns": {
+      "href": "sustainable_fishery_returns.csv",
+      "type": "text/csv",
+      "title": "Sustainable catch and fishery benefit by biomass and wind capacity",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "sustainable_fishery_returns_jsonld": {
+      "href": "sustainable_fishery_returns.jsonld",
+      "type": "application/ld+json",
+      "title": "Sustainable catch and fishery benefit by biomass and wind capacity (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "wind_steady_state_returns": {
+      "href": "wind_steady_state_returns.csv",
+      "type": "text/csv",
+      "title": "Wind revenue, cost and net benefit in steady state",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "wind_steady_state_returns_jsonld": {
+      "href": "wind_steady_state_returns.jsonld",
+      "type": "application/ld+json",
+      "title": "Wind revenue, cost and net benefit in steady state (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "assessment_comparison": {
+      "href": "assessment_comparison.csv",
+      "type": "text/csv",
+      "title": "2025 vs newer ICES assessment: parameters and scenario S1",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "assessment_comparison_jsonld": {
+      "href": "assessment_comparison.jsonld",
+      "type": "application/ld+json",
+      "title": "2025 vs newer ICES assessment: parameters and scenario S1 (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "parameter_checks": {
+      "href": "parameter_checks.csv",
+      "type": "text/csv",
+      "title": "Parameter lineage and unit checks from the annotations",
+      "roles": [
+        "data",
+        "result"
+      ]
+    },
+    "parameter_checks_jsonld": {
+      "href": "parameter_checks.jsonld",
+      "type": "application/ld+json",
+      "title": "Parameter lineage and unit checks from the annotations (JSON-LD, columns defined in model_inputs.jsonld)",
+      "roles": [
+        "data",
+        "result",
+        "metadata"
+      ]
+    },
+    "input_ices_sprat_spr_27_22_32_2025_summary": {
+      "href": "../../data/ices_sprat_spr.27.22-32_2025_summary.csv",
+      "type": "text/csv",
+      "title": "ices_sprat_spr.27.22-32_2025_summary.csv",
+      "description": "ICES SAG SummaryTable, spr.27.22-32, assessment key 20915. Year, SSB and Catches (tonnes, divided by 10^6 to Mt) give x and q; F is compared with FMSY. Used to fit α and β and to start the stock (x₀ = SSB 2025).",
+      "roles": [
+        "input",
+        "metadata"
+      ]
+    },
+    "input_ices_sprat_spr_27_22_32_2025_refpoints": {
+      "href": "../../data/ices_sprat_spr.27.22-32_2025_refpoints.csv",
+      "type": "text/csv",
+      "title": "ices_sprat_spr.27.22-32_2025_refpoints.csv",
+      "description": "ICES SAG FishStockReferencePoints: Blim, Bpa, MSY Btrigger, FMSY. MSY Btrigger sets the ICES-style harvest rule; all four are thresholds of the stock indicators.",
+      "roles": [
+        "input",
+        "metadata"
+      ]
+    },
+    "input_ices_sprat_spr_27_22_32_2026_summary": {
+      "href": "../../data/ices_sprat_spr.27.22-32_2026_summary.csv",
+      "type": "text/csv",
+      "title": "ices_sprat_spr.27.22-32_2026_summary.csv",
+      "description": "ICES SAG SummaryTable, assessment key 22378 (the newer edition). Used only in the freshness check of part 6, to refit the model and compare scenario S1.",
+      "roles": [
+        "input",
+        "metadata"
+      ]
+    },
+    "input_economic_inputs": {
+      "href": "../../data/economic_inputs.csv",
+      "type": "text/csv",
+      "title": "economic_inputs.csv",
+      "description": "parameter, value, unit, status, source: sprat price, wind auction price, Baltica 2 investment and capacity, capacity factor, O&M, lifetime, fishing-cost share and discount rate. status separates DATA from ASSUMPTION.",
+      "roles": [
+        "input",
+        "metadata"
+      ]
+    },
+    "input_polish_offshore_wind_pipeline": {
+      "href": "../../data/polish_offshore_wind_pipeline.csv",
+      "type": "text/csv",
+      "title": "polish_offshore_wind_pipeline.csv",
+      "description": "gramwzielone.pl, 26 Aug 2026: farm, capacity_mw, status_aug2026, first_power_or_completion_year, developer. Gives the investment path I_w(t) (contracted: without Baltic West; full: with it).",
+      "roles": [
+        "input",
+        "metadata"
+      ]
+    },
+    "input_emodnet_windfarms_poland_2026_10_26": {
+      "href": "../../data/emodnet_windfarms_poland_2026-10-26.csv",
+      "type": "text/csv",
+      "title": "emodnet_windfarms_poland_2026-10-26.csv",
+      "description": "EMODnet Human Activities WFS emodnet:windfarms, Poland (snapshot of 26 Oct 2026; the notebook reads the live WFS when LIVE=True). Points with name, status, power_mw, year; harmonised with the national list and linked by name.",
+      "roles": [
+        "input",
+        "metadata"
+      ]
+    },
+    "intermediate_polish_wind_pipeline": {
+      "href": "../../data/polish_wind_pipeline.geojsonld",
+      "type": "application/ld+json",
+      "title": "National pipeline harmonised to the EMODnet vocabulary (GeoJSON-LD, part 2b)",
+      "roles": [
+        "data",
+        "intermediate"
+      ]
+    },
+    "intermediate_emodnet_windfarms": {
+      "href": "../../data/emodnet_windfarms.geojsonld",
+      "type": "application/ld+json",
+      "title": "EMODnet wind farms harmonised (GeoJSON-LD, part 2b)",
+      "roles": [
+        "data",
+        "intermediate"
+      ]
+    },
+    "intermediate_windfarm_match_candidates": {
+      "href": "../../data/windfarm_match_candidates.jsonld",
+      "type": "application/ld+json",
+      "title": "Candidate links between national and EMODnet records (JSON-LD, part 2b)",
+      "roles": [
+        "data",
+        "intermediate"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "related",
+      "href": "../../baltic_ses_exercise.ipynb",
+      "type": "application/x-ipynb+json",
+      "title": "Workflow (notebook) run by the execution"
+    },
+    {
+      "rel": "related",
+      "href": "../../ses_model.py",
+      "type": "text/x-python",
+      "title": "SES model source"
+    },
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-data",
+      "type": "application/schema+json",
+      "title": "SeaDOTs Catalog Data bblock"
+    },
+    {
+      "rel": "via",
+      "href": "execution.json",
+      "type": "application/geo+json",
+      "title": "Execution record (catalog-execution, prov:Activity)"
+    },
+    {
+      "rel": "related",
+      "href": "../../data/model_run_provenance.jsonld",
+      "type": "application/ld+json",
+      "title": "Control parameters of this run (PROV, model_run_provenance.jsonld)"
+    },
+    {
+      "rel": "related",
+      "href": "../../data/model_inputs.jsonld",
+      "type": "application/ld+json",
+      "title": "Parameter, unit, indicator and output-variable definitions (model_inputs.jsonld)"
+    },
+    {
+      "rel": "derived_from",
+      "href": "inputs/ices_sprat_spr_27_22-32_2025_summary.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "derived_from",
+      "href": "inputs/ices_sprat_spr_27_22-32_2025_refpoints.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "derived_from",
+      "href": "inputs/ices_sprat_spr_27_22-32_2026_summary.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "derived_from",
+      "href": "inputs/economic_inputs.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "derived_from",
+      "href": "inputs/polish_offshore_wind_pipeline.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "derived_from",
+      "href": "inputs/emodnet_windfarms_poland_2026-10-26.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

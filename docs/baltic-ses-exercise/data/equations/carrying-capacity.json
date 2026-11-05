@@ -1,0 +1,76 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:carrying-capacity",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Carrying capacity K",
+  "toProperty": "urn:baltic-ses:vocab:carryingCapacity",
+  "equation": "K = \\frac{\\alpha}{\\beta}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:carryingCapacity",
+    "type": "prov:Entity",
+    "name": "Carrying capacity K",
+    "mathExpression": "K = \\frac{\\alpha}{\\beta}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:parameter:alpha",
+      "urn:baltic-ses:parameter:beta"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "\\alpha",
+      "symbolAliases": [
+        "alpha"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:alpha",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:alpha",
+          "bindingRole": "primary",
+          "validityScope": "FIT: surplus-production regression on ICES 2025",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Intrinsic growth rate."
+    },
+    {
+      "symbol": "\\beta",
+      "symbolAliases": [
+        "beta"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:beta",
+      "variableKind": "rateCoefficient",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "urn:baltic-ses:vocab:PER-MegaTONNE-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:beta",
+          "bindingRole": "primary",
+          "validityScope": "FIT: surplus-production regression on ICES 2025",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Density dependence."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:surplus-production-fit",
+  "pipelineStep": "urn:baltic-ses:equation:surplus-production-fit",
+  "implementedBy": "../../ses_model.py#fit_surplus_production",
+  "explanation": "Equation-level record for carrying capacity k; symbols[] is the complete symbol table."
+}

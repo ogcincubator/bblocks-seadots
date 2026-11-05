@@ -1,0 +1,181 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:sustainable-fishery-benefit",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Sustainable fishery benefit",
+  "toProperty": "urn:baltic-ses:vocab:sustainableFisheryBenefit",
+  "equation": "b_f^{*} = p\\,q^{*} - (c_1 + \\varepsilon_2 w)\\frac{(q^{*})^{c_2}}{x}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:sustainableFisheryBenefit",
+    "type": "prov:Entity",
+    "name": "Sustainable fishery benefit at a given biomass",
+    "mathExpression": "b_f^{*} = p\\,q^{*} - (c_1 + \\varepsilon_2 w)\\frac{(q^{*})^{c_2}}{x}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:parameter:p",
+      "urn:baltic-ses:vocab:sustainableCatch",
+      "urn:baltic-ses:parameter:cof1",
+      "urn:baltic-ses:parameter:eps2",
+      "urn:baltic-ses:vocab:windCapacity",
+      "urn:baltic-ses:parameter:cof2",
+      "urn:baltic-ses:model-variable:x"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "p",
+      "fromProperty": "urn:baltic-ses:parameter:p",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:p",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:eumofa-sprat-price"
+        }
+      ],
+      "explanation": "Fish price (first-sale price of sprat)."
+    },
+    {
+      "symbol": "q^{*}",
+      "symbolAliases": [
+        "q"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:sustainableCatch",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:sustainableCatch",
+          "bindingRole": "primary",
+          "validityScope": "sustainable_fishery_returns table"
+        }
+      ],
+      "explanation": "Catch in the model, per year."
+    },
+    {
+      "symbol": "c_1",
+      "symbolAliases": [
+        "cof1"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cof1",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "subtract",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cof1",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Fishing cost scale."
+    },
+    {
+      "symbol": "\\varepsilon_2",
+      "symbolAliases": [
+        "eps2"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:eps2",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:eps2",
+          "bindingRole": "primary",
+          "validityScope": "ASSUMPTION; 1 % of c_1 per GW in base, 5 % in S2"
+        }
+      ],
+      "explanation": "Wind effect on fishing cost, per GW."
+    },
+    {
+      "symbol": "w",
+      "symbolAliases": [
+        "w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windCapacity",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windCapacity",
+          "bindingRole": "primary",
+          "validityScope": "column wind_capacity of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Installed wind capacity."
+    },
+    {
+      "symbol": "c_2",
+      "symbolAliases": [
+        "cof2"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cof2",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cof2",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Catch-cost exponent."
+    },
+    {
+      "symbol": "x",
+      "symbolAliases": [
+        "x"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:x",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomass",
+          "bindingRole": "primary",
+          "validityScope": "column biomass of outputs/*/scenario_trajectories.jsonld"
+        },
+        {
+          "variable": "urn:baltic-ses:variable:sprat-ssb",
+          "bindingRole": "alternate",
+          "validityScope": "x_0 and calibration: ICES SSB (tonnes / 10^6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Fish biomass in the model, calibrated on ICES spawning-stock biomass."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:fishery-benefit",
+  "pipelineStep": "urn:baltic-ses:equation:fishery-benefit",
+  "implementedBy": "../../ses_model.py#sustainable_fishery_returns",
+  "explanation": "Equation-level record for sustainable fishery benefit; symbols[] is the complete symbol table."
+}

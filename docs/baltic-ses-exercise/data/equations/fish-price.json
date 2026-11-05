@@ -1,0 +1,52 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:fish-price",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Fish price in model units",
+  "toProperty": "urn:baltic-ses:parameter:p",
+  "equation": "p = 1000\\,p_{kg}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:p",
+    "type": "prov:Entity",
+    "name": "Fish price",
+    "mathExpression": "p = 1000\\,p_{kg}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:sprat-first-sale-price"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "p_{kg}",
+      "symbolAliases": [
+        "sprat_first_sale_price_PL_2024"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-first-sale-price",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:economic-inputs#sprat_first_sale_price_PL_2024",
+          "bindingRole": "primary",
+          "validityScope": "row of economic_inputs.csv",
+          "evidence": "urn:baltic-ses:dataset:eumofa-sprat-price"
+        }
+      ],
+      "explanation": "First-sale price of sprat, EUR/kg."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:derived-parameters",
+  "pipelineStep": "urn:baltic-ses:equation:derived-parameters",
+  "implementedBy": "../../ses_model.py#build_parameter_set",
+  "explanation": "EUR/kg × 1000 = EUR million per million tonnes."
+}

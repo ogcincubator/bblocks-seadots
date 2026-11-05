@@ -1,0 +1,141 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:rotor-physics-curve",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Rotor-physics power curve",
+  "toProperty": "urn:baltic-ses:variable:power-curve-high",
+  "equation": "P_{high}(v) = \\min\\left(C_{p,ref}(v)\\,\\tfrac12 \\rho A v^{3},\\ P_r\\right)",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:variable:power-curve-high",
+    "type": "prov:Entity",
+    "name": "Rotor-physics power curve",
+    "mathExpression": "P_{high}(v) = \\min\\left(C_{p,ref}(v)\\,\\tfrac12 \\rho A v^{3},\\ P_r\\right)",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:iea15mw-cp",
+      "urn:baltic-ses:variable:air-density",
+      "urn:baltic-ses:variable:swept-area",
+      "urn:baltic-ses:variable:wind-speed",
+      "urn:baltic-ses:variable:rated-power"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "C_{p,ref}",
+      "symbolAliases": [
+        "cp"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:iea15mw-cp",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#cp",
+          "bindingRole": "primary",
+          "validityScope": "iea15mw_reference_power_curve.csv",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Power coefficient of the reference rotor."
+    },
+    {
+      "symbol": "\\rho",
+      "symbolAliases": [
+        "rho"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:air-density",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Density",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:air-density",
+          "bindingRole": "primary",
+          "validityScope": "constant 1.225 kg m-3"
+        }
+      ],
+      "explanation": "Air density."
+    },
+    {
+      "symbol": "A",
+      "symbolAliases": [
+        "swept_area_m2"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:swept-area",
+      "variableKind": "featureOfInterest",
+      "dimensionKind": "quantitykind:Area",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#swept_area_m2",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Swept rotor area."
+    },
+    {
+      "symbol": "v",
+      "symbolAliases": [
+        "v_b"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:wind-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "primary",
+          "validityScope": "1 m/s bins at hub height",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        }
+      ],
+      "explanation": "Wind speed (bin centre)."
+    },
+    {
+      "symbol": "P_r",
+      "symbolAliases": [
+        "rated_kw"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:rated-power",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "other",
+      "operator": "other",
+      "unit": "http://qudt.org/vocab/unit/MegaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#rated_kw",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Rated power of the turbine."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:rotor-physics-curve",
+  "pipelineStep": "urn:baltic-ses:equation:rotor-physics-curve",
+  "implementedBy": "../../ses_production.py#rotor_physics_curve",
+  "explanation": "Equation-level record for rotor-physics power curve; symbols[] is the complete symbol table."
+}

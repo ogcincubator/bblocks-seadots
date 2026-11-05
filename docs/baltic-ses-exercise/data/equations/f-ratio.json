@@ -1,0 +1,77 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:f-ratio",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Fishing mortality relative to FMSY",
+  "toProperty": "urn:baltic-ses:vocab:fRatio",
+  "equation": "R_{F,y} = \\frac{F_y}{F_{MSY}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:fRatio",
+    "type": "prov:Entity",
+    "name": "Fishing mortality relative to FMSY (ICES)",
+    "mathExpression": "R_{F,y} = \\frac{F_y}{F_{MSY}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:fishingMortality",
+      "urn:baltic-ses:reference-point:FMSY"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "F_y",
+      "symbolAliases": [
+        "F"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:fishingMortality",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#F",
+          "bindingRole": "primary",
+          "validityScope": "ICES fishing mortality, ages 3-5",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "ICES fishing mortality in year y."
+    },
+    {
+      "symbol": "F_{MSY}",
+      "symbolAliases": [
+        "FMSY"
+      ],
+      "fromProperty": "urn:baltic-ses:reference-point:FMSY",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#FMSY",
+          "bindingRole": "primary",
+          "validityScope": "ICES FishStockReferencePoints, assessment 2025",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "FMSY (ICES reference point)."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-exercise-indicators",
+    "name": "Baltic SES exercise indicators (stored run)",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_exercise_product.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:surplus-production-fit",
+  "pipelineStep": "urn:baltic-ses:equation:surplus-production-fit",
+  "implementedBy": "../../ses_exercise_product.py#build_tables",
+  "explanation": "Equation-level record for fishing mortality relative to fmsy; symbols[] is the complete symbol table."
+}

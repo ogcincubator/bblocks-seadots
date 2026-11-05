@@ -1,0 +1,281 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "ses": "urn:baltic-ses:vocab:",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "ResultTable": "ses:ResultTable",
+    "title": "dct:title",
+    "isPartOf": {
+      "@id": "dct:isPartOf",
+      "@type": "@id"
+    },
+    "generatedBy": {
+      "@id": "prov:wasGeneratedBy",
+      "@type": "@id"
+    },
+    "alternateOf": {
+      "@id": "prov:alternateOf",
+      "@type": "@id"
+    },
+    "definedBy": {
+      "@id": "rdfs:isDefinedBy",
+      "@type": "@id"
+    },
+    "rows": {
+      "@id": "ses:row",
+      "@container": "@set"
+    },
+    "estimates": {
+      "@id": "ses:estimate",
+      "@container": "@set"
+    },
+    "scenario": "ses:scenario",
+    "wind_dataset": "ses:windDataset",
+    "power_curve": "ses:powerCurve",
+    "configuration": "ses:configuration",
+    "wind_site": "ses:windSite",
+    "project": "ses:project",
+    "turbine_model": "ses:turbineModel",
+    "capacity_factor": {
+      "@id": "ses:capacityFactor",
+      "@type": "xsd:double"
+    },
+    "gross_capacity_factor": {
+      "@id": "ses:grossCapacityFactor",
+      "@type": "xsd:double"
+    },
+    "gross_cf_band": "ses:grossCapacityFactorBand",
+    "net_capacity_factor": {
+      "@id": "ses:netCapacityFactor",
+      "@type": "xsd:double"
+    },
+    "wind_revenue_per_gw": {
+      "@id": "ses:windRevenuePerGW",
+      "@type": "xsd:double"
+    },
+    "pv_wind": {
+      "@id": "ses:pvWind",
+      "@type": "xsd:double"
+    },
+    "pv_fishery": {
+      "@id": "ses:pvFishery",
+      "@type": "xsd:double"
+    },
+    "pv_public": {
+      "@id": "ses:pvPublic",
+      "@type": "xsd:double"
+    },
+    "pv_total": {
+      "@id": "ses:pvTotal",
+      "@type": "xsd:double"
+    },
+    "turbine_count": {
+      "@id": "ses:turbineCount",
+      "@type": "xsd:double"
+    },
+    "rotor_diameter": {
+      "@id": "ses:rotorDiameter",
+      "@type": "xsd:double"
+    },
+    "hub_height_osm": {
+      "@id": "ses:hubHeightOsm",
+      "@type": "xsd:double"
+    },
+    "hub_height": {
+      "@id": "ses:hubHeight",
+      "@type": "xsd:double"
+    },
+    "unit_power": {
+      "@id": "ses:unitPower",
+      "@type": "xsd:double"
+    },
+    "power_from_turbines": {
+      "@id": "ses:powerFromTurbines",
+      "@type": "xsd:double"
+    },
+    "power_national": {
+      "@id": "ses:powerNational",
+      "@type": "xsd:double"
+    },
+    "scenario_label": "ses:scenarioLabel",
+    "year": "ses:year",
+    "biomass": {
+      "@id": "ses:biomass",
+      "@type": "xsd:double"
+    },
+    "wind_capacity": {
+      "@id": "ses:windCapacity",
+      "@type": "xsd:double"
+    },
+    "catch": {
+      "@id": "ses:catch",
+      "@type": "xsd:double"
+    },
+    "investment": {
+      "@id": "ses:investment",
+      "@type": "xsd:double"
+    },
+    "investment_contracted": {
+      "@id": "ses:investmentContracted",
+      "@type": "xsd:double"
+    },
+    "investment_full": {
+      "@id": "ses:investmentFull",
+      "@type": "xsd:double"
+    },
+    "fishery_benefit": {
+      "@id": "ses:fisheryBenefit",
+      "@type": "xsd:double"
+    },
+    "wind_benefit": {
+      "@id": "ses:windBenefit",
+      "@type": "xsd:double"
+    },
+    "passive_use_benefit": {
+      "@id": "ses:passiveUseBenefit",
+      "@type": "xsd:double"
+    },
+    "total_benefit": {
+      "@id": "ses:totalBenefit",
+      "@type": "xsd:double"
+    },
+    "discount_factor": {
+      "@id": "ses:discountFactor",
+      "@type": "xsd:double"
+    },
+    "used_in_fit": "ses:usedInFit",
+    "surplus_observed": {
+      "@id": "ses:surplusObserved",
+      "@type": "xsd:double"
+    },
+    "surplus_fitted": {
+      "@id": "ses:surplusFitted",
+      "@type": "xsd:double"
+    },
+    "fishing_mortality": {
+      "@id": "ses:fishingMortality",
+      "@type": "xsd:double"
+    },
+    "wind_revenue": {
+      "@id": "ses:windRevenue",
+      "@type": "xsd:double"
+    },
+    "wind_cost": {
+      "@id": "ses:windCost",
+      "@type": "xsd:double"
+    },
+    "is_best": "ses:isBest",
+    "indicator": {
+      "@id": "ses:indicatorRef",
+      "@type": "@id"
+    },
+    "edition": "ses:edition",
+    "value": "ses:quantityValue",
+    "parameter": {
+      "@id": "ses:parameterRef",
+      "@type": "@id"
+    },
+    "evidence_status": {
+      "@id": "ses:evidenceStatusRef",
+      "@type": "@id"
+    },
+    "value_in_model": "ses:valueInModel",
+    "source_datasets": {
+      "@id": "ses:sourceDatasets",
+      "@type": "@id"
+    },
+    "unit_check": "ses:unitCheck",
+    "record": {
+      "@id": "ses:windfarmRecord",
+      "@type": "@id"
+    },
+    "biomass_ratio": {
+      "@id": "ses:biomassRatio",
+      "@type": "xsd:double"
+    },
+    "btrigger_ratio": {
+      "@id": "ses:btriggerRatio",
+      "@type": "xsd:double"
+    },
+    "years_below_btrigger": {
+      "@id": "ses:yearsBelowBtrigger",
+      "@type": "xsd:double"
+    },
+    "years_below_blim": {
+      "@id": "ses:yearsBelowBlim",
+      "@type": "xsd:double"
+    },
+    "min_biomass_ratio": {
+      "@id": "ses:minBiomassRatio",
+      "@type": "xsd:double"
+    },
+    "biomass_ratio_2050": {
+      "@id": "ses:biomassRatioEnd",
+      "@type": "xsd:double"
+    },
+    "harvest_rate": {
+      "@id": "ses:harvestRate",
+      "@type": "xsd:double"
+    },
+    "harvest_ratio": {
+      "@id": "ses:harvestRatio",
+      "@type": "xsd:double"
+    },
+    "kobe_zone": "ses:kobeZone",
+    "years_in_green": {
+      "@id": "ses:yearsInGreen",
+      "@type": "xsd:double"
+    },
+    "f_ratio": {
+      "@id": "ses:fRatio",
+      "@type": "xsd:double"
+    },
+    "cumulative_catch": {
+      "@id": "ses:cumulativeCatch",
+      "@type": "xsd:double"
+    },
+    "wind_capacity_2050": {
+      "@id": "ses:windCapacityEnd",
+      "@type": "xsd:double"
+    },
+    "pv_net_revenue_per_gw": {
+      "@id": "ses:pvNetRevenuePerGW",
+      "@type": "xsd:double"
+    },
+    "r_squared": {
+      "@id": "ses:rSquared",
+      "@type": "xsd:double"
+    },
+    "carrying_capacity": {
+      "@id": "ses:carryingCapacity",
+      "@type": "xsd:double"
+    },
+    "b_msy": {
+      "@id": "ses:bmsy",
+      "@type": "xsd:double"
+    },
+    "msy": {
+      "@id": "ses:msy",
+      "@type": "xsd:double"
+    },
+    "sustainable_catch": {
+      "@id": "ses:sustainableCatch",
+      "@type": "xsd:double"
+    },
+    "sustainable_fishery_benefit": {
+      "@id": "ses:sustainableFisheryBenefit",
+      "@type": "xsd:double"
+    },
+    "wind_net_benefit": {
+      "@id": "ses:windNetBenefitSteady",
+      "@type": "xsd:double"
+    },
+    "best_harvest_rate": {
+      "@id": "ses:bestHarvestRate",
+      "@type": "xsd:double"
+    }
+  }
+}

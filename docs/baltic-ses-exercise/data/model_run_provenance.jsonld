@@ -128,11 +128,50 @@
       "@type": "@id",
       "@container": "@set"
     },
-    "term": "ses:jsonTerm"
+    "term": "ses:jsonTerm",
+    "step": {
+      "@id": "ses:pipelineStep",
+      "@type": "xsd:integer"
+    },
+    "stage": "ses:pipelineStage",
+    "tex": "ses:texExpression",
+    "implementedBy": "ses:implementedBy",
+    "inputs": {
+      "@id": "ses:usesQuantity",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "outputs": {
+      "@id": "ses:producesQuantity",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "definition": "skos:definition",
+    "interpretation": "ses:interpretation",
+    "family": "ses:indicatorFamily",
+    "better": "ses:desirableDirection",
+    "thresholds": {
+      "@id": "ses:threshold",
+      "@container": "@set"
+    },
+    "level": {
+      "@id": "ses:thresholdLevel",
+      "@type": "xsd:double"
+    },
+    "levelFrom": {
+      "@id": "ses:thresholdLevelFrom",
+      "@type": "@id"
+    },
+    "basedOn": {
+      "@id": "ses:basedOn",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "valueType": "ses:valueType"
   },
   "@graph": [
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "@type": "prov:Activity",
       "label": "baltic_ses_exercise.ipynb run",
       "used": [
@@ -142,263 +181,222 @@
         "urn:baltic-ses:dataset:national",
         "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
       ],
-      "note": "LIVE=True, FIT_FROM=1974"
+      "generated": [
+        "../outputs/exercise/stac-item.json"
+      ],
+      "note": "LIVE=True, FIT_FROM=1974, cof2=1.1, cofe2=1.0, pu2=0.9, pu3=-0.05, eps1=0.0, eps2_share=0.01, w0=0.0"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:alpha",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:alpha",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:alpha"
       ],
       "label": "alpha = 0.483422",
-      "status": "ses:FIT"
+      "value": 0.4834219576632873,
+      "status": "ses:FIT",
+      "unit": "unit:PER-YR"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:beta",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:beta",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:beta"
       ],
       "label": "beta = 0.210988",
-      "status": "ses:FIT"
+      "value": 0.21098849823663465,
+      "status": "ses:FIT",
+      "unit": "ses:PER-MegaTONNE-YR"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:x0",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:p",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
-      "derivedFrom": [
-        "urn:baltic-ses:parameter:x0"
-      ],
-      "label": "x0 = 0.572087",
-      "status": "ses:DATA"
-    },
-    {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:p",
-      "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:p"
       ],
       "label": "p = 400",
-      "status": "ses:DATA"
+      "value": 400.0,
+      "status": "ses:DATA",
+      "unit": "ses:MegaEUR-PER-MegaTONNE"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:cof1",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:cof1",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:cof1"
       ],
       "label": "cof1 = 234.273",
+      "value": 234.27297907187008,
       "status": "ses:ASSUMPTION"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:cof2",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:cof2",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:cof2"
       ],
       "label": "cof2 = 1.1",
-      "status": "ses:ASSUMPTION"
+      "value": 1.1,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:pe",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:pe",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:pe"
       ],
       "label": "pe = 453.33",
-      "status": "ses:ASSUMPTION"
+      "value": 453.33,
+      "status": "ses:ASSUMPTION",
+      "unit": "ses:MegaEUR-PER-GigaW-YR"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:cofe1",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:cofe1",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:cofe1"
       ],
       "label": "cofe1 = 60",
-      "status": "ses:ASSUMPTION"
+      "value": 60.0,
+      "status": "ses:ASSUMPTION",
+      "unit": "ses:MegaEUR-PER-GigaW-YR"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:cofe2",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:cofe2",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:cofe2"
       ],
       "label": "cofe2 = 1",
-      "status": "ses:ASSUMPTION"
+      "value": 1.0,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:Iwp",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:Iwp",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:Iwp"
       ],
       "label": "Iwp = 4740",
-      "status": "ses:DATA"
+      "value": 4740.0,
+      "status": "ses:DATA",
+      "unit": "ses:MegaEUR-PER-GigaW"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:dl",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:dl",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:dl"
       ],
       "label": "dl = 0.0333333",
-      "status": "ses:ASSUMPTION"
+      "value": 0.03333333333333333,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:PER-YR"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:roi",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:pu1",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
-      "derivedFrom": [
-        "urn:baltic-ses:parameter:roi"
-      ],
-      "label": "roi = 0.05",
-      "status": "ses:ASSUMPTION"
-    },
-    {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:pu1",
-      "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:pu1"
       ],
       "label": "pu1 = 50.3042",
+      "value": 50.304160920088556,
       "status": "ses:ASSUMPTION"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:pu2",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:pu2",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:pu2"
       ],
       "label": "pu2 = 0.9",
-      "status": "ses:ASSUMPTION"
+      "value": 0.9,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:pu3",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:pu3",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:pu3"
       ],
       "label": "pu3 = -0.05",
-      "status": "ses:ASSUMPTION"
+      "value": -0.05,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:eps1",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:eps1",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:eps1"
       ],
       "label": "eps1 = 0",
+      "value": 0.0,
       "status": "ses:ASSUMPTION"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:eps2",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:eps2",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:eps2"
       ],
       "label": "eps2 = 2.34273",
+      "value": 2.342729790718701,
       "status": "ses:ASSUMPTION"
     },
     {
-      "@id": "urn:baltic-ses:run:20261104T221009Z:w0",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:x0",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:run:20261104T221009Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
+      "derivedFrom": [
+        "urn:baltic-ses:parameter:x0"
+      ],
+      "label": "x0 = 0.572087",
+      "value": 0.572087,
+      "status": "ses:DATA",
+      "unit": "ses:MegaTONNE"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:w0",
+      "@type": "prov:Entity",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
         "urn:baltic-ses:parameter:w0"
       ],
       "label": "w0 = 0",
-      "status": "ses:DATA"
+      "value": 0.0,
+      "status": "ses:DATA",
+      "unit": "unit:GigaW"
     },
     {
-      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
-      "@type": "prov:Activity",
-      "label": "baltic_ses_production_extension.ipynb run",
-      "used": [
-        "urn:baltic-ses:dataset:national-windfarm-areas",
-        "urn:baltic-ses:dataset:open-meteo-wind",
-        "urn:baltic-ses:dataset:osm-turbines",
-        "urn:baltic-ses:dataset:turbine-specs",
-        "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
-      ],
-      "generated": [
-        "../outputs/production/stac-item.json"
-      ],
-      "note": "AVAILABILITY=0.95, ELECTRICAL=0.98, WAKE_K=0.04; p_e from the production extension's capacity factor"
-    },
-    {
-      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:availability",
+      "@id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z:roi",
       "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
       "derivedFrom": [
-        "urn:baltic-ses:parameter:availability"
+        "urn:baltic-ses:parameter:roi"
       ],
-      "label": "availability = 0.95",
-      "value": 0.95,
+      "label": "roi = 0.05",
+      "value": 0.05,
       "status": "ses:ASSUMPTION",
-      "unit": "unit:UNITLESS"
-    },
-    {
-      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:electrical_efficiency",
-      "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
-      "derivedFrom": [
-        "urn:baltic-ses:parameter:electrical_efficiency"
-      ],
-      "label": "electrical_efficiency = 0.98",
-      "value": 0.98,
-      "status": "ses:ASSUMPTION",
-      "unit": "unit:UNITLESS"
-    },
-    {
-      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:wake_decay_k",
-      "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
-      "derivedFrom": [
-        "urn:baltic-ses:parameter:wake_decay_k"
-      ],
-      "label": "wake_decay_k = 0.04",
-      "value": 0.04,
-      "status": "ses:ASSUMPTION",
-      "unit": "unit:UNITLESS"
-    },
-    {
-      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:capacity_factor",
-      "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
-      "derivedFrom": [
-        "urn:baltic-ses:parameter:capacity_factor"
-      ],
-      "label": "capacity_factor = 0.464481",
-      "value": 0.46448142815492555,
-      "status": "ses:FIT",
-      "unit": "unit:UNITLESS"
-    },
-    {
-      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:pe",
-      "@type": "prov:Entity",
-      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
-      "derivedFrom": [
-        "urn:baltic-ses:parameter:pe"
-      ],
-      "label": "pe = 467.919",
-      "value": 467.918590723272,
-      "status": "ses:ASSUMPTION",
-      "unit": "ses:MegaEUR-PER-GigaW-YR"
+      "unit": "unit:PER-YR"
     }
   ]
 }

@@ -1,0 +1,111 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:surplus-production-observed",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Observed surplus production",
+  "toProperty": "urn:baltic-ses:vocab:surplusObserved",
+  "equation": "S_t = x_{t+1} - x_t + q_t",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:surplusObserved",
+    "type": "prov:Entity",
+    "name": "Observed surplus production S_t (per year)",
+    "mathExpression": "S_t = x_{t+1} - x_t + q_t",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:sprat-ssb",
+      "urn:baltic-ses:variable:sprat-catch"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "x_t",
+      "symbolAliases": [
+        "SSB_t"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-ssb",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#SSB",
+          "bindingRole": "primary",
+          "validityScope": "ICES SAG SummaryTable, spr.27.22-32, assessment 2025; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        },
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-22378#SSB",
+          "bindingRole": "alternate",
+          "validityScope": "assessment 2026 (freshness check, part 6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-22378"
+        }
+      ],
+      "explanation": "ICES spawning-stock biomass in year t."
+    },
+    {
+      "symbol": "x_{t+1}",
+      "symbolAliases": [
+        "SSB_t"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-ssb",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#SSB",
+          "bindingRole": "primary",
+          "validityScope": "ICES SAG SummaryTable, spr.27.22-32, assessment 2025; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        },
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-22378#SSB",
+          "bindingRole": "alternate",
+          "validityScope": "assessment 2026 (freshness check, part 6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-22378"
+        }
+      ],
+      "explanation": "ICES SSB in the following year."
+    },
+    {
+      "symbol": "q_t",
+      "symbolAliases": [
+        "Catches_t"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-catch",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#Catches",
+          "bindingRole": "primary",
+          "validityScope": "ICES SAG SummaryTable; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "ICES total catch in year t."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:surplus-production-fit",
+  "pipelineStep": "urn:baltic-ses:equation:surplus-production-fit",
+  "implementedBy": "../../ses_model.py#fit_surplus_production",
+  "explanation": "Equation-level record for observed surplus production; symbols[] is the complete symbol table."
+}

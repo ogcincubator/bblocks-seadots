@@ -1,0 +1,83 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:years-in-green",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Years in the green Kobe zone",
+  "toProperty": "urn:baltic-ses:vocab:yearsInGreen",
+  "equation": "N_{green} = \\sum_{t=2025}^{2050} \\mathbf{1}\\left[R_{B,t} \\ge 0.99 \\wedge R_{h,t} \\le 1.01\\right]",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:yearsInGreen",
+    "type": "prov:Entity",
+    "name": "Years in the green Kobe zone",
+    "mathExpression": "N_{green} = \\sum_{t=2025}^{2050} \\mathbf{1}\\left[R_{B,t} \\ge 0.99 \\wedge R_{h,t} \\le 1.01\\right]",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:biomassRatio",
+      "urn:baltic-ses:vocab:harvestRatio"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:SimulationYear",
+      "indexSymbol": "t"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "R_{B,t}",
+      "symbolAliases": [
+        "x/B_MSY"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:biomassRatio",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:SimulationYear",
+      "equationRole": "input",
+      "operator": "other",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomassRatio",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Biomass relative to B_MSY."
+    },
+    {
+      "symbol": "R_{h,t}",
+      "symbolAliases": [
+        "h/h_MSY"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:harvestRatio",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:SimulationYear",
+      "equationRole": "input",
+      "operator": "other",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:harvestRatio",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Harvest rate relative to h_MSY."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-exercise-indicators",
+    "name": "Baltic SES exercise indicators (stored run)",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_exercise_product.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:stocks",
+  "pipelineStep": "urn:baltic-ses:equation:stocks",
+  "implementedBy": "../../ses_exercise_product.py#scenario_summary",
+  "explanation": "Green Kobe quadrant with a 1 % tolerance around the reference lines."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:depreciation",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Depreciation rate",
+  "toProperty": "urn:baltic-ses:parameter:dl",
+  "equation": "\\delta = \\frac{1}{L}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:dl",
+    "type": "prov:Entity",
+    "name": "Depreciation rate",
+    "mathExpression": "\\delta = \\frac{1}{L}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:turbine-lifetime"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "L",
+      "symbolAliases": [
+        "turbine_lifetime"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:turbine-lifetime",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "divide",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:economic-inputs#turbine_lifetime",
+          "bindingRole": "primary",
+          "validityScope": "row of economic_inputs.csv",
+          "evidence": "urn:baltic-ses:dataset:economic-inputs"
+        }
+      ],
+      "explanation": "Turbine lifetime, years."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:derived-parameters",
+  "pipelineStep": "urn:baltic-ses:equation:derived-parameters",
+  "implementedBy": "../../ses_model.py#build_parameter_set",
+  "explanation": "Equation-level record for depreciation rate; symbols[] is the complete symbol table."
+}

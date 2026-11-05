@@ -1,0 +1,143 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:passive-use",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Passive-use benefit",
+  "toProperty": "urn:baltic-ses:vocab:passiveUseBenefit",
+  "equation": "b_{p,t} = u_1 (x_t + 1)^{u_2} (w_t + 1)^{u_3}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:passiveUseBenefit",
+    "type": "prov:Entity",
+    "name": "Passive-use benefit b_p (per year)",
+    "mathExpression": "b_{p,t} = u_1 (x_t + 1)^{u_2} (w_t + 1)^{u_3}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:parameter:pu1",
+      "urn:baltic-ses:model-variable:x",
+      "urn:baltic-ses:parameter:pu2",
+      "urn:baltic-ses:vocab:windCapacity",
+      "urn:baltic-ses:parameter:pu3"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "u_1",
+      "symbolAliases": [
+        "pu1"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:pu1",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:pu1",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Passive-use scale."
+    },
+    {
+      "symbol": "x_t",
+      "symbolAliases": [
+        "x"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:x",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "transform",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomass",
+          "bindingRole": "primary",
+          "validityScope": "column biomass of outputs/*/scenario_trajectories.jsonld"
+        },
+        {
+          "variable": "urn:baltic-ses:variable:sprat-ssb",
+          "bindingRole": "alternate",
+          "validityScope": "x_0 and calibration: ICES SSB (tonnes / 10^6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Fish biomass in the model, calibrated on ICES spawning-stock biomass."
+    },
+    {
+      "symbol": "u_2",
+      "symbolAliases": [
+        "pu2"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:pu2",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:pu2",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Passive-use exponent for fish."
+    },
+    {
+      "symbol": "w_t",
+      "symbolAliases": [
+        "w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windCapacity",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windCapacity",
+          "bindingRole": "primary",
+          "validityScope": "column wind_capacity of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Installed wind capacity."
+    },
+    {
+      "symbol": "u_3",
+      "symbolAliases": [
+        "pu3"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:pu3",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:pu3",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Passive-use exponent for wind."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:passive-use",
+  "pipelineStep": "urn:baltic-ses:equation:passive-use",
+  "implementedBy": "../../ses_model.py#simulate",
+  "explanation": "Equation-level record for passive-use benefit; symbols[] is the complete symbol table."
+}

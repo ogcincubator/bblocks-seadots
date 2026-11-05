@@ -1,0 +1,114 @@
+{
+  "id": "urn:baltic-ses:execution:baltic-ses-exercise-20261105T100230Z",
+  "type": "Feature",
+  "itemType": "record",
+  "conformsTo": [
+    "https://docs.ogc.org/is/20-004/20-004.html",
+    "http://www.w3.org/TR/prov-o/"
+  ],
+  "geometry": null,
+  "properties": {
+    "type": "Execution",
+    "title": "Baltic SES exercise run baltic-ses-exercise-20261105T100230Z",
+    "workflow": "../../baltic_ses_exercise.ipynb",
+    "startTime": "2026-11-05T10:02:26+00:00",
+    "endTime": "2026-11-05T10:02:30+00:00",
+    "status": "completed",
+    "parameters": {
+      "LIVE": true,
+      "FIT_FROM": 1974,
+      "cof2": 1.1,
+      "cofe2": 1.0,
+      "pu2": 0.9,
+      "pu3": -0.05,
+      "eps1": 0.0,
+      "eps2_share": 0.01,
+      "w0": 0.0,
+      "scenarios": {
+        "S0": {
+          "label": "No wind, ICES rule",
+          "wind_path_gw": 0.0,
+          "eps1": 0.0,
+          "eps2": 2.342729790718701
+        },
+        "S1": {
+          "label": "Contracted wind, ICES rule",
+          "wind_path_gw": 9.29,
+          "eps1": 0.0,
+          "eps2": 2.342729790718701
+        },
+        "S2": {
+          "label": "Full wind, rule, strong links",
+          "wind_path_gw": 13.39,
+          "eps1": 0.0018051604094969655,
+          "eps2": 11.713648953593506
+        },
+        "S3": {
+          "label": "Contracted wind, fixed 2024 catch",
+          "wind_path_gw": 9.29,
+          "eps1": 0.0,
+          "eps2": 2.342729790718701
+        }
+      }
+    },
+    "inputRecords": [
+      "inputs/ices_sprat_spr_27_22-32_2025_summary.json",
+      "inputs/ices_sprat_spr_27_22-32_2025_refpoints.json",
+      "inputs/ices_sprat_spr_27_22-32_2026_summary.json",
+      "inputs/economic_inputs.json",
+      "inputs/polish_offshore_wind_pipeline.json",
+      "inputs/emodnet_windfarms_poland_2026-10-26.json"
+    ],
+    "outputRecords": [
+      "stac-item.json"
+    ]
+  },
+  "links": [
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-execution",
+      "type": "application/schema+json"
+    },
+    {
+      "rel": "related",
+      "href": "../../baltic_ses_exercise.ipynb",
+      "type": "application/x-ipynb+json",
+      "title": "Workflow (notebook)"
+    },
+    {
+      "rel": "related",
+      "href": "inputs/ices_sprat_spr_27_22-32_2025_summary.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "related",
+      "href": "inputs/ices_sprat_spr_27_22-32_2025_refpoints.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "related",
+      "href": "inputs/ices_sprat_spr_27_22-32_2026_summary.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "related",
+      "href": "inputs/economic_inputs.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "related",
+      "href": "inputs/polish_offshore_wind_pipeline.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "related",
+      "href": "inputs/emodnet_windfarms_poland_2026-10-26.json",
+      "type": "application/geo+json"
+    },
+    {
+      "rel": "related",
+      "href": "stac-item.json",
+      "type": "application/geo+json"
+    }
+  ]
+}

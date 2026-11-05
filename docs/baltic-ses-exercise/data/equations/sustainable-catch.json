@@ -1,0 +1,146 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:sustainable-catch",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Sustainable catch",
+  "toProperty": "urn:baltic-ses:vocab:sustainableCatch",
+  "equation": "q^{*} = \\max\\left(0, (\\alpha - \\varepsilon_1 w) x - \\beta x^{2}\\right)",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:sustainableCatch",
+    "type": "prov:Entity",
+    "name": "Sustainable catch at a given biomass",
+    "mathExpression": "q^{*} = \\max\\left(0, (\\alpha - \\varepsilon_1 w) x - \\beta x^{2}\\right)",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:parameter:alpha",
+      "urn:baltic-ses:parameter:eps1",
+      "urn:baltic-ses:vocab:windCapacity",
+      "urn:baltic-ses:model-variable:x",
+      "urn:baltic-ses:parameter:beta"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "\\alpha",
+      "symbolAliases": [
+        "alpha"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:alpha",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:alpha",
+          "bindingRole": "primary",
+          "validityScope": "FIT: surplus-production regression on ICES 2025",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Intrinsic growth rate."
+    },
+    {
+      "symbol": "\\varepsilon_1",
+      "symbolAliases": [
+        "eps1"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:eps1",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "subtract",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:eps1",
+          "bindingRole": "primary",
+          "validityScope": "ASSUMPTION; 0 in base, 5 % of α at full build-out in S2"
+        }
+      ],
+      "explanation": "Wind effect on fish growth, per GW."
+    },
+    {
+      "symbol": "w",
+      "symbolAliases": [
+        "w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windCapacity",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windCapacity",
+          "bindingRole": "primary",
+          "validityScope": "column wind_capacity of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Installed wind capacity."
+    },
+    {
+      "symbol": "x",
+      "symbolAliases": [
+        "x"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:x",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomass",
+          "bindingRole": "primary",
+          "validityScope": "column biomass of outputs/*/scenario_trajectories.jsonld"
+        },
+        {
+          "variable": "urn:baltic-ses:variable:sprat-ssb",
+          "bindingRole": "alternate",
+          "validityScope": "x_0 and calibration: ICES SSB (tonnes / 10^6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Fish biomass in the model, calibrated on ICES spawning-stock biomass."
+    },
+    {
+      "symbol": "\\beta",
+      "symbolAliases": [
+        "beta"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:beta",
+      "variableKind": "rateCoefficient",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:PER-MegaTONNE-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:beta",
+          "bindingRole": "primary",
+          "validityScope": "FIT: surplus-production regression on ICES 2025",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Density dependence."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:growth",
+  "pipelineStep": "urn:baltic-ses:equation:growth",
+  "implementedBy": "../../ses_model.py#sustainable_fishery_returns",
+  "explanation": "Equation-level record for sustainable catch; symbols[] is the complete symbol table."
+}

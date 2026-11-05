@@ -1,0 +1,86 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:investment-path",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Contracted investment path",
+  "toProperty": "urn:baltic-ses:parameter:Iw_contracted",
+  "equation": "I_{w,t} = 10^{-3} \\sum_{j : y_j = t} MW_j",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:Iw_contracted",
+    "type": "prov:Entity",
+    "name": "Contracted investment path",
+    "mathExpression": "I_{w,t} = 10^{-3} \\sum_{j : y_j = t} MW_j",
+    "wasDerivedFrom": [
+      "https://w3id.org/ogc/hosted/seadots/windfarm#powerMW",
+      "https://w3id.org/ogc/hosted/seadots/windfarm#year"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:NationalProject",
+      "indexSymbol": "j"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "MW_j",
+      "symbolAliases": [
+        "power_mw"
+      ],
+      "fromProperty": "https://w3id.org/ogc/hosted/seadots/windfarm#powerMW",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": true,
+      "index": "j",
+      "indexedBy": "urn:baltic-ses:vocab:NationalProject",
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "http://qudt.org/vocab/unit/MegaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:national-windfarm-areas#power_mw",
+          "bindingRole": "expansion",
+          "validityScope": "projects of polish_offshore_wind_pipeline_windfarm_areas.geojson (common-windfarm-designated-area)",
+          "evidence": "urn:baltic-ses:dataset:national"
+        }
+      ],
+      "explanation": "Capacity of national project j (common wind-farm model, owf:powerMW)."
+    },
+    {
+      "symbol": "y_j",
+      "symbolAliases": [
+        "year"
+      ],
+      "fromProperty": "https://w3id.org/ogc/hosted/seadots/windfarm#year",
+      "variableKind": "timeCoefficient",
+      "dimensionKind": "quantitykind:Time",
+      "indexed": true,
+      "index": "j",
+      "indexedBy": "urn:baltic-ses:vocab:NationalProject",
+      "equationRole": "other",
+      "operator": "other",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:national-windfarm-areas#year",
+          "bindingRole": "expansion",
+          "validityScope": "first-power or completion year",
+          "evidence": "urn:baltic-ses:dataset:national"
+        }
+      ],
+      "explanation": "First-power year of project j."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:investment-path",
+  "pipelineStep": "urn:baltic-ses:equation:investment-path",
+  "implementedBy": "../../ses_model.py#investment_path",
+  "explanation": "Sum over the national projects in the common wind-farm model whose first-power year is t; Baltic West is excluded from the contracted path."
+}

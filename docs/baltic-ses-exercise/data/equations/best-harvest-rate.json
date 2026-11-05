@@ -1,0 +1,77 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:best-harvest-rate",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Best constant harvest rate",
+  "toProperty": "urn:baltic-ses:vocab:bestHarvestRate",
+  "equation": "h^{*} = \\arg\\max_{h} PV(h)",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:bestHarvestRate",
+    "type": "prov:Entity",
+    "name": "Best constant harvest rate",
+    "mathExpression": "h^{*} = \\arg\\max_{h} PV(h)",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:harvestRate",
+      "urn:baltic-ses:vocab:pvTotal"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:OtherOperator",
+      "aggregatesOver": "urn:baltic-ses:vocab:HarvestRateCandidate",
+      "indexSymbol": "h"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "h",
+      "symbolAliases": [
+        "h_t"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:harvestRate",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": true,
+      "index": "h",
+      "indexedBy": "urn:baltic-ses:vocab:HarvestRateCandidate",
+      "equationRole": "input",
+      "operator": "other",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:harvestRate",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Harvest rate q/x."
+    },
+    {
+      "symbol": "PV",
+      "fromProperty": "urn:baltic-ses:vocab:pvTotal",
+      "variableKind": "extensiveQuantity",
+      "indexed": false,
+      "equationRole": "output",
+      "operator": "other",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:pvTotal",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Total present value."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-exercise-indicators",
+    "name": "Baltic SES exercise indicators (stored run)",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_exercise_product.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:present-value",
+  "pipelineStep": "urn:baltic-ses:equation:present-value",
+  "implementedBy": "../../ses_exercise_product.py#build_tables",
+  "explanation": "Grid search over 23 constant harvest rates 0.05-0.6 with q_t = h x_t and the contracted wind path."
+}

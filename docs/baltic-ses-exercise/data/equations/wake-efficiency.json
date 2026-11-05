@@ -1,0 +1,126 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wake-efficiency",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wake efficiency",
+  "toProperty": "urn:baltic-ses:variable:wake-efficiency",
+  "equation": "\\eta_{wake} = \\frac{\\sum_{s,b} h_{s,b} \\sum_j P(u_j)}{\\sum_{s,b} h_{s,b} \\sum_j P(U)}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:variable:wake-efficiency",
+    "type": "prov:Entity",
+    "name": "Wake efficiency",
+    "mathExpression": "\\eta_{wake} = \\frac{\\sum_{s,b} h_{s,b} \\sum_j P(u_j)}{\\sum_{s,b} h_{s,b} \\sum_j P(U)}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:hours-in-sector-bin",
+      "urn:baltic-ses:variable:waked-speed",
+      "urn:baltic-ses:variable:free-stream-speed",
+      "urn:baltic-ses:variable:turbine-power"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:WeightedSum",
+      "aggregatesOver": "urn:baltic-ses:vocab:DirectionSpeedBin",
+      "indexSymbol": "s,b"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "h_{s,b}",
+      "symbolAliases": [
+        "rose counts"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:hours-in-sector-bin",
+      "variableKind": "timeCoefficient",
+      "dimensionKind": "quantitykind:Time",
+      "indexed": true,
+      "index": "s,b",
+      "indexedBy": "urn:baltic-ses:vocab:DirectionSpeedBin",
+      "equationRole": "input",
+      "operator": "weightedSum",
+      "unit": "http://qudt.org/vocab/unit/HR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "primary",
+          "validityScope": "ICON-EU hub-height wind rose by direction sector",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        }
+      ],
+      "explanation": "Hours in direction sector s and speed bin b."
+    },
+    {
+      "symbol": "u_j",
+      "symbolAliases": [
+        "u_{j,s,b}"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:waked-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": true,
+      "index": "j",
+      "indexedBy": "urn:baltic-ses:vocab:Turbine",
+      "equationRole": "input",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:waked-speed",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wind speed at turbine j after wakes."
+    },
+    {
+      "symbol": "U",
+      "symbolAliases": [
+        "U_b"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:free-stream-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "primary",
+          "validityScope": "bin centre, hub height",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        }
+      ],
+      "explanation": "Free-stream wind speed."
+    },
+    {
+      "symbol": "P(u_j)",
+      "symbolAliases": [
+        "P"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:turbine-power",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "other",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:turbine-power",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Power curve used (central estimate: midpoint curve)."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:wake-efficiency",
+  "pipelineStep": "urn:baltic-ses:equation:wake-efficiency",
+  "implementedBy": "../../ses_production.py#wake_efficiencies",
+  "explanation": "Equation-level record for wake efficiency; symbols[] is the complete symbol table."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:midpoint-curve",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Midpoint power curve",
+  "toProperty": "urn:baltic-ses:variable:turbine-power",
+  "equation": "P(v) = \\tfrac12\\left(P_{low}(v) + P_{high}(v)\\right)",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:variable:turbine-power",
+    "type": "prov:Entity",
+    "name": "Midpoint power curve",
+    "mathExpression": "P(v) = \\tfrac12\\left(P_{low}(v) + P_{high}(v)\\right)",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:power-curve-low",
+      "urn:baltic-ses:variable:power-curve-high"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "P_{low}",
+      "fromProperty": "urn:baltic-ses:variable:power-curve-low",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:power-curve-low",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Datasheet-anchored power curve."
+    },
+    {
+      "symbol": "P_{high}",
+      "fromProperty": "urn:baltic-ses:variable:power-curve-high",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:power-curve-high",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Rotor-physics power curve."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:midpoint-curve",
+  "pipelineStep": "urn:baltic-ses:equation:midpoint-curve",
+  "implementedBy": "../../ses_production.py#blend_curves",
+  "explanation": "Equation-level record for midpoint power curve; symbols[] is the complete symbol table."
+}

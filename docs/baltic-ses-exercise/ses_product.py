@@ -345,8 +345,13 @@ def result_context(model_inputs):
            "rows": {"@id": "ses:row", "@container": "@set"},
            "estimates": {"@id": "ses:estimate", "@container": "@set"}}
     for n in graph:
-        if n.get("@type") == "ses:OutputVariable" and n.get("term"):
-            ctx[n["term"]] = {"@id": n["@id"], "@type": "xsd:double"} if n.get("modelUnit") else n["@id"]
+        if n.get("@type") in ("ses:OutputVariable", "ses:Indicator") and n.get("term"):
+            if n.get("valueType"):
+                ctx[n["term"]] = {"@id": n["@id"], "@type": n["valueType"]}
+            elif n.get("modelUnit"):
+                ctx[n["term"]] = {"@id": n["@id"], "@type": "xsd:double"}
+            else:
+                ctx[n["term"]] = n["@id"]
     return {"@context": ctx}
 
 

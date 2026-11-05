@@ -1,0 +1,170 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wind-benefit",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wind benefit",
+  "toProperty": "urn:baltic-ses:vocab:windBenefit",
+  "equation": "b_{w,t} = p_e w_t - c_{e1} w_t^{c_{e2}} - p_I I_{w,t}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:windBenefit",
+    "type": "prov:Entity",
+    "name": "Wind net benefit b_w (per year)",
+    "mathExpression": "b_{w,t} = p_e w_t - c_{e1} w_t^{c_{e2}} - p_I I_{w,t}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:parameter:pe",
+      "urn:baltic-ses:vocab:windCapacity",
+      "urn:baltic-ses:parameter:cofe1",
+      "urn:baltic-ses:parameter:cofe2",
+      "urn:baltic-ses:parameter:Iwp",
+      "urn:baltic-ses:parameter:Iw_contracted"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "p_e",
+      "symbolAliases": [
+        "pe"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:pe",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-GigaW-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:pe",
+          "bindingRole": "primary",
+          "validityScope": "main notebook: auction price × assumed CF 0.45",
+          "evidence": "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
+        },
+        {
+          "variable": "urn:baltic-ses:vocab:windRevenuePerGW",
+          "bindingRole": "alternate",
+          "validityScope": "production extension: modelled capacity factor"
+        }
+      ],
+      "explanation": "Wind revenue per GW and year."
+    },
+    {
+      "symbol": "w_t",
+      "symbolAliases": [
+        "w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windCapacity",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windCapacity",
+          "bindingRole": "primary",
+          "validityScope": "column wind_capacity of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Installed wind capacity."
+    },
+    {
+      "symbol": "c_{e1}",
+      "symbolAliases": [
+        "cofe1"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cofe1",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-GigaW-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cofe1",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wind operating cost per GW and year."
+    },
+    {
+      "symbol": "c_{e2}",
+      "symbolAliases": [
+        "cofe2"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cofe2",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cofe2",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wind cost exponent."
+    },
+    {
+      "symbol": "p_I",
+      "symbolAliases": [
+        "Iwp"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:Iwp",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:Iwp",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:baltica2-investment"
+        }
+      ],
+      "explanation": "Investment cost per GW."
+    },
+    {
+      "symbol": "I_{w,t}",
+      "symbolAliases": [
+        "I_w(t)",
+        "Iw"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:Iw_contracted",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:investmentContracted",
+          "bindingRole": "primary",
+          "validityScope": "scenarios S1, S3 (contracted pipeline)"
+        },
+        {
+          "variable": "urn:baltic-ses:vocab:investmentFull",
+          "bindingRole": "alternate",
+          "validityScope": "scenario S2 (full pipeline incl. Baltic West)"
+        }
+      ],
+      "explanation": "New capacity in year t, from the national pipeline."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:wind-benefit",
+  "pipelineStep": "urn:baltic-ses:equation:wind-benefit",
+  "implementedBy": "../../ses_model.py#simulate",
+  "explanation": "Equation-level record for wind benefit; symbols[] is the complete symbol table."
+}

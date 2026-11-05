@@ -1,0 +1,142 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:datasheet-curve",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Datasheet-anchored power curve",
+  "toProperty": "urn:baltic-ses:variable:power-curve-low",
+  "equation": "P_{low}(v) = P_r \\frac{P_{ref}(v')}{\\max P_{ref}},\\quad v' = v^{ref}_{ci} + (v - v_{ci}) \\frac{v^{ref}_r - v^{ref}_{ci}}{v_r - v_{ci}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:variable:power-curve-low",
+    "type": "prov:Entity",
+    "name": "Datasheet-anchored power curve",
+    "mathExpression": "P_{low}(v) = P_r \\frac{P_{ref}(v')}{\\max P_{ref}},\\quad v' = v^{ref}_{ci} + (v - v_{ci}) \\frac{v^{ref}_r - v^{ref}_{ci}}{v_r - v_{ci}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:rated-power",
+      "urn:baltic-ses:variable:iea15mw-power",
+      "urn:baltic-ses:variable:wind-speed",
+      "urn:baltic-ses:variable:cut-in-speed",
+      "urn:baltic-ses:variable:rated-speed"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "P_r",
+      "symbolAliases": [
+        "rated_kw"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:rated-power",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/MegaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#rated_kw",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Rated power of the turbine."
+    },
+    {
+      "symbol": "P_{ref}",
+      "symbolAliases": [
+        "power_kw"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:iea15mw-power",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#power_kw",
+          "bindingRole": "primary",
+          "validityScope": "iea15mw_reference_power_curve.csv",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "IEA 15 MW reference power curve."
+    },
+    {
+      "symbol": "v",
+      "symbolAliases": [
+        "v_b"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:wind-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "primary",
+          "validityScope": "1 m/s bins at hub height",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        }
+      ],
+      "explanation": "Wind speed (bin centre)."
+    },
+    {
+      "symbol": "v_{ci}",
+      "symbolAliases": [
+        "cut_in_ms"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:cut-in-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "subtract",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#cut_in_ms",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Cut-in wind speed."
+    },
+    {
+      "symbol": "v_r",
+      "symbolAliases": [
+        "rated_speed_ms"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:rated-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#rated_speed_ms",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Rated wind speed."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:datasheet-curve",
+  "pipelineStep": "urn:baltic-ses:equation:datasheet-curve",
+  "implementedBy": "../../ses_production.py#spec_anchored_curve",
+  "explanation": "For v ≤ v_r; P_low = P_r between v_r and v_co, 0 outside cut-in and cut-out. v^ref are the reference turbine's speeds."
+}

@@ -1,0 +1,903 @@
+<meta charset="utf-8">
+<title>Baltic SES Scenario Run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Layout: run header, scenario scorecard, then the charts that the indicators come from, the indicator guide, and provenance.
+   Same visual system as the production-run dashboard; any record opens in a side panel (hash #r-…). */
+:root {
+  --bg: #f4f6f7; --panel: #ffffff; --ink: #14262f; --muted: #56656e; --line: #d8e0e3;
+  --sea: #1f5f7a; --sea-soft: #e3eef2; --amber: #b5651d; --amber-soft: #f6e9dc;
+  --ok: #2f7d4f; --ok-soft: #dcefe3; --warn: #a8761a; --warn-soft: #f7edd2; --bad: #a33a3a; --bad-soft: #f5dede;
+  --s0: #7b878e; --s1: #1f5f7a; --s2: #5e8a2a; --s3: #b5651d;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-display: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1a20; --panel: #16242c; --ink: #e4ecef; --muted: #9db0b9; --line: #2a3d47;
+  --sea: #6fb7d4; --sea-soft: #1c3440; --amber: #e2a064; --amber-soft: #3a2a1c;
+  --ok: #6cc28f; --ok-soft: #1d3a2a; --warn: #e0bb62; --warn-soft: #3a3118; --bad: #e08585; --bad-soft: #3d2222;
+  --s0: #9aa7ae; --s1: #6fb7d4; --s2: #9ccc65; --s3: #e2a064; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1a20; --panel: #16242c; --ink: #e4ecef; --muted: #9db0b9; --line: #2a3d47;
+  --sea: #6fb7d4; --sea-soft: #1c3440; --amber: #e2a064; --amber-soft: #3a2a1c;
+  --ok: #6cc28f; --ok-soft: #1d3a2a; --warn: #e0bb62; --warn-soft: #3a3118; --bad: #e08585; --bad-soft: #3d2222;
+  --s0: #9aa7ae; --s1: #6fb7d4; --s2: #9ccc65; --s3: #e2a064; color-scheme: dark }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 24px; }
+a { color: var(--sea); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+h3 { margin: 0; font-size: 14px; font-weight: 600; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; }
+.muted { color: var(--muted); }
+.lead { max-width: 70ch; font-size: 14px; color: var(--muted); margin: 0; }
+header.run { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+header.run .meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: 13px; text-decoration: none; color: var(--ink); font-family: inherit; cursor: pointer; }
+.chip b { color: var(--sea); font-weight: 600; }
+.chip:hover { border-color: var(--sea); }
+.chip[aria-pressed="false"] { opacity: .45; }
+.chip .sw { margin-right: 0; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; }
+.grid2.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+@media (max-width: 920px) { .grid2, .grid2.even { grid-template-columns: minmax(0, 1fr); } }
+section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card-head .src { font-size: 12.5px; }
+.scroll { overflow-x: auto; }
+.multiples { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px 22px; }
+.multiples > div { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.multiples .t { font-size: 13px; font-weight: 600; }
+.multiples .t .muted { font-weight: 400; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+th a { color: var(--muted); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; }
+tr:last-child td { border-bottom: none; }
+.pill { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.DATA { background: var(--sea-soft); color: var(--sea); }
+.pill.FIT { background: var(--ok-soft); color: var(--ok); }
+.pill.ASSUMPTION { background: var(--amber-soft); color: var(--amber); }
+.pill.good, .pill.green { background: var(--ok-soft); color: var(--ok); }
+.pill.mid, .pill.yellow { background: var(--warn-soft); color: var(--warn); }
+.pill.bad, .pill.red, .pill.collapsed { background: var(--bad-soft); color: var(--bad); }
+.scen { display: inline-flex; align-items: center; gap: 8px; }
+.scen .k { font-family: var(--font-mono); font-weight: 500; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; flex: none; }
+.bar { display: inline-block; height: 8px; border-radius: 2px; vertical-align: 1px; margin-left: 6px; background: var(--sea); opacity: .55; }
+svg text { fill: var(--ink); font-family: var(--font-body); }
+svg .axis text { fill: var(--muted); font-size: 11px; }
+svg .axis path, svg .axis line { stroke: var(--line); }
+svg .grid line { stroke: var(--line); stroke-opacity: .7; }
+svg .grid path { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 300px; z-index: 30; }
+.kv { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 14px; font-size: 13.5px; margin: 0; }
+.kv dt { min-width: 0; }
+.kv dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; font-family: var(--font-mono); font-size: 13px; }
+.note { font-size: 13px; color: var(--muted); max-width: 75ch; margin: 0; }
+/* indicator guide */
+.fam { display: flex; flex-direction: column; gap: 0; }
+.fam > h3 { color: var(--sea); padding: 10px 0 4px; }
+.ind { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 6px 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+@media (max-width: 820px) { .ind { grid-template-columns: minmax(0, 1fr); } }
+.ind .head { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.ind .name { font-weight: 600; font-size: 15px; }
+.ind .math { overflow-x: auto; color: var(--ink); padding: 2px 0; }
+.ind .math svg { max-width: none; }
+.ind .body { display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; min-width: 0; }
+.ind .body p { margin: 0; max-width: 70ch; }
+.ind .lab { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ind .vals { display: flex; flex-wrap: wrap; gap: 6px; }
+.ind .v { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--bg); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.ind .v b { font-weight: 500; font-family: var(--font-mono); }
+.ind .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; color: var(--muted); }
+.ind:target, .ind.hl { background: var(--sea-soft); }
+.eq { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.eq .num { font-family: var(--font-mono); color: var(--muted); font-size: 13px; padding-top: 2px; }
+.eq .name { font-weight: 600; }
+.eq .math { grid-column: 2; overflow-x: auto; padding: 6px 0; color: var(--ink); }
+.eq .math svg { max-width: none; }
+.eq .io { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+.eq .io .q { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--bg); }
+.eq .io .q b { font-family: var(--font-mono); font-weight: 500; margin-left: 4px; color: var(--muted); }
+.eq-stage h3 { margin: 6px 0 0; color: var(--sea); }
+pre.code { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 0; }
+.status { padding: 12px 14px; border-radius: 8px; background: var(--amber-soft); color: var(--ink); font-size: 13.5px; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
+@media (max-width: 920px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow .arrow { transform: rotate(90deg); justify-self: center; } }
+.flow .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.flow .box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); min-width: 0; overflow-wrap: anywhere; }
+.flow .box.key { border-color: var(--sea); background: var(--sea-soft); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+.flow .rel { font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); }
+/* record panel */
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); z-index: 20; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.panel header { display: flex; gap: 12px; justify-content: space-between; align-items: start; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.panel .body { overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 14px; }
+.panel h3 { font-family: var(--font-display); font-size: 19px; overflow-wrap: anywhere; }
+.panel .kind { font-size: 12px; color: var(--muted); }
+.panel dl { display: grid; grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 13.5px; }
+.panel dt { color: var(--muted); overflow-wrap: anywhere; }
+.panel dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.panel dd ul { margin: 0; padding-left: 18px; }
+.panel .nest { border-left: 2px solid var(--line); padding-left: 10px; }
+.panel .math { overflow-x: auto; }
+.btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.btn:hover { border-color: var(--sea); }
+.backrefs li { margin-bottom: 4px; }
+@media (prefers-reduced-motion: no-preference) { .panel { animation: slide .18s ease-out; } @keyframes slide { from { transform: translateX(24px); opacity: .6; } } }
+</style>
+
+<div class="wrap">
+  <header class="run">
+    <div class="meta">
+      <h2>Baltic SES · sprat and offshore wind · stored run</h2>
+      <h1 id="run-title">Loading the run record…</h1>
+      <div class="muted" id="run-sub">Reading outputs/exercise/stac-item.json and following its links.</div>
+    </div>
+    <nav class="chips" id="run-links" aria-label="Run records"></nav>
+  </header>
+  <div id="load-status" class="status" hidden></div>
+
+  <section class="card">
+    <div class="card-head"><h2>Scenarios at a glance</h2><span class="src" id="score-src"></span></div>
+    <p class="lead">Four ways to manage the sprat fishery next to the Polish offshore wind pipeline, 2025–2050. Each column is an indicator: click its name for the definition, or see the <a href="#indicators">indicator guide</a> below.</p>
+    <div class="scroll"><table id="score"></table></div>
+  </section>
+
+  <section class="card" id="trajectories">
+    <div class="card-head"><h2>How the system evolves</h2><span class="src" id="traj-src"></span></div>
+    <div class="chips" id="scen-toggle" aria-label="Show scenarios"></div>
+    <div class="multiples" id="traj"></div>
+    <div class="legend" id="traj-legend"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card" id="kobe-card">
+      <div class="card-head"><h2>Kobe diagram · stock status against fishing pressure</h2><span class="src" id="kobe-src"></span></div>
+      <div class="multiples" id="kobe"></div>
+      <div class="legend" id="kobe-legend"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Present value by sector</h2><span class="src" id="pv-src"></span></div>
+      <div id="pv-chart"></div>
+      <div class="legend" id="pv-legend"></div>
+      <p class="note" id="pv-note"></p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card" id="calibration">
+      <div class="card-head"><h2>Calibration · surplus production of Baltic sprat</h2><span class="src" id="cal-src"></span></div>
+      <div id="cal-chart"></div>
+      <div class="legend" id="cal-legend"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Fitted stock and reference points</h2><span class="src" id="calsum-src"></span></div>
+      <dl class="kv" id="calsum"></dl>
+      <p class="note">ICES biomass reference points converted to million tonnes. The fit is weak (low R²): sprat production depends on recruitment and the environment more than on spawning biomass.</p>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card" id="wind">
+      <div class="card-head"><h2>Wind farms · GeoPackage</h2><span class="src" id="map-src"></span></div>
+      <div id="map"></div>
+      <div class="legend" id="map-legend"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Investment path from the national pipeline</h2><span class="src" id="inv-src"></span></div>
+      <div id="inv-chart"></div>
+      <div class="legend" id="inv-legend"></div>
+      <div class="scroll"><table id="projects"></table></div>
+    </section>
+  </div>
+
+  <section class="card" id="equilibrium">
+    <div class="card-head"><h2>Policy search and steady states</h2><span class="src" id="eqm-src"></span></div>
+    <div class="multiples" id="eqm"></div>
+  </section>
+
+  <div class="grid2 even">
+    <section class="card">
+      <div class="card-head"><h2>What a newer ICES assessment changes</h2><span class="src" id="cmp-src"></span></div>
+      <div class="scroll"><table id="cmp"></table></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Where each parameter comes from</h2><span class="src" id="checks-src"></span></div>
+      <div class="scroll"><table id="checks"></table></div>
+    </section>
+  </div>
+
+  <section class="card" id="indicators">
+    <div class="card-head"><h2>Indicator guide</h2><span class="src" id="ind-src"></span></div>
+    <p class="lead">Every column of the stored result tables is defined once in <span class="mono">model_inputs.jsonld</span>. Indicators add a formula, how to read the value, reference levels and the model equations they rest on. Values are from this run.</p>
+    <div id="ind-list"></div>
+  </section>
+
+  <section class="card" id="equations">
+    <div class="card-head"><h2>Model equations</h2><span class="src" id="eq-src"></span></div>
+    <div id="eq-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Provenance of this run</h2><span class="src" id="prov-src"></span></div>
+    <div class="flow" id="flow"></div>
+  </section>
+</div>
+<aside class="panel" id="panel" hidden aria-label="Record"></aside>
+<div class="tip" id="tip" hidden></div>
+
+<script>window.MathJax = { startup: { typeset: false }, svg: { fontCache: "local" }, options: { enableMenu: false, enableAssistiveMml: false } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script>
+(() => {
+/* ------------------------------------------------------------------ store: every loaded document and node, by address */
+const OUT = "outputs/exercise/";
+const ENTRY = OUT + "stac-item.json";
+const MI = "data/model_inputs.jsonld", PROV = "data/model_run_provenance.jsonld";
+const COAST = "data/ne_10m_coastline_PL_Baltic.geojson";
+const REGISTER = "https://ogcincubator.github.io/bblocks-seadots/bblock/";
+const PREFIXES = { ses: "urn:baltic-ses:vocab:", prov: "http://www.w3.org/ns/prov#", dct: "http://purl.org/dc/terms/",
+                   dcat: "http://www.w3.org/ns/dcat#", skos: "http://www.w3.org/2004/02/skos/core#", rdfs: "http://www.w3.org/2000/01/rdf-schema#",
+                   unit: "http://qudt.org/vocab/unit/" };
+const SCEN_COLOR = { S0: "var(--s0)", S1: "var(--s1)", S2: "var(--s2)", S3: "var(--s3)" };
+const SECTOR = [["pv_fishery", "var(--sea)"], ["pv_wind", "var(--amber)"], ["pv_public", "var(--s2)"]];
+let ROOT = "";
+const docs = new Map(), nodes = new Map(), backrefs = new Map();
+const S = { show: new Set(["S0", "S1", "S2", "S3"]) };
+
+const norm = id => { if (typeof id !== "string") return id; const m = /^([a-z][\w-]*):(.*)$/i.exec(id);
+  return m && PREFIXES[m[1]] && !id.startsWith(PREFIXES[m[1]]) ? PREFIXES[m[1]] + m[2] : id; };
+const resolvePath = (base, href) => { const u = new URL(href, "https://repo.invalid/" + base);
+  return u.host === "repo.invalid" ? decodeURIComponent(u.pathname.slice(1)) + (u.hash || "") : null; };
+async function load(path, how = "json") {
+  if (docs.has(path)) return docs.get(path);
+  let d;
+  try { const r = await fetch(ROOT + path); if (!r.ok) throw new Error("not found: " + path); d = how === "buf" ? await r.arrayBuffer() : await r.json(); }
+  catch (e) {   // a host that cannot serve the binary file directly may serve it as base64 text next to it
+    if (how !== "buf") throw e;
+    const r = await fetch(ROOT + path + ".base64.txt"); if (!r.ok) throw e;
+    const bin = atob((await r.text()).trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); d = u.buffer;
+  }
+  docs.set(path, d); return d;
+}
+function addNode(addr, node, file, kind, title, member = false) {
+  if (!addr) return; addr = norm(addr);
+  if (!nodes.has(addr)) nodes.set(addr, { node, file, kind, member, title: title || node?.title || node?.properties?.title || node?.label || addr });
+}
+function addRef(to, from, via) { if (!to || to === from) return; to = norm(to); const l = backrefs.get(to) || []; if (!l.some(x => x.from === from && x.via === via)) l.push({ from, via }); backrefs.set(to, l); }
+function scanRefs(obj, from, file, via = "") {
+  if (Array.isArray(obj)) return obj.forEach(v => scanRefs(v, from, file, via));
+  if (obj && typeof obj === "object") { for (const [k, v] of Object.entries(obj)) { if (k === "@context") continue; scanRefs(v, from, file, k === "href" ? via : k); } return; }
+  if (typeof obj !== "string") return;
+  const target = address(obj, file); if (target && target !== from) addRef(target, from, via || "link");
+}
+function address(value, file) {
+  if (typeof value !== "string" || value.length > 300) return null;
+  if (nodes.has(norm(value))) return norm(value);
+  if (/^(urn:|https?:|bblocks:)/.test(value)) return value.startsWith("urn:") ? norm(value) : null;
+  if (/\.(json|jsonld|geojson|geojsonld|gpkg|csv|ipynb|py)(#.*)?$/.test(value) && file) return resolvePath(file, value);
+  return null;
+}
+
+/* ------------------------------------------------------------------ loading: follow the links from the STAC item */
+async function crawl() {
+  for (const r of ["", "../../", "../"]) { try { const x = await fetch(r + ENTRY); if (x.ok) { ROOT = r; break; } } catch (e) {} }
+  const stac = await load(ENTRY); S.stac = stac;
+  addNode(ENTRY, stac, ENTRY, "STAC item · catalog-data, role output", stac.properties?.title); addNode(stac.id, stac, ENTRY, "STAC item id", stac.properties?.title);
+  if (stac.wasGeneratedBy?.id) S.runId = norm(stac.wasGeneratedBy.id);
+  const linked = [...(stac.links || []), ...Object.values(stac.assets || {})].map(l => ({ ...l, path: l.href && resolvePath(ENTRY, l.href) })).filter(l => l.path);
+  const jsonish = [...new Map(linked.filter(l => l.path.startsWith(OUT) && /\.(json|jsonld)$/.test(l.path) || l.path === MI || l.path === PROV).map(l => [l.path, l])).values()];
+  await Promise.all(jsonish.map(async l => { try {
+    const d = await load(l.path); const kind = kindOf(l.path, d);
+    addNode(l.path, d, l.path, kind, d.title || d.properties?.title || l.title);
+    if (d["@id"]) addNode(d["@id"], d, l.path, kind, d.title || l.title);
+    if (d.id && /execution|inputs\//.test(l.path)) addNode(d.id, d, l.path, kind, d.properties?.title);
+    for (const n of d["@graph"] || []) addNode(n["@id"], n, l.path, typeLabel(n), n.label || n.title || n.key, true);
+  } catch (e) { S.missing = (S.missing || []).concat(l.path); } }));
+  for (const [k, a] of Object.entries(stac.assets || {})) if ((a.roles || []).includes("input") || (a.roles || []).includes("intermediate")) {
+    const p = resolvePath(ENTRY, a.href); addNode(p, { ...a, href: a.href }, ENTRY, (a.roles || []).includes("input") ? "Input file (data snapshot)" : "Intermediate file (part 2b)", a.title); }
+  const gp = linked.find(l => /\.gpkg$/.test(l.path)); S.gpkgPath = gp?.path;
+  if (gp) { addNode(gp.path, { title: gp.title, href: gp.href, type: gp.type, roles: gp.roles }, ENTRY, "GeoPackage", gp.title); await readGpkg(gp.path); }
+  try { S.coast = await load(COAST); } catch (e) {}
+}
+function kindOf(path, d) {
+  if (path.endsWith("execution.json")) return "Execution record · catalog-execution, prov:Activity";
+  if (path.includes("/inputs/")) return "Input record · catalog-data, role input";
+  if (path.endsWith("context.jsonld")) return "JSON-LD context of the result tables";
+  if (d["@type"] === "ResultTable") return "Result table · JSON-LD alternate of " + (d.alternateOf || "CSV");
+  if (path === MI) return "Parameter, unit, indicator and variable definitions";
+  if (path === PROV) return "Run parameters · PROV";
+  return "Document";
+}
+function typeLabel(n) { const t = [].concat(n["@type"] || []).join(", "); return t || "node"; }
+
+/* ------------------------------------------------------------------ GeoPackage: sql.js + the GPKG binary header + WKB */
+async function readGpkg(path) {
+  try {
+    const buf = await load(path, "buf");
+    let wasmBinary; try { const r = await fetch(ROOT + "vendor/sql-wasm.wasm"); if (r.ok) wasmBinary = await r.arrayBuffer(); } catch (e) {}
+    const SQL = await initSqlJs(wasmBinary ? { wasmBinary } : { locateFile: f => "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/" + f });
+    const db = new SQL.Database(new Uint8Array(buf));
+    const layers = db.exec("SELECT c.table_name, g.column_name FROM gpkg_contents c JOIN gpkg_geometry_columns g USING(table_name) WHERE c.data_type='features'")[0].values;
+    S.layers = {};
+    for (const [table, gcol] of layers) {
+      const res = db.exec(`SELECT * FROM "${table}"`)[0]; if (!res) { S.layers[table] = []; continue; }
+      const feats = res.values.map(row => { const o = {}; res.columns.forEach((c, i) => o[c] = row[i]);
+        const geom = o[gcol] ? gpkgGeom(o[gcol]) : null; delete o[gcol]; return { properties: o, geometry: geom }; });
+      S.layers[table] = feats;
+      feats.forEach(f => { const a = `${path}#${table}/${f.properties.fid}`; f.address = a;
+        const p = f.properties; const title = table === "match_candidates" ? `${p.national_name} ↔ ${p.emodnet_name}` : (p.name || `${table} ${p.fid}`);
+        const node = { ...p, geometry: f.geometry ? `${f.geometry.type} ${f.geometry.coordinates.map(v => v.toFixed(3)).join(", ")}` : null, layer: table, partOf: path };
+        addNode(a, node, path, `GeoPackage feature · layer ${table}`, title, true);
+        if (p.record && table !== "match_candidates") addNode(p.record, node, path, `GeoPackage feature · layer ${table}`, title, true); });
+    }
+  } catch (e) { S.gpkgError = String(e.message || e); }
+}
+function gpkgGeom(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const flags = dv.getUint8(3), env = (flags >> 1) & 7, empty = (flags >> 4) & 1;
+  if (empty) return null;
+  let off = 8 + ([0, 32, 48, 48, 64][env] || 0);
+  const l = dv.getUint8(off) === 1; off += 1; const type = dv.getUint32(off, l) % 1000; off += 4;
+  if (type === 1) { const x = dv.getFloat64(off, l), y = dv.getFloat64(off + 8, l); return isNaN(x) ? null : { type: "Point", coordinates: [x, y] }; }
+  return null;
+}
+
+/* ------------------------------------------------------------------ helpers */
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k != null && e.append(k)); return e; };
+const hashOf = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const route = new Map();
+const hrefOf = addr => { addr = norm(addr); const h = "r-" + hashOf(addr); route.set(h, addr); return "#" + h; };
+function recLink(addr, text, cls) { const a = el("a", { href: hrefOf(addr), class: cls || "" }); a.textContent = text ?? (nodes.get(norm(addr))?.title || addr); a.title = norm(addr); return a; }
+function extLink(href, text) { const a = el("a", { href, target: "_blank", rel: "noopener" }); a.textContent = text || href; return a; }
+function linkify(value, file) {
+  if (typeof value !== "string") return document.createTextNode(value === null ? "null" : String(value));
+  if (value.startsWith("bblocks://")) return extLink(REGISTER + value.slice(10).split("/")[0], value);
+  const addr = address(value, file);
+  if (addr && (nodes.has(addr) || nodes.has(addr.split("#")[0]))) return recLink(nodes.has(addr) ? addr : addr.split("#")[0], value);
+  if (/^https?:\/\//.test(value)) return extLink(value);
+  if (addr && /\.(csv|ipynb|py|json|geojson|geojsonld|jsonld)$/.test(addr)) { const a = el("a", { href: ROOT + addr, target: "_blank", rel: "noopener" }); a.textContent = value; a.title = addr + " (file in the repository)"; return a; }
+  return document.createTextNode(value);
+}
+const fmt = (v, d = 3) => typeof v === "number" ? (Math.abs(v) >= 100 ? d3.format(",.0f")(v) : d3.format(`.${d}~f`)(v)) : (v ?? "—");
+const graph = () => docs.get(MI)?.["@graph"] || [];
+const defsByTerm = () => { if (S.terms) return S.terms; S.terms = {}; for (const n of graph()) if (n.term) S.terms[n.term] = n; return S.terms; };
+const def = term => defsByTerm()[term] || {};
+const unitLabel = u => { const n = graph().find(x => x["@id"] === u); return u && u !== "unit:UNITLESS" ? (n?.label || u) : ""; };
+const T = name => docs.get(`${OUT}${name}.jsonld`);
+const rowAddr = (name, i) => `${OUT}${name}.jsonld#row-${i}`;
+const tip = document.getElementById("tip");
+function showTip(ev, html) { tip.replaceChildren(...html); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(ev.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = Math.min(ev.clientY + 14, innerHeight - h - 8) + "px"; }
+const hideTip = () => tip.hidden = true;
+function srcLink(addr, label) { const s = el("span", { class: "muted" }, "source: "); s.append(recLink(addr, label)); return s; }
+const termLabel = (term, short) => { const d = def(term); return recLink(d["@id"] || term, short || d.label || term); };
+const cellW = (host, n) => { const W = host.clientWidth || 1000, gap = 22; const cols = Math.max(1, Math.min(n, Math.floor((W + gap) / (270 + gap)))); return Math.floor((W - gap * (cols - 1)) / cols); };
+const svgFor = (host, W, H, label) => d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("role", "img").attr("aria-label", label);
+const cal = () => { if (S.cal) return S.cal; S.cal = {}; for (const r of T("calibration_summary")?.rows || []) S.cal[norm(r.indicator)] = r.value; return S.cal; };
+const calv = id => cal()[norm(id)];
+function registerRows() {
+  for (const [p, d] of docs) if (p.startsWith(OUT) && d?.["@type"] === "ResultTable") {
+    d.rows.forEach((r, i) => addNode(rowAddr(p.slice(OUT.length, -7), i), { ...r, rowOf: p }, p, `Row ${i} of ${d.title}`,
+      [r.scenario, r.year, r.indicator && (nodes.get(norm(r.indicator))?.title || r.indicator), r.edition, r.parameter && nodes.get(norm(r.parameter))?.title,
+       r.harvest_rate != null && r.biomass == null ? "h = " + fmt(r.harvest_rate) : null, r.biomass != null && r.year == null ? `x = ${fmt(r.biomass)}, w = ${r.wind_capacity}` : null,
+       r.wind_capacity != null && r.biomass == null ? `w = ${r.wind_capacity} GW` : null].filter(v => v != null && v !== false).join(" · "), true));
+  }
+}
+function scenLabel(k) { return T("scenario_indicators")?.rows.find(r => r.scenario === k)?.scenario_label || k; }
+function axisX(svg, x, H, B, fmtTick, n) { svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - B})`).call(d3.axisBottom(x).ticks(n).tickFormat(fmtTick).tickSizeOuter(0)); }
+function axisY(svg, y, L, W, R, n, f) { svg.append("g").attr("class", "axis grid").attr("transform", `translate(${L},0)`).call(d3.axisLeft(y).ticks(n).tickSize(-(W - L - R)).tickFormat(f || d3.format("~s"))).call(g => g.select(".domain").remove()); }
+function refLine(svg, y, v, L, W, R, text, color) {
+  if (v == null || y(v) < y.range()[1] || y(v) > y.range()[0]) return;
+  svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(v)).attr("y2", y(v)).attr("stroke", color).attr("stroke-dasharray", "4 3").attr("stroke-width", 1.2);
+  svg.append("text").attr("x", W - R - 2).attr("y", y(v) - 4).attr("text-anchor", "end").attr("font-size", 10.5).style("fill", color).text(text);
+}
+
+/* ------------------------------------------------------------------ header + scorecard */
+function renderHeader() {
+  const st = S.stac, p = st.properties || {};
+  document.getElementById("run-title").textContent = p.title || st.id;
+  document.getElementById("run-sub").replaceChildren(el("span", { class: "mono" }, st.id), " · ",
+    new Date(p.datetime).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }), " · horizon ", (p.start_datetime || "").slice(0, 4), "–", (p.end_datetime || "").slice(0, 4));
+  const nav = document.getElementById("run-links");
+  const chip = (addr, b, t) => { const a = recLink(addr, ""); a.className = "chip"; a.replaceChildren(el("b", { text: b }), t); return a; };
+  nav.append(chip(ENTRY, "STAC", "output record"));
+  const ex = [...nodes.keys()].find(k => k.endsWith("execution.json")); if (ex) nav.append(chip(ex, "PROV", "execution record"));
+  if (S.runId && nodes.has(S.runId)) nav.append(chip(S.runId, "PROV", "run parameters"));
+  if (nodes.has(MI)) nav.append(chip(MI, "DEF", "indicators & units"));
+  if (S.gpkgPath) nav.append(chip(S.gpkgPath, "GPKG", "wind-farm records"));
+}
+function renderScore() {
+  const t = T("scenario_indicators"); if (!t) return;
+  document.getElementById("score-src").replaceChildren(srcLink(OUT + "scenario_indicators.jsonld", "scenario_indicators.jsonld"));
+  const tb = document.getElementById("score"); tb.replaceChildren();
+  const cols = [["pv_total", "Total PV", "n"], ["pv_fishery", "Fishery", "n"], ["pv_wind", "Wind", "n"], ["pv_public", "Public", "n"],
+                ["years_in_green", "Years green", "n"], ["years_below_btrigger", "Years < Btrigger", "n"], ["years_below_blim", "Years < Blim", "n"],
+                ["min_biomass_ratio", "Lowest B/B_MSY", "n"], ["biomass_ratio_2050", "B/B_MSY 2050", "n"], ["cumulative_catch", "Catch Σ (Mt)", "n"], ["wind_capacity_2050", "Wind 2050 (GW)", "n"]];
+  const hr = el("tr", {}, el("th", { text: "Scenario" }));
+  cols.forEach(([term, lab, c]) => hr.append(el("th", { class: c }, termLabel(term, lab))));
+  const thead = el("thead", {}, hr), body = el("tbody");
+  const maxPV = d3.max(t.rows, r => Math.abs(r.pv_total));
+  const best = d3.max(t.rows, r => r.pv_total);
+  t.rows.forEach((r, i) => {
+    const tr = el("tr");
+    tr.append(el("td", {}, el("span", { class: "scen" }, el("span", { class: "sw", style: `background:${SCEN_COLOR[r.scenario]}` }), el("span", { class: "k", text: r.scenario }), recLink(rowAddr("scenario_indicators", i), r.scenario_label))));
+    for (const [term] of cols) {
+      const v = r[term]; const td = el("td", { class: "n" });
+      if (term === "years_in_green") td.append(el("span", { class: "pill " + (v >= 13 ? "good" : v > 0 ? "mid" : "bad"), text: `${v} / 26` }));
+      else if (term === "years_below_blim") td.append(el("span", { class: "pill " + (v === 0 ? "good" : "bad"), text: String(v) }));
+      else if (term === "years_below_btrigger") td.append(el("span", { class: "pill " + (v === 0 ? "good" : v < 5 ? "mid" : "bad"), text: String(v) }));
+      else if (/ratio/.test(term)) td.append(el("span", { class: "pill " + (v >= 0.99 ? "good" : v >= 0.5 ? "mid" : "bad"), text: fmt(v, 2) }));
+      else if (term === "pv_total") { td.append(el("span", { text: d3.format(",.0f")(v), style: v === best ? "font-weight:600" : "" }), el("span", { class: "bar", style: `width:${Math.max(2, 56 * Math.abs(v) / maxPV)}px` })); }
+      else td.textContent = fmt(v, term === "cumulative_catch" ? 2 : 1);
+      tr.append(td);
+    }
+    body.append(tr);
+  });
+  tb.append(thead, body);
+  tb.prepend(el("caption", { class: "muted", style: "caption-side:bottom;text-align:left;font-size:12.5px;padding-top:8px", text: "Present values in million EUR, 2025–2050, discounted at r and including the terminal value of the wind fleet. Pills: green meets the reference, amber is partly met, red fails it." }));
+}
+
+/* ------------------------------------------------------------------ trajectories */
+function scenToggle() {
+  const box = document.getElementById("scen-toggle"); box.replaceChildren();
+  for (const k of ["S0", "S1", "S2", "S3"]) {
+    const b = el("button", { class: "chip", "aria-pressed": String(S.show.has(k)), id: "show-" + k }, el("span", { class: "sw", style: `background:${SCEN_COLOR[k]}` }), el("b", { text: k }), " ", scenLabel(k));
+    b.addEventListener("click", () => { S.show.has(k) && S.show.size > 1 ? S.show.delete(k) : S.show.add(k); scenToggle(); renderTraj(); renderKobe(); });
+    box.append(b);
+  }
+}
+function renderTraj() {
+  const t = T("scenario_trajectories"); if (!t) return;
+  document.getElementById("traj-src").replaceChildren(srcLink(OUT + "scenario_trajectories.jsonld", "scenario_trajectories.jsonld"));
+  const host = document.getElementById("traj"); host.replaceChildren();
+  const hist = (T("calibration_history")?.rows || []).filter(r => r.year >= 2010 && r.year < 2025);
+  const panels = [["biomass", "Fish biomass x"], ["catch", "Catch q"], ["wind_capacity", "Wind capacity w"],
+                  ["fishery_benefit", "Fishery benefit b_f"], ["wind_benefit", "Wind benefit b_w"], ["passive_use_benefit", "Passive-use benefit b_p"]];
+  const rows = t.rows.map((r, i) => ({ ...r, i }));
+  for (const [term, title] of panels) {
+    const d = def(term), cell = el("div");
+    cell.append(el("div", { class: "t" }, recLink(d["@id"] || term, title), el("span", { class: "muted", text: " · " + (unitLabel(d.modelUnit) || "") + (/benefit|catch/.test(term) ? " per year" : "") })));
+    host.append(cell);
+    const W = Math.max(260, cellW(host, panels.length)), H = 190, L = 42, R = 16, Tp = 8, B = 22;
+    const x = d3.scaleLinear([term === "biomass" ? 2010 : 2025, 2050], [L, W - R]);
+    const vis = rows.filter(r => S.show.has(r.scenario));
+    let ext = d3.extent(vis.concat(term === "biomass" || term === "catch" ? hist : []), r => r[term]);
+    if (term === "biomass") ext = [0, Math.max(ext[1], calv("ses:bmsy") * 1.05)];
+    const y = d3.scaleLinear([Math.min(0, ext[0]), Math.max(0, ext[1])], [H - B, Tp]).nice();
+    const svg = svgFor(cell, W, H, title);
+    axisY(svg, y, L, W, R, 4, d3.format(Math.abs(y.domain()[1]) >= 1000 ? "~s" : "~g")); axisX(svg, x, H, B, d3.format("d"), 4);
+    if (y.domain()[0] < 0) svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--muted)");
+    if (term === "biomass") {
+      refLine(svg, y, calv("ses:bmsy"), L, W, R, "B_MSY", "var(--ok)");
+      refLine(svg, y, calv("urn:baltic-ses:reference-point:MSYBtrigger"), L, W, R, "MSY Btrigger", "var(--warn)");
+      refLine(svg, y, calv("urn:baltic-ses:reference-point:Blim"), L, W, R, "Blim", "var(--bad)");
+      svg.append("text").attr("x", L + 4).attr("y", Tp + 10).attr("font-size", 10.5).style("fill", "var(--muted)").text("ICES SSB →");
+    }
+    if (hist.length && (term === "biomass" || term === "catch") && x.domain()[0] < 2025)
+      svg.append("path").datum(hist).attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-opacity", .5).attr("stroke-width", 1.2)
+        .attr("d", d3.line(r => x(r.year), r => y(r[term])));
+    for (const [k, list] of d3.group(vis, r => r.scenario)) {
+      svg.append("path").datum(list).attr("fill", "none").attr("stroke", SCEN_COLOR[k]).attr("stroke-width", 2).attr("stroke-linejoin", "round")
+        .attr("d", d3.line(r => x(r.year), r => y(r[term])));
+      const last = list[list.length - 1]; svg.append("circle").attr("cx", x(last.year)).attr("cy", y(last[term])).attr("r", 3).attr("fill", SCEN_COLOR[k]);
+    }
+    // hover: nearest year, all scenarios
+    const hit = svg.append("rect").attr("x", L).attr("y", Tp).attr("width", W - L - R).attr("height", H - B - Tp).attr("fill", "transparent").style("cursor", "pointer");
+    const guide = svg.append("line").attr("y1", Tp).attr("y2", H - B).attr("stroke", "var(--muted)").attr("stroke-dasharray", "2 2").attr("visibility", "hidden");
+    const at = ev => { const yr = Math.round(Math.max(2025, Math.min(2050, x.invert(d3.pointer(ev)[0])))); return [yr, vis.filter(r => r.year === yr)]; };
+    hit.on("mousemove", ev => { const [yr, rs] = at(ev); guide.attr("x1", x(yr)).attr("x2", x(yr)).attr("visibility", "visible");
+        showTip(ev, [el("b", { text: `${title}, ${yr}` }), ...rs.flatMap(r => [el("br"), el("span", { class: "sw", style: `background:${SCEN_COLOR[r.scenario]}` }), `${r.scenario}  ${fmt(r[term], 3)}`, r.kobe_zone ? `  · ${r.kobe_zone}` : ""]), el("br"), el("span", { class: "muted", text: "click for the row records" })]); })
+       .on("mouseleave", () => { hideTip(); guide.attr("visibility", "hidden"); })
+       .on("click", ev => { const [, rs] = at(ev); if (rs[0]) { hideTip(); location.hash = hrefOf(rowAddr("scenario_trajectories", rs[0].i)); } });
+  }
+  document.getElementById("traj-legend").replaceChildren(el("span", { text: "Dashed lines: B_MSY (fitted), MSY Btrigger and Blim (ICES). Grey line: ICES history 2010–2024. Hover for values, click for the year's record." }));
+}
+
+/* ------------------------------------------------------------------ Kobe */
+function kobeFrame(svg, x, y, L, W, R, Tp, H, B) {
+  const [x0, x1] = x.domain(), [y0, y1] = y.domain();
+  const q = [[x0, 1, y0, 1, "var(--warn-soft)"], [1, x1, y0, 1, "var(--ok-soft)"], [x0, 1, 1, y1, "var(--bad-soft)"], [1, x1, 1, y1, "var(--warn-soft)"]];
+  for (const [a, b, c, d, f] of q) svg.append("rect").attr("x", x(a)).attr("width", x(b) - x(a)).attr("y", y(d)).attr("height", y(c) - y(d)).attr("fill", f);
+  svg.append("line").attr("x1", x(1)).attr("x2", x(1)).attr("y1", Tp).attr("y2", H - B).attr("stroke", "var(--muted)");
+  svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(1)).attr("y2", y(1)).attr("stroke", "var(--muted)");
+}
+function renderKobe() {
+  const t = T("scenario_trajectories"), h = T("calibration_history"); if (!t) return;
+  document.getElementById("kobe-src").replaceChildren(srcLink(OUT + "scenario_trajectories.jsonld", "trajectories"), " · ", recLink(OUT + "calibration_history.jsonld", "ICES history"));
+  const host = document.getElementById("kobe"); host.replaceChildren();
+  // model scenarios
+  const c1 = el("div", {}, el("div", { class: "t" }, "Model 2025→2050 · ", termLabel("biomass_ratio", "x / B_MSY"), " against ", termLabel("harvest_ratio", "h / h_MSY")));
+  host.append(c1);
+  const W = Math.max(260, cellW(host, h ? 2 : 1)), H = 250, L = 38, R = 10, Tp = 8, B = 30;
+  const rows = t.rows.map((r, i) => ({ ...r, i })).filter(r => S.show.has(r.scenario) && r.harvest_ratio != null);
+  const x = d3.scaleLinear([0, 2], [L, W - R]), y = d3.scaleLinear([0, 3.5], [H - B, Tp]);
+  const svg = svgFor(c1, W, H, "Kobe diagram of the model scenarios");
+  kobeFrame(svg, x, y, L, W, R, Tp, H, B);
+  axisX(svg, x, H, B, d3.format("~g"), 4); svg.append("g").attr("class", "axis").attr("transform", `translate(${L},0)`).call(d3.axisLeft(y).ticks(5).tickSizeOuter(0));
+  svg.append("text").attr("x", W - R).attr("y", H - 2).attr("text-anchor", "end").attr("font-size", 11).style("fill", "var(--muted)").text("x / B_MSY");
+  const clip = v => Math.min(v, 3.45);
+  for (const [k, list] of d3.group(rows, r => r.scenario)) {
+    svg.append("path").datum(list).attr("fill", "none").attr("stroke", SCEN_COLOR[k]).attr("stroke-width", 1.8).attr("d", d3.line(r => x(Math.min(r.biomass_ratio, 2)), r => y(clip(r.harvest_ratio))));
+    svg.append("g").selectAll("circle").data(list).join("circle").attr("cx", r => x(Math.min(r.biomass_ratio, 2))).attr("cy", r => y(clip(r.harvest_ratio))).attr("r", 3)
+      .attr("fill", SCEN_COLOR[k]).attr("stroke", "var(--panel)").attr("stroke-width", .8).style("cursor", "pointer")
+      .on("mousemove", (ev, r) => showTip(ev, [el("b", { text: `${r.scenario} · ${r.year}` }), el("br"), `x/B_MSY ${fmt(r.biomass_ratio, 2)} · h/h_MSY ${fmt(r.harvest_ratio, 2)}`, el("br"), `zone: ${r.kobe_zone}`]))
+      .on("mouseleave", hideTip).on("click", (ev, r) => { hideTip(); location.hash = hrefOf(rowAddr("scenario_trajectories", r.i)); });
+    const e = list[list.length - 1]; svg.append("rect").attr("x", x(Math.min(e.biomass_ratio, 2)) - 5).attr("y", y(clip(e.harvest_ratio)) - 5).attr("width", 10).attr("height", 10).attr("fill", SCEN_COLOR[k]).attr("stroke", "var(--ink)").attr("stroke-width", .6);
+  }
+  // ICES history
+  if (h) {
+    const c2 = el("div", {}, el("div", { class: "t" }, "ICES assessments · ", termLabel("btrigger_ratio", "SSB / MSY Btrigger"), " against ", termLabel("f_ratio", "F / FMSY")));
+    host.append(c2);
+    const W2 = W;
+    const hr = h.rows.map((r, i) => ({ ...r, i })).filter(r => r.f_ratio != null);
+    const x2 = d3.scaleLinear([0, Math.max(3.5, d3.max(hr, r => r.btrigger_ratio))], [L, W2 - R]), y2 = d3.scaleLinear([0, Math.max(1.6, d3.max(hr, r => r.f_ratio))], [H - B, Tp]).nice();
+    const s2 = svgFor(c2, W2, H, "Kobe diagram of the ICES history");
+    kobeFrame(s2, x2, y2, L, W2, R, Tp, H, B);
+    axisX(s2, x2, H, B, d3.format("~g"), 4); s2.append("g").attr("class", "axis").attr("transform", `translate(${L},0)`).call(d3.axisLeft(y2).ticks(5).tickSizeOuter(0));
+    s2.append("text").attr("x", W2 - R).attr("y", H - 2).attr("text-anchor", "end").attr("font-size", 11).style("fill", "var(--muted)").text("SSB / MSY Btrigger");
+    const yc = d3.scaleSequential(d3.extent(hr, r => r.year), d3.interpolateRgb("#9db0b9", "#1f5f7a"));
+    s2.append("path").datum(hr).attr("fill", "none").attr("stroke", "var(--muted)").attr("stroke-width", .8).attr("d", d3.line(r => x2(r.btrigger_ratio), r => y2(r.f_ratio)));
+    s2.append("g").selectAll("circle").data(hr).join("circle").attr("cx", r => x2(r.btrigger_ratio)).attr("cy", r => y2(r.f_ratio)).attr("r", 3.2)
+      .attr("fill", r => r.year >= 2020 ? "var(--sea)" : "var(--panel)").attr("stroke", "var(--sea)").attr("stroke-width", 1).style("cursor", "pointer")
+      .on("mousemove", (ev, r) => showTip(ev, [el("b", { text: String(r.year) }), el("br"), `SSB/MSY Btrigger ${fmt(r.btrigger_ratio, 2)} · F/FMSY ${fmt(r.f_ratio, 2)}`]))
+      .on("mouseleave", hideTip).on("click", (ev, r) => { hideTip(); location.hash = hrefOf(rowAddr("calibration_history", r.i)); });
+    const lastH = hr[hr.length - 1]; s2.append("text").attr("x", x2(lastH.btrigger_ratio) + 6).attr("y", y2(lastH.f_ratio) - 6).attr("font-size", 11).text(lastH.year);
+  }
+  document.getElementById("kobe-legend").replaceChildren(
+    el("span", {}, el("span", { class: "sw", style: "background:var(--ok-soft);border:1px solid var(--ok)" }), "not overfished, no overfishing"),
+    el("span", {}, el("span", { class: "sw", style: "background:var(--warn-soft);border:1px solid var(--warn)" }), "one of the two"),
+    el("span", {}, el("span", { class: "sw", style: "background:var(--bad-soft);border:1px solid var(--bad)" }), "overfished and overfishing"),
+    el("span", { text: "square = 2050; filled ICES dots = 2020 onward; collapsed years are not drawn" }), recLink("ses:kobeZone", "how zones are assigned"));
+}
+
+/* ------------------------------------------------------------------ present values */
+function renderPV() {
+  const t = T("scenario_indicators"); if (!t) return;
+  document.getElementById("pv-src").replaceChildren(srcLink(OUT + "scenario_indicators.jsonld", "scenario_indicators.jsonld"));
+  const host = document.getElementById("pv-chart"); host.replaceChildren();
+  const W = Math.max(280, host.clientWidth || 480), rowH = 52, H = t.rows.length * rowH + 28, L = 44, R = 12;
+  const segs = t.rows.map(r => { let pos = 0, neg = 0; return SECTOR.map(([k, c]) => { const v = r[k]; const a = v >= 0 ? pos : neg + v; if (v >= 0) pos += v; else neg += v; return { k, c, v, a, b: a + Math.abs(v), r }; }); });
+  const lo = Math.min(0, d3.min(segs.flat(), s => s.a)), hi = d3.max(segs.flat(), s => s.b);
+  const x = d3.scaleLinear([lo, hi], [L, W - R]).nice();
+  const svg = svgFor(host, W, H, "Present value by sector and scenario");
+  svg.append("g").attr("class", "axis grid").attr("transform", `translate(0,${H - 22})`).call(d3.axisBottom(x).ticks(Math.max(3, W / 110)).tickFormat(d3.format(",")).tickSize(-(H - 30))).call(g => g.select(".domain").remove());
+  svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", H - 22).attr("stroke", "var(--muted)");
+  t.rows.forEach((r, i) => { const y0 = i * rowH + 8;
+    svg.append("a").attr("href", hrefOf(rowAddr("scenario_indicators", i))).append("text").attr("x", 0).attr("y", y0 + 15).attr("font-size", 13).attr("font-weight", 600).style("fill", SCEN_COLOR[r.scenario]).text(r.scenario);
+    segs[i].forEach(s => svg.append("rect").attr("x", x(s.a)).attr("width", Math.max(1, x(s.b) - x(s.a))).attr("y", y0).attr("height", 22).attr("fill", s.c).attr("fill-opacity", s.v < 0 ? .55 : 1)
+      .on("mousemove", ev => showTip(ev, [el("b", { text: `${r.scenario} · ${def(s.k).label}` }), el("br"), `${d3.format(",.0f")(s.v)} million EUR`])).on("mouseleave", hideTip));
+    svg.append("path").attr("d", d3.symbol(d3.symbolDiamond, 70)()).attr("transform", `translate(${x(r.pv_total)},${y0 + 11})`).attr("fill", "var(--ink)");
+    svg.append("text").attr("x", Math.min(W - R, x(hi) )).attr("y", y0 + 38).attr("text-anchor", "end").attr("font-size", 11.5).style("fill", "var(--muted)").text(`total ${d3.format(",.0f")(r.pv_total)}`);
+  });
+  document.getElementById("pv-legend").replaceChildren(...SECTOR.map(([k, c]) => el("span", {}, el("span", { class: "sw", style: `background:${c}` }), termLabel(k))),
+    el("span", {}, "◆ ", termLabel("pv_total", "total")), el("span", { text: "million EUR; faded = negative" }));
+  const s1 = t.rows.find(r => r.scenario === "S1"), s0 = t.rows.find(r => r.scenario === "S0");
+  if (s1 && s0) document.getElementById("pv-note").textContent = `Contracted wind (S1) changes the total by ${d3.format("+,.0f")(s1.pv_total - s0.pv_total)} million EUR against no wind (S0): wind itself is near break-even at the auction price (${d3.format(",.0f")(s1.pv_wind)}), and the passive-use value falls slightly with more turbines.`;
+}
+
+/* ------------------------------------------------------------------ calibration */
+function renderCal() {
+  const h = T("calibration_history"); if (!h) return;
+  document.getElementById("cal-src").replaceChildren(srcLink(OUT + "calibration_history.jsonld", "calibration_history.jsonld"));
+  const host = document.getElementById("cal-chart"); host.replaceChildren();
+  const W = Math.max(280, host.clientWidth || 600), H = 280, L = 44, R = 12, Tp = 10, B = 30;
+  const rows = h.rows.map((r, i) => ({ ...r, i })).filter(r => r.surplus_observed != null);
+  const a = calv("urn:baltic-ses:parameter:alpha"), b = calv("urn:baltic-ses:parameter:beta");
+  const x = d3.scaleLinear([0, Math.max(d3.max(rows, r => r.biomass), a / b) * 1.02], [L, W - R]);
+  const y = d3.scaleLinear(d3.extent(rows, r => r.surplus_observed), [H - B, Tp]).nice();
+  const svg = svgFor(host, W, H, "Observed and fitted surplus production");
+  axisY(svg, y, L, W, R, 5, d3.format("~g")); axisX(svg, x, H, B, d3.format("~g"), 6);
+  svg.append("text").attr("x", W - R).attr("y", H - 2).attr("text-anchor", "end").attr("font-size", 11).style("fill", "var(--muted)").text("SSB x (Mt)");
+  svg.append("text").attr("x", L + 4).attr("y", Tp + 10).attr("font-size", 11).style("fill", "var(--muted)").text("surplus production S (Mt/yr)");
+  svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--muted)");
+  const bm = calv("ses:bmsy"), bt = calv("urn:baltic-ses:reference-point:MSYBtrigger");
+  for (const [v, lab, c] of [[bm, "B_MSY", "var(--ok)"], [bt, "MSY Btrigger", "var(--warn)"]]) {
+    svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", Tp + 14).attr("y2", H - B).attr("stroke", c).attr("stroke-dasharray", "4 3");
+    svg.append("text").attr("x", x(v) + 4).attr("y", H - B - 6).attr("font-size", 10.5).style("fill", c).text(lab); }
+  const yc = d3.scaleSequential(d3.extent(rows, r => r.year), d3.interpolateRgb("#c9a26b", "#1f5f7a"));
+  svg.append("g").selectAll("circle").data(rows).join("circle").attr("cx", r => x(r.biomass)).attr("cy", r => y(r.surplus_observed)).attr("r", 4)
+    .attr("fill", r => r.used_in_fit ? yc(r.year) : "none").attr("stroke", r => r.used_in_fit ? "var(--panel)" : "var(--muted)").attr("stroke-width", .8).style("cursor", "pointer")
+    .on("mousemove", (ev, r) => showTip(ev, [el("b", { text: String(r.year) }), el("br"), `SSB ${fmt(r.biomass)} Mt · catch ${fmt(r.catch)} Mt`, el("br"), `S observed ${fmt(r.surplus_observed)} · fitted ${fmt(r.surplus_fitted)}`]))
+    .on("mouseleave", hideTip).on("click", (ev, r) => { hideTip(); location.hash = hrefOf(rowAddr("calibration_history", r.i)); });
+  const xs = d3.range(0, x.domain()[1], x.domain()[1] / 80);
+  svg.append("path").attr("fill", "none").attr("stroke", "var(--ink)").attr("stroke-width", 2).attr("d", d3.line(v => x(v), v => y(a * v - b * v * v))(xs.filter(v => a * v - b * v * v >= y.domain()[0])));
+  document.getElementById("cal-legend").replaceChildren(
+    el("span", {}, el("span", { class: "sw", style: "background:linear-gradient(90deg,#c9a26b,#1f5f7a)" }), "ICES years used in the fit (older → newer)"),
+    el("span", { text: "black line: fitted αx − βx²" }), recLink("urn:baltic-ses:equation:surplus-production-fit", "fit equation"));
+  // summary list
+  document.getElementById("calsum-src").replaceChildren(srcLink(OUT + "calibration_summary.jsonld", "calibration_summary.jsonld"));
+  const dl = document.getElementById("calsum"); dl.replaceChildren();
+  (T("calibration_summary")?.rows || []).forEach((r, i) => { const n = nodes.get(norm(r.indicator))?.node || {};
+    const u = unitLabel(n.modelUnit);
+    dl.append(el("dt", {}, recLink(r.indicator, n.label || r.indicator), u ? el("span", { class: "muted", text: " · " + u }) : null), el("dd", {}, recLink(rowAddr("calibration_summary", i), fmt(r.value, 3)))); });
+}
+
+/* ------------------------------------------------------------------ wind: map, investment, projects */
+function renderMap() {
+  const host = document.getElementById("map"); host.replaceChildren();
+  if (!S.layers) { host.append(el("div", { class: "status", text: "The GeoPackage could not be read here: " + (S.gpkgError || "no GeoPackage linked from the STAC item") + "." })); return; }
+  document.getElementById("map-src").replaceChildren(srcLink(S.gpkgPath, S.gpkgPath.split("/").pop()));
+  const pts = S.layers.emodnet_windfarms.filter(f => f.geometry);
+  const W = Math.max(280, host.clientWidth || 640), H = Math.max(300, Math.min(460, W * 0.62));
+  const fc = { type: "FeatureCollection", features: pts.map(f => ({ type: "Feature", geometry: f.geometry })) };
+  const proj = d3.geoMercator().fitExtent([[30, 30], [W - 30, H - 30]], fc), path = d3.geoPath(proj);
+  const svg = svgFor(host, W, H, "Map of EMODnet wind farms off Poland");
+  svg.append("rect").attr("width", W).attr("height", H).attr("fill", "var(--sea-soft)").attr("rx", 8);
+  if (S.coast) svg.append("g").selectAll("path").data(S.coast.features).join("path").attr("d", path).attr("fill", "none").attr("stroke", "var(--muted)").attr("stroke-width", 1);
+  const r = d3.scaleSqrt([0, d3.max(pts, f => f.properties.power_mw || 0)], [3, W < 500 ? 14 : 20]);
+  const col = s => ({ Production: "var(--ok)", Construction: "var(--amber)" })[s] || "var(--sea)";
+  svg.append("g").selectAll("circle").data(pts.sort((a, b) => (b.properties.power_mw || 0) - (a.properties.power_mw || 0))).join("circle")
+    .attr("cx", f => proj(f.geometry.coordinates)[0]).attr("cy", f => proj(f.geometry.coordinates)[1]).attr("r", f => r(f.properties.power_mw || 0))
+    .attr("fill", f => col(f.properties.status)).attr("fill-opacity", .5).attr("stroke", f => f.properties.has_candidate ? "var(--ink)" : "var(--panel)").attr("stroke-width", f => f.properties.has_candidate ? 1.6 : .8).style("cursor", "pointer")
+    .on("mousemove", (ev, f) => { const p = f.properties; showTip(ev, [el("b", { text: p.name }), el("br"), `${p.status || "status n/a"} · ${fmt(p.power_mw)} MW · year ${p.year ?? "n/a"}`, el("br"),
+       p.best_national_name ? `national record: ${p.best_national_name} (score ${fmt(p.best_rank_score, 2)})` : "no national name match"]); })
+    .on("mouseleave", hideTip).on("click", (ev, f) => { hideTip(); location.hash = hrefOf(f.address); });
+  const sb = proj.invert([W - 110, H - 18]), x2 = proj([sb[0] + 50 / (111.32 * Math.cos(sb[1] * Math.PI / 180)), sb[1]])[0];
+  svg.append("line").attr("x1", W - 110).attr("x2", x2).attr("y1", H - 18).attr("y2", H - 18).attr("stroke", "var(--ink)").attr("stroke-width", 2);
+  svg.append("text").attr("x", W - 110).attr("y", H - 24).attr("font-size", 11).text("50 km");
+  document.getElementById("map-legend").replaceChildren(
+    ...[["Production", "operating"], ["Construction", "under construction"], ["", "planned or other"]].map(([s, t]) => el("span", {}, el("span", { class: "sw", style: `background:${col(s)};opacity:.7` }), t)),
+    el("span", {}, el("span", { class: "sw", style: "border:1.6px solid var(--ink)" }), "has a national-record match"), el("span", { text: "size = MW (EMODnet)" }));
+}
+function renderInvest() {
+  const t = T("investment_paths"); if (!t) return;
+  document.getElementById("inv-src").replaceChildren(srcLink(OUT + "investment_paths.jsonld", "investment_paths.jsonld"));
+  const host = document.getElementById("inv-chart"); host.replaceChildren();
+  const rows = t.rows.map((r, i) => ({ ...r, i })).filter(r => r.year <= 2036);
+  const W = Math.max(280, host.clientWidth || 440), H = 180, L = 34, R = 8, Tp = 10, B = 22;
+  const x = d3.scaleBand(rows.map(r => r.year), [L, W - R]).padding(.2), y = d3.scaleLinear([0, d3.max(rows, r => r.investment_full)], [H - B, Tp]).nice();
+  const svg = svgFor(host, W, H, "New wind capacity per year");
+  axisY(svg, y, L, W, R, 4, d3.format("~g"));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - B})`).call(d3.axisBottom(x).tickValues(rows.map(r => r.year).filter(y => y % 2 === 1)).tickSizeOuter(0));
+  const bar = svg.append("g").selectAll("g").data(rows).join("a").attr("href", r => hrefOf(rowAddr("investment_paths", r.i)));
+  bar.append("rect").attr("x", r => x(r.year)).attr("width", x.bandwidth()).attr("y", r => y(r.investment_full)).attr("height", r => y(0) - y(r.investment_full)).attr("fill", "none").attr("stroke", "var(--amber)").attr("stroke-dasharray", "3 2");
+  bar.append("rect").attr("x", r => x(r.year)).attr("width", x.bandwidth()).attr("y", r => y(r.investment_contracted)).attr("height", r => y(0) - y(r.investment_contracted)).attr("fill", "var(--sea)")
+    .on("mousemove", (ev, r) => showTip(ev, [el("b", { text: String(r.year) }), el("br"), `contracted ${fmt(r.investment_contracted, 2)} GW · full ${fmt(r.investment_full, 2)} GW`])).on("mouseleave", hideTip);
+  const sumC = d3.sum(t.rows, r => r.investment_contracted), sumF = d3.sum(t.rows, r => r.investment_full);
+  document.getElementById("inv-legend").replaceChildren(el("span", {}, el("span", { class: "sw", style: "background:var(--sea)" }), termLabel("investment_contracted", `contracted, ${fmt(sumC, 1)} GW`)),
+    el("span", {}, el("span", { class: "sw", style: "border:1px dashed var(--amber)" }), termLabel("investment_full", `full incl. Baltic West, ${fmt(sumF, 1)} GW`)), el("span", { text: "GW per year, first-power year" }));
+  const np = S.layers?.national_projects; const tb = document.getElementById("projects"); tb.replaceChildren(); if (!np) return;
+  tb.append(el("tr", {}, ...[["National project", ""], ["MW", "n"], ["First power", "n"], ["Status", ""], ["EMODnet match", ""]].map(([h, c]) => el("th", { class: c, text: h }))));
+  for (const f of [...np].sort((a, b) => (+a.properties.year || 9999) - (+b.properties.year || 9999))) { const p = f.properties;
+    tb.append(el("tr", {}, el("td", {}, recLink(f.address, p.name), p.in_contracted_path ? null : el("span", { class: "pill mid", style: "margin-left:6px", text: "not contracted" })),
+      el("td", { class: "n", text: fmt(p.power_mw) }), el("td", { class: "n", text: p.year ?? "—" }), el("td", { class: "muted", text: p.status || "" }),
+      el("td", {}, p.located_via ? recLink(p.located_via, nodes.get(norm(p.located_via))?.title || "match") : el("span", { class: "muted", text: "none" })))); }
+}
+
+/* ------------------------------------------------------------------ policy search + steady states */
+function smallLine(cell, { rows, xk, series, xlab, ylab, vlines = [], table, mark }) {
+  const W = Math.max(260, cellW(document.getElementById("eqm"), 4)), H = 210, L = 46, R = 16, Tp = 10, B = 30;
+  const x = d3.scaleLinear(d3.extent(rows, r => r[xk]), [L, W - R]);
+  const y = d3.scaleLinear(d3.extent(rows.flatMap(r => series.map(s => r[s.k]))), [H - B, Tp]).nice();
+  const svg = svgFor(cell, W, H, ylab);
+  axisY(svg, y, L, W, R, 4, d3.format(Math.max(...y.domain().map(Math.abs)) >= 1000 ? "~s" : "~g")); axisX(svg, x, H, B, d3.format("~g"), 5);
+  if (y.domain()[0] < 0) svg.append("line").attr("x1", L).attr("x2", W - R).attr("y1", y(0)).attr("y2", y(0)).attr("stroke", "var(--muted)");
+  svg.append("text").attr("x", W - R).attr("y", H - 2).attr("text-anchor", "end").attr("font-size", 11).style("fill", "var(--muted)").text(xlab);
+  for (const [v, lab, c] of vlines) { if (v == null) continue; svg.append("line").attr("x1", x(v)).attr("x2", x(v)).attr("y1", Tp).attr("y2", H - B).attr("stroke", c).attr("stroke-dasharray", "3 3");
+    svg.append("text").attr("x", x(v) + 3).attr("y", Tp + 10).attr("font-size", 10.5).style("fill", c).text(lab); }
+  for (const s of series) {
+    const rs = rows.filter(r => r[s.k] != null && (!s.where || s.where(r)));
+    svg.append("path").datum(rs).attr("fill", "none").attr("stroke", s.c).attr("stroke-width", s.w || 2).attr("d", d3.line(r => x(r[xk]), r => y(r[s.k])));
+    svg.append("g").selectAll("circle").data(rs).join("circle").attr("cx", r => x(r[xk])).attr("cy", r => y(r[s.k])).attr("r", 6).attr("fill", "transparent").style("cursor", "pointer")
+      .on("mousemove", (ev, r) => showTip(ev, [el("b", { text: s.label }), el("br"), `${xlab} ${fmt(r[xk])} → ${fmt(r[s.k])}`])).on("mouseleave", hideTip)
+      .on("click", (ev, r) => { hideTip(); location.hash = hrefOf(rowAddr(table, r.i)); });
+  }
+  if (mark) svg.append("circle").attr("cx", x(mark[xk])).attr("cy", y(mark[mark.k])).attr("r", 5).attr("fill", "var(--ok)").attr("stroke", "var(--panel)");
+  return svg;
+}
+function renderEqm() {
+  const host = document.getElementById("eqm"); host.replaceChildren();
+  document.getElementById("eqm-src").replaceChildren(srcLink(OUT + "harvest_rate_search.jsonld", "harvest_rate_search"), " · ",
+    recLink(OUT + "sustainable_fishery_returns.jsonld", "sustainable_fishery_returns"), " · ", recLink(OUT + "wind_steady_state_returns.jsonld", "wind_steady_state_returns"));
+  const hs = T("harvest_rate_search");
+  if (hs) { const rows = hs.rows.map((r, i) => ({ ...r, i })); const best = rows.find(r => r.is_best); const cell = el("div");
+    cell.append(el("div", { class: "t" }, termLabel("best_harvest_rate", "Best constant harvest rate"), el("span", { class: "muted", text: ` · h* ≈ ${fmt(best?.harvest_rate, 3)}` })));
+    host.append(cell);
+    smallLine(cell, { rows, xk: "harvest_rate", series: [{ k: "pv_total", c: "var(--sea)", label: "Total PV (million EUR)" }], xlab: "harvest rate h", ylab: "Total PV", table: "harvest_rate_search",
+      vlines: [[calv("urn:baltic-ses:parameter:alpha") / 2, "h_MSY = α/2", "var(--muted)"]], mark: best && { ...best, k: "pv_total" } });
+    cell.append(el("div", { class: "muted", style: "font-size:12.5px", text: "Total PV with q = h·x every year and the contracted wind path." })); }
+  const sf = T("sustainable_fishery_returns");
+  if (sf) { const rows = sf.rows.map((r, i) => ({ ...r, i })); const ws = [...new Set(rows.map(r => r.wind_capacity))]; const cs = ["var(--s0)", "var(--s1)", "var(--s3)"];
+    for (const [k, title] of [["sustainable_catch", "Sustainable catch q*"], ["sustainable_fishery_benefit", "Sustainable fishery benefit b_f*"]]) {
+      const cell = el("div"); cell.append(el("div", { class: "t" }, termLabel(k, title), el("span", { class: "muted", text: ` · ${unitLabel(def(k).modelUnit)}, S2 interactions` }))); host.append(cell);
+      smallLine(cell, { rows, xk: "biomass", xlab: "biomass x (Mt)", ylab: title, table: "sustainable_fishery_returns", vlines: [[calv("ses:bmsy"), "B_MSY", "var(--ok)"]],
+        series: ws.map((w, j) => ({ k, c: cs[j], label: `w = ${w} GW`, where: r => r.wind_capacity === w })) });
+      cell.append(el("div", { class: "legend" }, ...ws.map((w, j) => el("span", {}, el("span", { class: "sw", style: `background:${cs[j]}` }), `w = ${w} GW`)))); } }
+  const wsr = T("wind_steady_state_returns");
+  if (wsr) { const rows = wsr.rows.map((r, i) => ({ ...r, i })); const cell = el("div");
+    cell.append(el("div", { class: "t" }, termLabel("wind_net_benefit", "Wind in steady state"), el("span", { class: "muted", text: " · million EUR per year" }))); host.append(cell);
+    const ip = T("investment_paths")?.rows || [];
+    smallLine(cell, { rows, xk: "wind_capacity", xlab: "w (GW)", ylab: "Wind steady state", table: "wind_steady_state_returns",
+      vlines: [[d3.sum(ip, r => r.investment_contracted), "contracted", "var(--s1)"], [d3.sum(ip, r => r.investment_full), "full", "var(--s3)"]],
+      series: [{ k: "wind_cost", c: "var(--bad)", label: "O&M + capital cost", w: 4 }, { k: "wind_revenue", c: "var(--ok)", label: "revenue", w: 1.6 }, { k: "wind_net_benefit", c: "var(--amber)", label: "net benefit", w: 3 }] });
+    cell.append(el("div", { class: "legend" }, el("span", {}, el("span", { class: "sw", style: "background:var(--ok)" }), termLabel("wind_revenue", "revenue")),
+      el("span", {}, el("span", { class: "sw", style: "background:var(--bad)" }), termLabel("wind_cost", "cost")), el("span", {}, el("span", { class: "sw", style: "background:var(--amber)" }), termLabel("wind_net_benefit", "net")), el("span", { text: "revenue and cost almost coincide at the auction price" }))); }
+}
+
+/* ------------------------------------------------------------------ assessment comparison + parameter checks */
+function renderCmp() {
+  const t = T("assessment_comparison"); const tb = document.getElementById("cmp"); tb.replaceChildren(); if (!t) { tb.append(el("tr", {}, el("td", { class: "muted", text: "Not stored in this run." }))); return; }
+  document.getElementById("cmp-src").replaceChildren(srcLink(OUT + "assessment_comparison.jsonld", "assessment_comparison.jsonld"));
+  const eds = [...new Set(t.rows.map(r => r.edition))].sort();
+  tb.append(el("tr", {}, el("th", { text: "Quantity" }), ...eds.map(e => el("th", { class: "n", text: `assessment ${e}` })), el("th", { class: "n", text: "change" })));
+  for (const [ind, list] of d3.group(t.rows.map((r, i) => ({ ...r, i })), r => r.indicator)) {
+    const n = nodes.get(norm(ind))?.node || {}; const by = Object.fromEntries(list.map(r => [r.edition, r]));
+    const a = by[eds[0]]?.value, b = by[eds[eds.length - 1]]?.value; const ch = a != null && b != null && a !== 0 ? (b - a) / Math.abs(a) : null;
+    const name = (n.label || ind) + (list[0].scenario ? ` · ${list[0].scenario}` : "") + (ind === "ses:biomass" ? " in 2026" : "");
+    tb.append(el("tr", {}, el("td", {}, recLink(ind, name), n.modelUnit && unitLabel(n.modelUnit) ? el("span", { class: "muted", text: " · " + unitLabel(n.modelUnit) }) : null),
+      ...eds.map(e => el("td", { class: "n" }, by[e] ? recLink(rowAddr("assessment_comparison", by[e].i), fmt(by[e].value, 3)) : "—")),
+      el("td", { class: "n" }, ch == null ? "—" : el("span", { class: "pill " + (Math.abs(ch) < 0.02 ? "good" : "mid"), text: d3.format("+.1%")(ch) }))));
+  }
+}
+function renderChecks() {
+  const t = T("parameter_checks"); const tb = document.getElementById("checks"); tb.replaceChildren(); if (!t) return;
+  document.getElementById("checks-src").replaceChildren(srcLink(OUT + "parameter_checks.jsonld", "parameter_checks.jsonld"));
+  tb.append(el("tr", {}, ...[["Parameter", ""], ["Status", ""], ["Value", "n"], ["Unit check", ""], ["Sources", ""]].map(([h, c]) => el("th", { class: c, text: h }))));
+  const order = { ASSUMPTION: 0, FIT: 1, DATA: 2 };
+  t.rows.map((r, i) => ({ ...r, i })).sort((a, b) => order[(a.evidence_status || "").split(":")[1]] - order[(b.evidence_status || "").split(":")[1]]).forEach(r => {
+    const n = nodes.get(norm(r.parameter))?.node || {}; const st = (r.evidence_status || "").split(":")[1] || "";
+    const ok = r.unit_check ? (r.unit_check.startsWith("✓") ? "good" : "bad") : null;
+    tb.append(el("tr", {}, el("td", {}, el("span", { class: "mono", text: (n.symbol || "") + " " }), recLink(rowAddr("parameter_checks", r.i), n.label || r.parameter)),
+      el("td", {}, recLink(r.evidence_status, ""), el("span", { class: "pill " + st, text: st })),
+      el("td", { class: "n", text: r.value_in_model == null ? "series" : fmt(r.value_in_model, 4) }),
+      el("td", {}, ok ? el("span", { class: "pill " + ok, text: r.unit_check }) : el("span", { class: "muted", text: "—" })),
+      el("td", {}, ...(r.source_datasets || []).flatMap((s, j) => [j ? ", " : "", recLink(s, nodes.get(norm(s))?.node?.publisher || s.split(":").pop())]))));
+  });
+  tb.querySelectorAll("td > a:empty").forEach(a => a.remove());
+}
+
+/* ------------------------------------------------------------------ indicator guide */
+function indicatorValues(n) {
+  const out = [];
+  const si = T("scenario_indicators");
+  if (si && si.rows[0]?.[n.term] !== undefined) si.rows.forEach((r, i) => out.push([`${r.scenario}`, r[n.term], rowAddr("scenario_indicators", i)]));
+  const cs = T("calibration_summary");
+  cs?.rows.forEach((r, i) => { if (norm(r.indicator) === norm(n["@id"])) out.push(["this run", r.value, rowAddr("calibration_summary", i)]); });
+  const tables = [];
+  for (const [p, d] of docs) if (p.startsWith(OUT) && d?.["@type"] === "ResultTable" && d.rows.some(r => n.term in r)) tables.push(p);
+  return { out, tables };
+}
+function tex(host, src) { try { if (!window.MathJax?.tex2svg) throw 0; host.append(MathJax.tex2svg(src, { display: true })); } catch (e) { host.append(el("code", { class: "mono", text: src })); } }
+function renderIndicators() {
+  const inds = graph().filter(n => n["@type"] === "ses:Indicator");
+  document.getElementById("ind-src").replaceChildren(srcLink(MI, "model_inputs.jsonld · ses:Indicator"));
+  const host = document.getElementById("ind-list"); host.replaceChildren();
+  const famOrder = ["Stock status", "Fishing pressure", "Economic value", "Calibration", "Equilibrium", "Policy search"];
+  for (const fam of famOrder) {
+    const list = inds.filter(n => n.family === fam); if (!list.length) continue;
+    const box = el("div", { class: "fam" }, el("h3", { text: fam }));
+    for (const n of list) {
+      const { out, tables } = indicatorValues(n);
+      const math = el("div", { class: "math" }); tex(math, n.tex);
+      const head = el("div", { class: "head" }, el("div", { class: "name" }, recLink(n["@id"], n.label)), math,
+        el("div", { class: "meta" }, el("span", { class: "mono", text: n.term }), unitLabel(n.modelUnit) ? el("span", { text: unitLabel(n.modelUnit) }) : null,
+          n.better ? el("span", { text: n.better === "green" ? "aim: green" : `better: ${n.better}` }) : null));
+      const body = el("div", { class: "body" }, el("p", { text: n.definition }), el("div", { class: "lab", text: "How to read it" }), el("p", { text: n.interpretation }));
+      if (n.thresholds?.length) body.append(el("div", { class: "meta" }, "Reference levels: ", ...n.thresholds.flatMap((t, j) => [j ? " · " : "", t.levelFrom ? recLink(t.levelFrom, `${t.label} = ${fmt(t.level, 2)}`) : `${t.label} = ${fmt(t.level, 2)}`])));
+      if (out.length) body.append(el("div", { class: "vals" }, ...out.map(([k, v, a]) => { const s = el("a", { class: "v", href: hrefOf(a) }); s.append(k + " ", el("b", { text: typeof v === "number" ? fmt(v, 3) : String(v) })); return s; })));
+      else if (tables.length) body.append(el("div", { class: "meta" }, "Yearly values in ", ...tables.flatMap((p, j) => [j ? ", " : "", recLink(p, p.slice(OUT.length))])));
+      if (n.basedOn?.length) body.append(el("div", { class: "meta" }, "Based on ", ...n.basedOn.flatMap((e, j) => [j ? ", " : "", recLink(e, nodes.get(norm(e))?.title || e)])));
+      box.append(el("div", { class: "ind", id: "ind-" + n.term }, head, body));
+    }
+    host.append(box);
+  }
+}
+
+/* ------------------------------------------------------------------ equations (calibration + SES model stages) */
+function registerEquations() {
+  S.equations = graph().filter(n => n["@type"] === "ses:Equation" && n.stage !== "Wind production").sort((a, b) => a.step - b.step);
+  S.runValues = new Map();
+  for (const e of docs.get(PROV)?.["@graph"] || []) if (norm(e.generatedBy) === S.runId && e.derivedFrom?.[0]) S.runValues.set(norm(e.derivedFrom[0]), e.value);
+  for (const q of graph().filter(n => n["@type"] === "ses:Equation")) { const code = q.implementedBy && resolvePath(MI, q.implementedBy);
+    if (code) { const [file, fn] = code.split("#"); addNode(code, { function: fn + "()", file, implements: [q["@id"]] }, file, "Python function", `${fn}() · ${file}`, true); } }
+}
+function renderEquations() {
+  const host = document.getElementById("eq-list"); host.replaceChildren(); if (!S.equations?.length) return;
+  document.getElementById("eq-src").replaceChildren(srcLink(MI, "model_inputs.jsonld · ses:Equation"));
+  for (const [stage, list] of d3.groups(S.equations, q => q.stage)) {
+    const box = el("div", { class: "eq-stage" }, el("h3", { text: stage }));
+    for (const q of list) {
+      const math = el("div", { class: "math" }); tex(math, q.tex);
+      const io = el("div", { class: "io" });
+      const chip = id => { const s = el("span", { class: "q" }, recLink(id, nodes.get(norm(id))?.node?.symbol || nodes.get(norm(id))?.title || id));
+        const v = S.runValues.get(norm(id)); if (typeof v === "number") s.append(el("b", { text: "= " + fmt(v, 4) })); return s; };
+      if (q.inputs?.length) io.append(el("span", { class: "muted", text: "uses" }), ...q.inputs.map(chip));
+      if (q.outputs?.length) io.append(el("span", { class: "muted", text: "→ gives" }), ...q.outputs.map(chip));
+      const code = resolvePath(MI, q.implementedBy || ""); if (code) io.append(el("span", { class: "muted", text: "· code" }), recLink(code, code.split("#")[1] + "()"));
+      box.append(el("div", { class: "eq" }, el("div", { class: "num", text: String(q.step).padStart(2, "0") }), el("div", { class: "name" }, recLink(q["@id"], q.label)), math, io));
+    }
+    host.append(box);
+  }
+}
+async function functionSource(file, fn) {
+  try { const r = await fetch(ROOT + file); if (!r.ok) throw 0; const lines = (await r.text()).split("\n");
+    const i = lines.findIndex(l => l.startsWith(`def ${fn}(`)); if (i < 0) return null;
+    let j = i + 1; while (j < lines.length && !/^(def |class |[A-Za-z_#@])/.test(lines[j])) j++;
+    while (j > i + 1 && !lines[j - 1].trim()) j--; return lines.slice(i, j).join("\n"); } catch (e) { return null; }
+}
+
+/* ------------------------------------------------------------------ provenance */
+function renderProv() {
+  const st = S.stac, ex = [...nodes.entries()].find(([k]) => k.endsWith("execution.json"));
+  document.getElementById("prov-src").replaceChildren(srcLink(ENTRY, "stac-item.json"));
+  const flow = document.getElementById("flow"); flow.replaceChildren();
+  const inputs = st.properties?.derivedFrom || [];
+  const col1 = el("div", { class: "col" }, el("div", { class: "rel", text: `${inputs.length} input records · prov:used` }));
+  for (const h of inputs) { const p = resolvePath(ENTRY, h); col1.append(el("div", { class: "box" }, recLink(p, nodes.get(p)?.title || h))); }
+  const exNode = ex?.[1].node || {};
+  const params = exNode.properties?.parameters || {};
+  const col2 = el("div", { class: "col" }, el("div", { class: "rel", text: "execution · prov:Activity" }),
+    el("div", { class: "box key" }, recLink(ex?.[0], "Execution record"), el("div", { class: "rel", text: exNode.properties?.endTime || "" })),
+    el("div", { class: "box" }, el("div", { class: "rel", text: "prov:wasAssociatedWith" }), linkify(st.wasGeneratedBy?.wasAssociatedWith?.id || "", ENTRY)),
+    el("div", { class: "box" }, el("div", { class: "rel", text: "settings" }), el("span", { class: "mono", text: Object.entries(params).filter(([, v]) => typeof v !== "object").map(([k, v]) => `${k}=${v}`).join("  ") })),
+    S.runId && nodes.has(S.runId) ? el("div", { class: "box" }, el("div", { class: "rel", text: "parameter values" }), recLink(S.runId, "run in model_run_provenance.jsonld")) : null);
+  const outs = Object.entries(st.assets || {}).filter(([k, a]) => (a.roles || []).includes("result") && !/_jsonld$/.test(k) || /\.gpkg$/.test(a.href));
+  const col3 = el("div", { class: "col" }, el("div", { class: "rel", text: "outputs · prov:generated" }), el("div", { class: "box key" }, recLink(ENTRY, "STAC item (catalog-data, role output)")));
+  for (const [k, a] of outs) { const j = st.assets[k + "_jsonld"]; col3.append(el("div", { class: "box" }, linkify(a.href, ENTRY), j ? el("span", { class: "rel" }, " · ", linkify(j.href, ENTRY)) : null)); }
+  flow.append(col1, el("div", { class: "arrow", text: "→" }), col2, el("div", { class: "arrow", text: "→" }), col3);
+}
+
+/* ------------------------------------------------------------------ record panel */
+const panel = document.getElementById("panel");
+function renderValue(v, file, depth = 0) {
+  if (Array.isArray(v)) { if (v.length && v.every(x => typeof x !== "object")) { const ul = el("ul"); v.forEach(x => ul.append(el("li", {}, linkify(x, file)))); return ul; }
+    const box = el("div", { class: "nest" }); v.slice(0, 40).forEach(x => box.append(renderValue(x, file, depth + 1))); if (v.length > 40) box.append(el("div", { class: "muted", text: `… ${v.length - 40} more` })); return box; }
+  if (v && typeof v === "object") { if (depth > 3) return document.createTextNode(JSON.stringify(v).slice(0, 200));
+    const dl = el("dl", { class: depth ? "nest" : "" }); for (const [k, x] of Object.entries(v)) { if (k === "@context") continue; dl.append(el("dt", {}, termLink(k, file)), el("dd", {}, renderValue(x, file, depth + 1))); } return dl; }
+  if (typeof v === "string" && v.length > 600) { const d = el("div"); d.textContent = v.slice(0, 600) + "…"; const b = el("button", { class: "btn", text: "Show all" }); b.addEventListener("click", () => d.textContent = v); return el("div", {}, d, b); }
+  if (typeof v === "number") return document.createTextNode(fmt(v, 6));
+  return linkify(v, file);
+}
+function termLink(k, file) { const d = defsByTerm()[k]; if (d && /^outputs\//.test(file || "")) return recLink(d["@id"], k); return document.createTextNode(k); }
+function openRecord(addr) {
+  const n = nodes.get(addr) || nodes.get(addr.split("#")[0]); if (!n) { panel.hidden = true; return; }
+  const close = el("button", { class: "btn", text: "Close", "aria-label": "Close record" }); close.addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); panel.hidden = true; });
+  const head = el("header", {}, el("div", {}, el("div", { class: "kind", text: n.kind }), el("h3", { text: n.title }), el("div", { class: "mono muted", text: addr })), close);
+  const body = el("div", { class: "body" });
+  if (/\.(json|jsonld|gpkg|csv)$/.test(addr) && (n.file === addr || /^Input|^Intermediate/.test(n.kind))) { const a = el("a", { href: ROOT + addr, target: "_blank", rel: "noopener" }); a.textContent = "Open the file " + addr.split("/").pop(); body.append(el("div", {}, a)); }
+  else if (n.file && n.file !== addr) body.append(el("div", { class: "muted" }, "in ", recLink(n.file, n.file.split("/").pop())));
+  if (n.node?.tex) { const m = el("div", { class: "math" }); tex(m, n.node.tex); body.append(m); }
+  if (n.node?.["@type"] === "ses:Indicator") { const a = el("a", { href: "#ind-" + n.node.term }); a.textContent = "Show in the indicator guide"; body.append(el("div", {}, a)); }
+  body.append(renderValue(n.node, n.file));
+  if (n.kind === "Python function") { const pre = el("pre", { class: "code", text: "Loading the source…" }); body.append(pre);
+    functionSource(n.node.file, n.node.function.replace("()", "")).then(src => pre.textContent = src || `Source not available here: open ${n.node.file} in the repository.`); }
+  const refs = backrefs.get(norm(addr)) || [];
+  if (refs.length) { const ul = el("ul", { class: "backrefs" }); refs.slice(0, 60).forEach(r => ul.append(el("li", {}, recLink(r.from), el("span", { class: "muted mono", text: "  " + r.via })))); body.append(el("h2", { text: `Referred to by ${refs.length}` }), ul); }
+  panel.replaceChildren(head, body); panel.hidden = false; body.scrollTop = 0;
+}
+function onHash() {
+  const h = location.hash.slice(1);
+  document.querySelectorAll(".ind.hl").forEach(e => e.classList.remove("hl"));
+  if (h.startsWith("r-") && route.has(h)) openRecord(route.get(h)); else panel.hidden = true;
+  if (h.startsWith("ind-")) { const t = document.getElementById(h); if (t) { t.classList.add("hl"); t.scrollIntoView({ block: "center" }); } }
+}
+addEventListener("hashchange", onHash);
+addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; history.replaceState(null, "", location.pathname + location.search); } });
+
+/* ------------------------------------------------------------------ boot */
+crawl().then(async () => {
+  try { await window.MathJax?.startup?.promise; if (MathJax.svgStylesheet) document.head.appendChild(MathJax.svgStylesheet()); } catch (e) {}
+  registerRows(); registerEquations();
+  for (const [addr, n] of nodes) if (n.node && !n.node["@graph"] && (addr === n.file || n.member)) scanRefs(n.node, addr, n.file);
+  const draw = () => { renderScore(); scenToggle(); renderTraj(); renderKobe(); renderPV(); renderCal(); renderMap(); renderInvest(); renderEqm(); };
+  renderHeader(); draw(); renderCmp(); renderChecks(); renderIndicators(); renderEquations(); renderProv();
+  for (const addr of nodes.keys()) route.set("r-" + hashOf(addr), addr);
+  if (S.missing) { const s = document.getElementById("load-status"); s.hidden = false; s.textContent = "Not found next to the STAC item: " + S.missing.join(", "); }
+  onHash();
+  let w = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - w) < 40) return; w = innerWidth; draw(); });
+}).catch(e => { const s = document.getElementById("load-status"); s.hidden = false; s.textContent = "The run could not be loaded: " + e.message + ". Open this page next to outputs/exercise/ (serve the baltic-ses-exercise folder and open dashboard/exercise.html)."; });
+})();
+</script>

@@ -1,0 +1,72 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wind-cost-effect",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wind effect on fishing cost",
+  "toProperty": "urn:baltic-ses:parameter:eps2",
+  "equation": "\\varepsilon_2 = s_{\\varepsilon}\\,c_1",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:eps2",
+    "type": "prov:Entity",
+    "name": "Wind effect on fishing cost",
+    "mathExpression": "\\varepsilon_2 = s_{\\varepsilon}\\,c_1",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:eps2-share",
+      "urn:baltic-ses:parameter:cof1"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "s_{\\varepsilon}",
+      "symbolAliases": [
+        "eps2_share"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:eps2-share",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:eps2-share",
+          "bindingRole": "primary",
+          "validityScope": "ASSUMPTION eps2_share in PARAMETER_ASSUMPTIONS (0.01)"
+        }
+      ],
+      "explanation": "Wind effect on fishing cost as a share of c_1."
+    },
+    {
+      "symbol": "c_1",
+      "symbolAliases": [
+        "cof1"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cof1",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cof1",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Fishing cost scale."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:derived-parameters",
+  "pipelineStep": "urn:baltic-ses:equation:derived-parameters",
+  "implementedBy": "../../ses_model.py#build_parameter_set",
+  "explanation": "Equation-level record for wind effect on fishing cost; symbols[] is the complete symbol table."
+}

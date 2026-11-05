@@ -1,0 +1,73 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:passive-use-scale",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Passive-use scale",
+  "toProperty": "urn:baltic-ses:parameter:pu1",
+  "equation": "u_1 = \\frac{100}{(B_{MSY} + 1)^{u_2}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:pu1",
+    "type": "prov:Entity",
+    "name": "Passive-use scale",
+    "mathExpression": "u_1 = \\frac{100}{(B_{MSY} + 1)^{u_2}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:bmsy",
+      "urn:baltic-ses:parameter:pu2"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "B_{MSY}",
+      "symbolAliases": [
+        "Bmsy"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:bmsy",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "transform",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:bmsy",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Biomass at maximum sustainable yield."
+    },
+    {
+      "symbol": "u_2",
+      "symbolAliases": [
+        "pu2"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:pu2",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:pu2",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Passive-use exponent for fish."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:derived-parameters",
+  "pipelineStep": "urn:baltic-ses:equation:derived-parameters",
+  "implementedBy": "../../ses_model.py#build_parameter_set",
+  "explanation": "Scaled so that b_p = 100 EUR million per year at B_MSY without wind."
+}

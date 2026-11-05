@@ -1,0 +1,138 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wake-coupling",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Jensen wake coupling",
+  "toProperty": "urn:baltic-ses:variable:wake-coupling",
+  "equation": "G_{ij} = \\left(\\frac{D_i}{D_i + 2k\\,x_{ij}}\\right)^{2} \\frac{A_{ij}}{\\pi r_j^{2}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:variable:wake-coupling",
+    "type": "prov:Entity",
+    "name": "Jensen wake coupling",
+    "mathExpression": "G_{ij} = \\left(\\frac{D_i}{D_i + 2k\\,x_{ij}}\\right)^{2} \\frac{A_{ij}}{\\pi r_j^{2}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:rotor-diameter",
+      "urn:baltic-ses:parameter:wake_decay_k",
+      "urn:baltic-ses:variable:downwind-distance",
+      "urn:baltic-ses:variable:wake-overlap-area",
+      "urn:baltic-ses:variable:rotor-radius"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "D_i",
+      "symbolAliases": [
+        "rotor_d_m"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:rotor-diameter",
+      "variableKind": "featureOfInterest",
+      "dimensionKind": "quantitykind:Length",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/M",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#rotor_d_m",
+          "bindingRole": "primary",
+          "validityScope": "turbine_specs.csv (datasheet)",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Rotor diameter."
+    },
+    {
+      "symbol": "k",
+      "symbolAliases": [
+        "WAKE_K"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:wake_decay_k",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:wake_decay_k",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Jensen wake decay constant."
+    },
+    {
+      "symbol": "x_{ij}",
+      "symbolAliases": [
+        "x_ij"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:downwind-distance",
+      "variableKind": "featureOfInterest",
+      "dimensionKind": "quantitykind:Length",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/M",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:osm-turbines#geometry",
+          "bindingRole": "primary",
+          "validityScope": "turbine positions (common-windfarm-turbine), projected per direction",
+          "evidence": "urn:baltic-ses:dataset:osm-turbines"
+        }
+      ],
+      "explanation": "Downwind distance from turbine i to j."
+    },
+    {
+      "symbol": "A_{ij}",
+      "symbolAliases": [
+        "A_overlap"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:wake-overlap-area",
+      "variableKind": "featureOfInterest",
+      "dimensionKind": "quantitykind:Area",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "divide",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:wake-overlap-area",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Overlap of wake i with rotor j."
+    },
+    {
+      "symbol": "r_j",
+      "fromProperty": "urn:baltic-ses:variable:rotor-radius",
+      "variableKind": "featureOfInterest",
+      "dimensionKind": "quantitykind:Length",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/M",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:turbine-specs#rotor_d_m",
+          "bindingRole": "primary",
+          "validityScope": "D/2",
+          "evidence": "urn:baltic-ses:dataset:turbine-specs"
+        }
+      ],
+      "explanation": "Rotor radius of turbine j."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:jensen-wake",
+  "pipelineStep": "urn:baltic-ses:equation:jensen-wake",
+  "implementedBy": "../../ses_production.py#wake_energy",
+  "explanation": "Equation-level record for jensen wake coupling; symbols[] is the complete symbol table."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:btrigger-ratio",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Biomass relative to MSY Btrigger",
+  "toProperty": "urn:baltic-ses:vocab:btriggerRatio",
+  "equation": "R_{T,t} = \\frac{x_t}{B_{trig}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:btriggerRatio",
+    "type": "prov:Entity",
+    "name": "Biomass relative to MSY Btrigger",
+    "mathExpression": "R_{T,t} = \\frac{x_t}{B_{trig}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:model-variable:x",
+      "urn:baltic-ses:reference-point:MSYBtrigger"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "x_t",
+      "symbolAliases": [
+        "x"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:x",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "divide",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomass",
+          "bindingRole": "primary",
+          "validityScope": "column biomass of outputs/*/scenario_trajectories.jsonld"
+        },
+        {
+          "variable": "urn:baltic-ses:variable:sprat-ssb",
+          "bindingRole": "alternate",
+          "validityScope": "x_0 and calibration: ICES SSB (tonnes / 10^6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Fish biomass in the model, calibrated on ICES spawning-stock biomass."
+    },
+    {
+      "symbol": "B_{trig}",
+      "symbolAliases": [
+        "MSYBtrigger"
+      ],
+      "fromProperty": "urn:baltic-ses:reference-point:MSYBtrigger",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#MSYBtrigger",
+          "bindingRole": "primary",
+          "validityScope": "ICES FishStockReferencePoints, assessment 2025; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "MSY Btrigger (ICES reference point)."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-exercise-indicators",
+    "name": "Baltic SES exercise indicators (stored run)",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_exercise_product.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:harvest-rule",
+  "pipelineStep": "urn:baltic-ses:equation:harvest-rule",
+  "implementedBy": "../../ses_exercise_product.py#trajectory_indicators",
+  "explanation": "Equation-level record for biomass relative to msy btrigger; symbols[] is the complete symbol table."
+}

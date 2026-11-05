@@ -1,0 +1,90 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:years-below-btrigger",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Years below MSY Btrigger",
+  "toProperty": "urn:baltic-ses:vocab:yearsBelowBtrigger",
+  "equation": "N = \\sum_{t=2025}^{2050} \\mathbf{1}\\left[x_t < B_{trig}\\right]",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:yearsBelowBtrigger",
+    "type": "prov:Entity",
+    "name": "Years below MSY Btrigger",
+    "mathExpression": "N = \\sum_{t=2025}^{2050} \\mathbf{1}\\left[x_t < B_{trig}\\right]",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:model-variable:x",
+      "urn:baltic-ses:reference-point:MSYBtrigger"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:SimulationYear",
+      "indexSymbol": "t"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "x_t",
+      "symbolAliases": [
+        "x"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:x",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:SimulationYear",
+      "equationRole": "input",
+      "operator": "other",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomass",
+          "bindingRole": "primary",
+          "validityScope": "column biomass of outputs/*/scenario_trajectories.jsonld"
+        },
+        {
+          "variable": "urn:baltic-ses:variable:sprat-ssb",
+          "bindingRole": "alternate",
+          "validityScope": "x_0 and calibration: ICES SSB (tonnes / 10^6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Fish biomass in the model, calibrated on ICES spawning-stock biomass."
+    },
+    {
+      "symbol": "B_{trig}",
+      "symbolAliases": [
+        "MSYBtrigger"
+      ],
+      "fromProperty": "urn:baltic-ses:reference-point:MSYBtrigger",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "other",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#MSYBtrigger",
+          "bindingRole": "primary",
+          "validityScope": "ICES FishStockReferencePoints, assessment 2025; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "MSY Btrigger (ICES reference point)."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-exercise-indicators",
+    "name": "Baltic SES exercise indicators (stored run)",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_exercise_product.py"
+  },
+  "stage": "Indicators",
+  "evidence": "urn:baltic-ses:equation:stocks",
+  "pipelineStep": "urn:baltic-ses:equation:stocks",
+  "implementedBy": "../../ses_exercise_product.py#scenario_summary",
+  "explanation": "Equation-level record for years below msy btrigger; symbols[] is the complete symbol table."
+}

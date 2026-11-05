@@ -1,0 +1,82 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:pv-total",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Present value, total",
+  "toProperty": "urn:baltic-ses:vocab:pvTotal",
+  "equation": "PV = PV_f + PV_w + PV_p",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:pvTotal",
+    "type": "prov:Entity",
+    "name": "Present value, total",
+    "mathExpression": "PV = PV_f + PV_w + PV_p",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:pvFishery",
+      "urn:baltic-ses:vocab:pvWind",
+      "urn:baltic-ses:vocab:pvPublic"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "PV_f",
+      "fromProperty": "urn:baltic-ses:vocab:pvFishery",
+      "variableKind": "extensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:pvFishery",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Present value of the fishery benefit."
+    },
+    {
+      "symbol": "PV_w",
+      "fromProperty": "urn:baltic-ses:vocab:pvWind",
+      "variableKind": "extensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:pvWind",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Present value of the wind benefit."
+    },
+    {
+      "symbol": "PV_p",
+      "fromProperty": "urn:baltic-ses:vocab:pvPublic",
+      "variableKind": "extensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:pvPublic",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Present value of the passive-use benefit."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:present-value",
+  "pipelineStep": "urn:baltic-ses:equation:present-value",
+  "implementedBy": "../../ses_model.py#present_values",
+  "explanation": "Equation-level record for present value, total; symbols[] is the complete symbol table."
+}

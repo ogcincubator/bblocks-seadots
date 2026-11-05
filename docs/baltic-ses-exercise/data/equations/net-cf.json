@@ -1,0 +1,112 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:net-cf",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Net capacity factor",
+  "toProperty": "urn:baltic-ses:vocab:netCapacityFactor",
+  "equation": "CF_{net} = CF_{gross}\\,\\eta_{wake}\\,\\eta_{av}\\,\\eta_{el}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:netCapacityFactor",
+    "type": "prov:Entity",
+    "name": "Net capacity factor after wakes, availability and electrical losses",
+    "mathExpression": "CF_{net} = CF_{gross}\\,\\eta_{wake}\\,\\eta_{av}\\,\\eta_{el}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:grossCapacityFactor",
+      "urn:baltic-ses:variable:wake-efficiency",
+      "urn:baltic-ses:parameter:availability",
+      "urn:baltic-ses:parameter:electrical_efficiency"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "CF_{gross}",
+      "fromProperty": "urn:baltic-ses:vocab:grossCapacityFactor",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:grossCapacityFactor",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Gross capacity factor."
+    },
+    {
+      "symbol": "\\eta_{wake}",
+      "symbolAliases": [
+        "wake_eff"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:wake-efficiency",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:wake-efficiency",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wake efficiency of the farm."
+    },
+    {
+      "symbol": "\\eta_{av}",
+      "symbolAliases": [
+        "AVAILABILITY"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:availability",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:availability",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Availability."
+    },
+    {
+      "symbol": "\\eta_{el}",
+      "symbolAliases": [
+        "ELECTRICAL"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:electrical_efficiency",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "product",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:electrical_efficiency",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Electrical efficiency."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:net-cf",
+  "pipelineStep": "urn:baltic-ses:equation:net-cf",
+  "implementedBy": "../../ses_production.py#net_capacity_factor",
+  "explanation": "Equation-level record for net capacity factor; symbols[] is the complete symbol table."
+}

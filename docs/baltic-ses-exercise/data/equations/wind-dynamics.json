@@ -1,0 +1,102 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:wind-dynamics",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wind capacity dynamics",
+  "toProperty": "urn:baltic-ses:vocab:windCapacity",
+  "equation": "w_{t+1} = w_t + I_{w,t} - \\delta w_t",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:windCapacity",
+    "type": "prov:Entity",
+    "name": "Installed wind capacity w",
+    "mathExpression": "w_{t+1} = w_t + I_{w,t} - \\delta w_t",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:windCapacity",
+      "urn:baltic-ses:parameter:Iw_contracted",
+      "urn:baltic-ses:parameter:dl"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "w_t",
+      "symbolAliases": [
+        "w"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:windCapacity",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:windCapacity",
+          "bindingRole": "primary",
+          "validityScope": "column wind_capacity of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Installed wind capacity."
+    },
+    {
+      "symbol": "I_{w,t}",
+      "symbolAliases": [
+        "I_w(t)",
+        "Iw"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:Iw_contracted",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Power",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "http://qudt.org/vocab/unit/GigaW",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:investmentContracted",
+          "bindingRole": "primary",
+          "validityScope": "scenarios S1, S3 (contracted pipeline)"
+        },
+        {
+          "variable": "urn:baltic-ses:vocab:investmentFull",
+          "bindingRole": "alternate",
+          "validityScope": "scenario S2 (full pipeline incl. Baltic West)"
+        }
+      ],
+      "explanation": "New capacity in year t, from the national pipeline."
+    },
+    {
+      "symbol": "\\delta",
+      "symbolAliases": [
+        "dl"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:dl",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "subtract",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:dl",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Depreciation rate."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:stocks",
+  "pipelineStep": "urn:baltic-ses:equation:stocks",
+  "implementedBy": "../../ses_model.py#simulate",
+  "explanation": "Starts from w_0 = 0; exponential depreciation (Excel's δ)."
+}

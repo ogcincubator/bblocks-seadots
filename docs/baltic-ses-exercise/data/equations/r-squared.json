@@ -1,0 +1,103 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:r-squared",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "R² of the growth fit",
+  "toProperty": "urn:baltic-ses:vocab:rSquared",
+  "equation": "R^{2} = 1 - \\frac{\\sum_t (S_t - \\hat S_t)^{2}}{\\sum_t (S_t - \\bar S)^{2}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:rSquared",
+    "type": "prov:Entity",
+    "name": "R² of the growth fit",
+    "mathExpression": "R^{2} = 1 - \\frac{\\sum_t (S_t - \\hat S_t)^{2}}{\\sum_t (S_t - \\bar S)^{2}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:surplusObserved",
+      "urn:baltic-ses:vocab:surplusFitted"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:AssessmentYear",
+      "indexSymbol": "t"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "S_t",
+      "symbolAliases": [
+        "S"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:surplusObserved",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:AssessmentYear",
+      "equationRole": "input",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:surplusObserved",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Observed surplus production in assessment year t."
+    },
+    {
+      "symbol": "\\hat S_t",
+      "symbolAliases": [
+        "S_hat"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:surplusFitted",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:AssessmentYear",
+      "equationRole": "input",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:surplusFitted",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Fitted surplus production."
+    },
+    {
+      "symbol": "\\bar S",
+      "symbolAliases": [
+        "S"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:surplusObserved",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:surplusObserved",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Mean observed surplus production."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:surplus-production-fit",
+  "pipelineStep": "urn:baltic-ses:equation:surplus-production-fit",
+  "implementedBy": "../../ses_model.py#fit_surplus_production",
+  "explanation": "Equation-level record for r² of the growth fit; symbols[] is the complete symbol table."
+}

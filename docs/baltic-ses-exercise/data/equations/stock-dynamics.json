@@ -1,0 +1,102 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:stock-dynamics",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Stock dynamics",
+  "toProperty": "urn:baltic-ses:model-variable:x",
+  "equation": "x_{t+1} = \\max(x_t + G_t - q_t, 0)",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:model-variable:x",
+    "type": "prov:Entity",
+    "name": "Fish biomass in the model",
+    "mathExpression": "x_{t+1} = \\max(x_t + G_t - q_t, 0)",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:model-variable:x",
+      "urn:baltic-ses:model-variable:G",
+      "urn:baltic-ses:model-variable:q"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "x_t",
+      "symbolAliases": [
+        "x"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:x",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:biomass",
+          "bindingRole": "primary",
+          "validityScope": "column biomass of outputs/*/scenario_trajectories.jsonld"
+        },
+        {
+          "variable": "urn:baltic-ses:variable:sprat-ssb",
+          "bindingRole": "alternate",
+          "validityScope": "x_0 and calibration: ICES SSB (tonnes / 10^6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "Fish biomass in the model, calibrated on ICES spawning-stock biomass."
+    },
+    {
+      "symbol": "G_t",
+      "symbolAliases": [
+        "G(x_t, w_t)"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:G",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:model-variable:G",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Surplus production (growth) of the model stock in year t."
+    },
+    {
+      "symbol": "q_t",
+      "symbolAliases": [
+        "q"
+      ],
+      "fromProperty": "urn:baltic-ses:model-variable:q",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "lossTerm",
+      "operator": "subtract",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:catch",
+          "bindingRole": "primary",
+          "validityScope": "column catch of outputs/*/scenario_trajectories.jsonld"
+        }
+      ],
+      "explanation": "Catch in the model, per year."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:stocks",
+  "pipelineStep": "urn:baltic-ses:equation:stocks",
+  "implementedBy": "../../ses_model.py#simulate",
+  "explanation": "Starts from x_0 (SSB 2025)."
+}

@@ -1,0 +1,143 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:fishing-cost-scale",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Fishing cost scale",
+  "toProperty": "urn:baltic-ses:parameter:cof1",
+  "equation": "c_1 = s_{cost}\\,\\frac{p\\,q_{2024}\\,x_{2024}}{q_{2024}^{c_2}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:parameter:cof1",
+    "type": "prov:Entity",
+    "name": "Fishing cost scale",
+    "mathExpression": "c_1 = s_{cost}\\,\\frac{p\\,q_{2024}\\,x_{2024}}{q_{2024}^{c_2}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:fishing-cost-share",
+      "urn:baltic-ses:parameter:p",
+      "urn:baltic-ses:variable:sprat-catch",
+      "urn:baltic-ses:variable:sprat-ssb",
+      "urn:baltic-ses:parameter:cof2"
+    ]
+  },
+  "symbols": [
+    {
+      "symbol": "s_{cost}",
+      "symbolAliases": [
+        "fishing_cost_share"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:fishing-cost-share",
+      "variableKind": "adjustmentFactor",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:economic-inputs#fishing_cost_share",
+          "bindingRole": "primary",
+          "validityScope": "row of economic_inputs.csv",
+          "evidence": "urn:baltic-ses:dataset:economic-inputs"
+        }
+      ],
+      "explanation": "Fishing cost as a share of revenue at the 2024 state."
+    },
+    {
+      "symbol": "p",
+      "fromProperty": "urn:baltic-ses:parameter:p",
+      "variableKind": "intensiveQuantity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaEUR-PER-MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:p",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:eumofa-sprat-price"
+        }
+      ],
+      "explanation": "Fish price (first-sale price of sprat)."
+    },
+    {
+      "symbol": "q_{2024}",
+      "symbolAliases": [
+        "Catches_t"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-catch",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#Catches",
+          "bindingRole": "primary",
+          "validityScope": "ICES SAG SummaryTable; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        }
+      ],
+      "explanation": "ICES total catch in year t."
+    },
+    {
+      "symbol": "x_{2024}",
+      "symbolAliases": [
+        "SSB_t"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:sprat-ssb",
+      "variableKind": "extensiveQuantity",
+      "dimensionKind": "quantitykind:Mass",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "unit": "urn:baltic-ses:vocab:MegaTONNE",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-20915#SSB",
+          "bindingRole": "primary",
+          "validityScope": "ICES SAG SummaryTable, spr.27.22-32, assessment 2025; tonnes / 10^6",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-20915"
+        },
+        {
+          "variable": "urn:baltic-ses:dataset:ices-sag-22378#SSB",
+          "bindingRole": "alternate",
+          "validityScope": "assessment 2026 (freshness check, part 6)",
+          "evidence": "urn:baltic-ses:dataset:ices-sag-22378"
+        }
+      ],
+      "explanation": "ICES spawning-stock biomass in year t."
+    },
+    {
+      "symbol": "c_2",
+      "symbolAliases": [
+        "cof2"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:cof2",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": false,
+      "equationRole": "coefficient",
+      "operator": "transform",
+      "unit": "http://qudt.org/vocab/unit/UNITLESS",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:cof2",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Catch-cost exponent."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "Calibration",
+  "evidence": "urn:baltic-ses:equation:derived-parameters",
+  "pipelineStep": "urn:baltic-ses:equation:derived-parameters",
+  "implementedBy": "../../ses_model.py#build_parameter_set",
+  "explanation": "Calibrated so that fishing costs are the share s_cost of revenue at the 2024 stock and catch."
+}

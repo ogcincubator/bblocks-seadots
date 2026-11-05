@@ -1,0 +1,97 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:waked-speed",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Wind speed after wakes",
+  "toProperty": "urn:baltic-ses:variable:waked-speed",
+  "equation": "u_j = U\\left(1 - \\sqrt{\\sum_i a_i^{2} G_{ij}^{2}}\\right)",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:variable:waked-speed",
+    "type": "prov:Entity",
+    "name": "Wind speed after wakes",
+    "mathExpression": "u_j = U\\left(1 - \\sqrt{\\sum_i a_i^{2} G_{ij}^{2}}\\right)",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:variable:free-stream-speed",
+      "urn:baltic-ses:variable:induction-factor",
+      "urn:baltic-ses:variable:wake-coupling"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:Turbine",
+      "indexSymbol": "i"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "U",
+      "symbolAliases": [
+        "U_b"
+      ],
+      "fromProperty": "urn:baltic-ses:variable:free-stream-speed",
+      "variableKind": "intensiveQuantity",
+      "dimensionKind": "quantitykind:Velocity",
+      "indexed": false,
+      "equationRole": "input",
+      "operator": "product",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:dataset:open-meteo-wind#counts_0_to_30ms",
+          "bindingRole": "primary",
+          "validityScope": "bin centre, hub height",
+          "evidence": "urn:baltic-ses:dataset:open-meteo-wind"
+        }
+      ],
+      "explanation": "Free-stream wind speed."
+    },
+    {
+      "symbol": "a_i",
+      "fromProperty": "urn:baltic-ses:variable:induction-factor",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": true,
+      "index": "i",
+      "indexedBy": "urn:baltic-ses:vocab:Turbine",
+      "equationRole": "lossTerm",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:induction-factor",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Axial induction of turbine i."
+    },
+    {
+      "symbol": "G_{ij}",
+      "fromProperty": "urn:baltic-ses:variable:wake-coupling",
+      "variableKind": "adjustmentFactor",
+      "dimensionKind": "quantitykind:Dimensionless",
+      "indexed": true,
+      "index": "i",
+      "indexedBy": "urn:baltic-ses:vocab:Turbine",
+      "equationRole": "lossTerm",
+      "operator": "transform",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:variable:wake-coupling",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Wake coupling of turbine i onto j."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-production-extension",
+    "name": "Baltic SES production extension: turbines, wakes and capacity factor",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_production.py"
+  },
+  "stage": "Wind production",
+  "evidence": "urn:baltic-ses:equation:jensen-wake",
+  "pipelineStep": "urn:baltic-ses:equation:jensen-wake",
+  "implementedBy": "../../ses_production.py#wake_energy",
+  "explanation": "Root-sum-square superposition over upwind turbines; 3 fixed-point iterations."
+}

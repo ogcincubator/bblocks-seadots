@@ -1,0 +1,81 @@
+{
+  "id": "urn:baltic-ses:equation-relationship:pv-fishery",
+  "type": [
+    "PropertyRelationship",
+    "EquationPropertyRelationship"
+  ],
+  "relationshipKind": "equation",
+  "name": "Present value, fishery",
+  "toProperty": "urn:baltic-ses:vocab:pvFishery",
+  "equation": "PV_f = \\sum_{t=0}^{25} \\frac{b_{f,t}}{(1 + r)^{t+1}}",
+  "targetDefinition": {
+    "id": "urn:baltic-ses:vocab:pvFishery",
+    "type": "prov:Entity",
+    "name": "Present value, fishery benefit",
+    "mathExpression": "PV_f = \\sum_{t=0}^{25} \\frac{b_{f,t}}{(1 + r)^{t+1}}",
+    "wasDerivedFrom": [
+      "urn:baltic-ses:vocab:fisheryBenefit",
+      "urn:baltic-ses:parameter:roi"
+    ],
+    "aggregation": {
+      "type": "prop-rel:Aggregation",
+      "operator": "prop-rel:Sum",
+      "aggregatesOver": "urn:baltic-ses:vocab:SimulationYear",
+      "indexSymbol": "t"
+    }
+  },
+  "symbols": [
+    {
+      "symbol": "b_{f,t}",
+      "symbolAliases": [
+        "b_f"
+      ],
+      "fromProperty": "urn:baltic-ses:vocab:fisheryBenefit",
+      "variableKind": "extensiveQuantity",
+      "indexed": true,
+      "index": "t",
+      "indexedBy": "urn:baltic-ses:vocab:SimulationYear",
+      "equationRole": "input",
+      "operator": "sum",
+      "unit": "urn:baltic-ses:vocab:MegaEUR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:vocab:fisheryBenefit",
+          "bindingRole": "primary"
+        }
+      ],
+      "explanation": "Fishery net benefit in year t."
+    },
+    {
+      "symbol": "r",
+      "symbolAliases": [
+        "roi"
+      ],
+      "fromProperty": "urn:baltic-ses:parameter:roi",
+      "variableKind": "rateCoefficient",
+      "dimensionKind": "quantitykind:Frequency",
+      "indexed": false,
+      "equationRole": "normaliser",
+      "operator": "divide",
+      "unit": "http://qudt.org/vocab/unit/PER-YR",
+      "bindings": [
+        {
+          "variable": "urn:baltic-ses:parameter:roi",
+          "bindingRole": "primary",
+          "evidence": "urn:baltic-ses:dataset:economic-inputs"
+        }
+      ],
+      "explanation": "Discount rate."
+    }
+  ],
+  "model": {
+    "id": "baltic-ses-model",
+    "name": "Baltic SES model (Case-example II): sprat, offshore wind and passive use",
+    "uri": "https://github.com/ogcincubator/bblocks-seadots/blob/master/docs/baltic-ses-exercise/ses_model.py"
+  },
+  "stage": "SES model",
+  "evidence": "urn:baltic-ses:equation:present-value",
+  "pipelineStep": "urn:baltic-ses:equation:present-value",
+  "implementedBy": "../../ses_model.py#present_values",
+  "explanation": "Equation-level record for present value, fishery; symbols[] is the complete symbol table."
+}
