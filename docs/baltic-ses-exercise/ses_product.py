@@ -30,8 +30,15 @@ INPUTS = [
 
 def write_product(*, data_dir, output_dir, turbines, assignment, summary, gross,
                   wakes, projects, scenario_results, cf_grid, pv_grid,
-                  contracted_cf, availability, electrical, wake_k):
-    """Persist computed data and create a STAC Item with an ODD protocol record."""
+                  contracted_cf, availability, electrical, wake_k, started_at=None):
+    """Persist computed data and write the run's catalog records with provenance.
+
+    Following the SeaDOTs catalog model (``_sources/catalog-data``, ``_sources/catalog-execution``):
+    ``stac-item.json`` is the output record (catalog-data, role ``output``, with the ODD description,
+    ``derivedFrom`` its input records and ``wasGeneratedBy`` the run), ``inputs/*.json`` are the input
+    records (catalog-data, role ``input``) and ``execution.json`` is the run (catalog-execution,
+    a prov:Activity that used the inputs and generated the output). ``started_at`` (a datetime) adds
+    the start time of the run."""
     data_dir, output_dir = Path(data_dir), Path(output_dir)
     missing = [filename for _, filename, _ in INPUTS if not (data_dir / filename).is_file()]
     if missing:
@@ -173,19 +180,66 @@ def write_product(*, data_dir, output_dir, turbines, assignment, summary, gross,
         ),
     ]
 
+    # ---- catalog records with provenance (SeaDOTs catalog-data + catalog-execution building blocks)
+    # Inputs and the output are catalog-data STAC Items (role input/output); the run is a catalog-execution
+    # record (prov:Activity) that used the inputs and generated the output. The output carries the same
+    # chain itself: properties.derivedFrom (prov:wasDerivedFrom), wasGeneratedBy (item-prov) and the
+    # derived_from / via links.
+    finished = datetime.now(timezone.utc)
+    run_id = "baltic-ses-production-" + finished.strftime("%Y%m%dT%H%M%SZ")
+    execution_id = f"urn:baltic-ses:execution:{run_id}"
+    inputs_dir = output_dir / "inputs"
+    inputs_dir.mkdir(exist_ok=True)
+    for old in inputs_dir.glob("*.json"):
+        old.unlink()
+    input_records = []
+    for name, filename, description in INPUTS:
+        record = _input_record(data_dir / filename, name, description)
+        path = inputs_dir / f"{record['id']}.json"
+        path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+        input_records.append(f"inputs/{path.name}")
+    notebook_agent = {"provType": "SoftwareAgent", "id": "../../baltic_ses_production_extension.ipynb",
+                      "name": "Baltic SES production extension notebook (ses_production.py, ses_model.py)"}
+    activity = {"provType": "Activity", "id": execution_id, "endedAtTime": finished.isoformat(timespec="seconds"),
+                "wasAssociatedWith": notebook_agent, "used": input_records, "generated": ["stac-item.json"]}
+    if started_at is not None:
+        activity["startedAtTime"] = started_at.astimezone(timezone.utc).isoformat(timespec="seconds")
+    execution = {
+        "id": execution_id, "type": "Feature", "itemType": "record",
+        "conformsTo": ["https://docs.ogc.org/is/20-004/20-004.html", "http://www.w3.org/TR/prov-o/"],
+        "geometry": None,
+        "properties": {
+            "type": "Execution", "title": f"Baltic SES production extension run {run_id}",
+            "workflow": "../../baltic_ses_production_extension.ipynb",
+            **({"startTime": activity["startedAtTime"]} if "startedAtTime" in activity else {}),
+            "endTime": activity["endedAtTime"], "status": "completed",
+            "parameters": {"availability": availability, "electrical_efficiency": electrical, "wake_decay_k": wake_k,
+                           "contracted_capacity_factor": round(float(contracted_cf), 6)},
+            "inputRecords": input_records, "outputRecords": ["stac-item.json"]
+        },
+        "links": [{"rel": "describedby", "href": "bblocks://ogc.hosted.seadots.catalog-execution", "type": "application/schema+json"},
+                  {"rel": "related", "href": "../../baltic_ses_production_extension.ipynb", "type": "application/x-ipynb+json", "title": "Workflow (notebook)"}]
+                 + [{"rel": "related", "href": h, "type": "application/geo+json"} for h in input_records + ["stac-item.json"]]
+    }
+    execution_path = output_dir / "execution.json"
+    execution_path.write_text(json.dumps(execution, indent=2, ensure_ascii=False) + "\n")
+
     bounds = turbines.total_bounds
     geometry = mapping(turbines.unary_union.convex_hull)
     stac = {
-        "type": "Feature", "stac_version": "1.0.0", "stac_extensions": [],
-        "id": "baltic-ses-production-" + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
+        "type": "Feature", "itemType": "record", "stac_version": "1.0.0", "stac_extensions": CATALOG_EXTENSIONS,
+        "id": run_id,
         "geometry": geometry, "bbox": [float(v) for v in bounds],
         "properties": {
             "title": "Baltic SES offshore-wind production model output",
             "description": "\n\n".join(odd_description + ["PROVENANCE AND LICENSING: Source licenses vary by dataset; OpenStreetMap-derived geometry is ODbL 1.0. The linked assets contain every input snapshot, spatial model output, scenario result and sensitivity table for this run."]),
-            "datetime": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "datetime": finished.isoformat(timespec="seconds"),
             "start_datetime": "2020-01-01T00:00:00Z", "end_datetime": "2050-12-31T23:59:59Z",
-            "license": "various"
+            "license": "various",
+            "role": "output",
+            "derivedFrom": input_records
         },
+        "wasGeneratedBy": activity,
         "assets": {
             "data": {"href": "baltic-production.gpkg", "type": "application/geopackage+sqlite3", "title": "Spatial turbine and farm model outputs", "roles": ["data", "result"]},
             "scenario_results": {"href": scenarios_path.name, "type": "text/csv", "title": "Scenario present-value comparison", "roles": ["data", "result"]},
@@ -195,18 +249,66 @@ def write_product(*, data_dir, output_dir, turbines, assignment, summary, gross,
             "layout_summary": {"href": summary_path.name, "type": "text/csv", "title": "Turbine layout and reported capacity comparison", "roles": ["data", "result"]}
         },
         "links": [
-            {"rel": "via", "href": "../../baltic_ses_production_extension.ipynb", "type": "application/x-ipynb+json", "title": "Notebook execution"},
+            {"rel": "related", "href": "../../baltic_ses_production_extension.ipynb", "type": "application/x-ipynb+json", "title": "Workflow (notebook) run by the execution"},
             {"rel": "related", "href": "../../ses_production.py", "type": "text/x-python", "title": "Wind production and wake model source"},
             {"rel": "related", "href": "../../ses_model.py", "type": "text/x-python", "title": "Coupled SES model source"},
-            {"rel": "describedby", "href": "bblocks://ogc.hosted.seadots.odd-protocol", "type": "application/schema+json", "title": "ODD Protocol record profile; description is embedded in this STAC Item"}
-        ]
+            {"rel": "describedby", "href": "bblocks://ogc.hosted.seadots.odd-protocol", "type": "application/schema+json", "title": "ODD Protocol record profile; description is embedded in this STAC Item"},
+            {"rel": "describedby", "href": "bblocks://ogc.hosted.seadots.catalog-data", "type": "application/schema+json", "title": "SeaDOTs Catalog Data bblock"},
+            {"rel": "via", "href": execution_path.name, "type": "application/geo+json", "title": "Execution record (catalog-execution, prov:Activity)"}
+        ] + [{"rel": "derived_from", "href": h, "type": "application/geo+json"} for h in input_records]
     }
     for _, filename, description in INPUTS:
         stac["assets"]["input_" + filename.rsplit(".", 1)[0].replace("-", "_").replace(".", "_")] = {
-            "href": f"../../data/{filename}", "type": "application/geo+json" if filename.endswith(".geojson") else "text/csv",
+            "href": f"../../data/{filename}", "type": _media_type(filename),
             "title": filename, "description": description, "roles": ["input", "metadata"]
         }
     stac_path = output_dir / "stac-item.json"
     stac_path.write_text(json.dumps(stac, indent=2, ensure_ascii=False) + "\n")
-    return {"gpkg": gpkg, "stac": stac_path,
+    return {"gpkg": gpkg, "stac": stac_path, "execution": execution_path, "inputs": inputs_dir,
             "scenario_results": scenarios_path, "cf_sensitivity": cf_path, "pv_sensitivity": pv_path}
+
+
+CATALOG_EXTENSIONS = ["https://stac-extensions.github.io/cf/v0.2.0/schema.json",
+                      "https://stac-extensions.github.io/prov/v1.0.0/schema.json"]
+
+
+def _media_type(filename):
+    return "application/geo+json" if filename.endswith((".geojson", ".json")) else "text/csv"
+
+
+def _input_record(path, title, description):
+    """A catalog-data STAC Item with role ``input`` for one input file of the run.
+
+    For inputs in the common wind-farm model the record carries the extent of the features and, from their
+    provenance properties, the source dataset (``derivedFrom``) and snapshot date."""
+    stem = path.name.rsplit(".", 1)[0].replace(".", "_")
+    geometry, bbox, when, derived = None, None, None, []
+    if path.suffix == ".geojson":
+        fc = gpd.read_file(path)
+        located = fc[fc.geometry.notna() & ~fc.geometry.is_empty]
+        if len(located):
+            geometry = mapping(located.unary_union.convex_hull)
+            bbox = [float(v) for v in located.total_bounds]
+        raw = json.loads(path.read_text(encoding="utf-8"))
+        props = [f.get("properties") or {} for f in raw.get("features", [])]
+        dates = sorted({p["source_snapshot_date"] for p in props if p.get("source_snapshot_date")})
+        when = dates[-1] if dates else None
+        derived = sorted({p["source_reference"] for p in props if p.get("source_reference")})
+    if when is None:
+        when = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc).isoformat(timespec="seconds")
+    elif len(when) == 10:
+        when += "T00:00:00Z"
+    record = {
+        "id": stem, "type": "Feature", "itemType": "record", "stac_version": "1.0.0",
+        "stac_extensions": CATALOG_EXTENSIONS, "geometry": geometry,
+        "properties": {"title": title, "description": description, "datetime": when, "role": "input",
+                       **({"derivedFrom": derived} if derived else {})},
+        "assets": {"data": {"href": f"../../../data/{path.name}", "type": _media_type(path.name), "title": path.name,
+                            "roles": ["data", "input"]}},
+        "links": [{"rel": "describedby", "href": "bblocks://ogc.hosted.seadots.catalog-data", "type": "application/schema+json",
+                   "title": "SeaDOTs Catalog Data bblock"}]
+                 + [{"rel": "derived_from", "href": d} for d in derived]
+    }
+    if bbox:
+        record["bbox"] = bbox
+    return record
