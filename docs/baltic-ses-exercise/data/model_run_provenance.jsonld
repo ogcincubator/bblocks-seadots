@@ -116,7 +116,19 @@
     "closeMatch": {
       "@id": "skos:closeMatch",
       "@type": "@id"
-    }
+    },
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "subClassOf": {
+      "@id": "rdfs:subClassOf",
+      "@type": "@id"
+    },
+    "value": "prov:value",
+    "generated": {
+      "@id": "prov:generated",
+      "@type": "@id",
+      "@container": "@set"
+    },
+    "term": "ses:jsonTerm"
   },
   "@graph": [
     {
@@ -311,6 +323,82 @@
       ],
       "label": "w0 = 0",
       "status": "ses:DATA"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "@type": "prov:Activity",
+      "label": "baltic_ses_production_extension.ipynb run",
+      "used": [
+        "urn:baltic-ses:dataset:national-windfarm-areas",
+        "urn:baltic-ses:dataset:open-meteo-wind",
+        "urn:baltic-ses:dataset:osm-turbines",
+        "urn:baltic-ses:dataset:turbine-specs",
+        "urn:baltic-ses:dataset:windeurope-pl-auction-2025"
+      ],
+      "generated": [
+        "../outputs/production/stac-item.json"
+      ],
+      "note": "AVAILABILITY=0.95, ELECTRICAL=0.98, WAKE_K=0.04; p_e from the production extension's capacity factor"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:availability",
+      "@type": "prov:Entity",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "derivedFrom": [
+        "urn:baltic-ses:parameter:availability"
+      ],
+      "label": "availability = 0.95",
+      "value": 0.95,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:electrical_efficiency",
+      "@type": "prov:Entity",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "derivedFrom": [
+        "urn:baltic-ses:parameter:electrical_efficiency"
+      ],
+      "label": "electrical_efficiency = 0.98",
+      "value": 0.98,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:wake_decay_k",
+      "@type": "prov:Entity",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "derivedFrom": [
+        "urn:baltic-ses:parameter:wake_decay_k"
+      ],
+      "label": "wake_decay_k = 0.04",
+      "value": 0.04,
+      "status": "ses:ASSUMPTION",
+      "unit": "unit:UNITLESS"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:capacity_factor",
+      "@type": "prov:Entity",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "derivedFrom": [
+        "urn:baltic-ses:parameter:capacity_factor"
+      ],
+      "label": "capacity_factor = 0.464481",
+      "value": 0.46448142815492555,
+      "status": "ses:FIT",
+      "unit": "unit:UNITLESS"
+    },
+    {
+      "@id": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z:pe",
+      "@type": "prov:Entity",
+      "generatedBy": "urn:baltic-ses:execution:baltic-ses-production-20261105T082046Z",
+      "derivedFrom": [
+        "urn:baltic-ses:parameter:pe"
+      ],
+      "label": "pe = 467.919",
+      "value": 467.918590723272,
+      "status": "ses:ASSUMPTION",
+      "unit": "ses:MegaEUR-PER-GigaW-YR"
     }
   ]
 }

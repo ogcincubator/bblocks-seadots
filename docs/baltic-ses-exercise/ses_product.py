@@ -7,6 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 from shapely.geometry import MultiPoint, mapping
 
@@ -30,7 +31,7 @@ INPUTS = [
 
 def write_product(*, data_dir, output_dir, turbines, assignment, summary, gross,
                   wakes, projects, scenario_results, cf_grid, pv_grid,
-                  contracted_cf, availability, electrical, wake_k, started_at=None):
+                  contracted_cf, availability, electrical, wake_k, started_at=None, model_parameters=None):
     """Persist computed data and write the run's catalog records with provenance.
 
     Following the SeaDOTs catalog model (``_sources/catalog-data``, ``_sources/catalog-execution``):
@@ -38,7 +39,14 @@ def write_product(*, data_dir, output_dir, turbines, assignment, summary, gross,
     ``derivedFrom`` its input records and ``wasGeneratedBy`` the run), ``inputs/*.json`` are the input
     records (catalog-data, role ``input``) and ``execution.json`` is the run (catalog-execution,
     a prov:Activity that used the inputs and generated the output). ``started_at`` (a datetime) adds
-    the start time of the run."""
+    the start time of the run.
+
+    Each result CSV also gets a JSON-LD alternate (``<name>.jsonld``): the same rows, with the column
+    terms of ``production-results.context.jsonld`` (generated from the ses:OutputVariable definitions in
+    ``data/model_inputs.jsonld``), and back references to the STAC item (dct:isPartOf), the run
+    (prov:wasGeneratedBy) and the CSV (prov:alternateOf). The run's control parameters (the SES model's
+    ``model_parameters`` and the production extension's availability, losses, wake constant, capacity
+    factor and p_e) are appended to ``data/model_run_provenance.jsonld`` as PROV entities."""
     data_dir, output_dir = Path(data_dir), Path(output_dir)
     missing = [filename for _, filename, _ in INPUTS if not (data_dir / filename).is_file()]
     if missing:
@@ -263,9 +271,163 @@ def write_product(*, data_dir, output_dir, turbines, assignment, summary, gross,
             "title": filename, "description": description, "roles": ["input", "metadata"]
         }
     stac_path = output_dir / "stac-item.json"
+
+    # ---- JSON-LD alternates of the result tables: same rows, columns defined in data/model_inputs.jsonld
+    inputs_ld = data_dir / "model_inputs.jsonld"
+    context_path = output_dir / RESULT_CONTEXT
+    context_path.write_text(json.dumps(result_context(inputs_ld), indent=2, ensure_ascii=False) + "\n")
+    stac["assets"]["result_context"] = {"href": context_path.name, "type": "application/ld+json",
+                                        "title": "JSON-LD context of the result tables", "roles": ["metadata"]}
+    jsonld_paths = {}
+    for name, (csv_path, title, rows) in _result_tables(scenarios_path, cf_path, pv_path, gross_path, summary_path,
+                                                        scenario_results, cf_grid, pv_grid, gross, summary).items():
+        path = output_dir / f"{name}.jsonld"
+        path.write_text(json.dumps({
+            "@context": RESULT_CONTEXT,
+            "@id": f"urn:baltic-ses:result:{run_id}:{name}", "@type": "ResultTable", "title": title,
+            "isPartOf": stac_path.name, "generatedBy": execution_id, "alternateOf": csv_path.name,
+            "definedBy": f"../../data/{inputs_ld.name}", "rows": rows}, indent=2, ensure_ascii=False) + "\n")
+        jsonld_paths[name] = path
+        stac["assets"][f"{name}_jsonld"] = {"href": path.name, "type": "application/ld+json",
+                                            "title": f"{title} (JSON-LD, columns defined in model_inputs.jsonld)",
+                                            "roles": ["data", "result", "metadata"]}
+
+    # ---- every control parameter of this run, appended to data/model_run_provenance.jsonld
+    extension_pe = scenario_results.filter(like="This extension", axis=0)
+    values = {**{k: v for k, v in (model_parameters or {}).items() if np.isscalar(v)},
+              "availability": availability, "electrical_efficiency": electrical, "wake_decay_k": wake_k,
+              "capacity_factor": float(contracted_cf)}
+    if len(extension_pe) and "p_e (EUR m per GW-yr)" in extension_pe:
+        values["pe"] = float(extension_pe["p_e (EUR m per GW-yr)"].iloc[0])
+    run_path = record_run(data_dir, execution_id, "baltic_ses_production_extension.ipynb run", values,
+                          generated=[f"../{output_dir.parent.name}/{output_dir.name}/{stac_path.name}"
+                                     if output_dir.parent.parent == data_dir.parent else str(stac_path)],
+                          note=f"AVAILABILITY={availability}, ELECTRICAL={electrical}, WAKE_K={wake_k}; "
+                               "p_e from the production extension's capacity factor")
+    stac["links"].append({"rel": "related", "href": f"../../data/{run_path.name}", "type": "application/ld+json",
+                          "title": "Control parameters of this run (PROV, model_run_provenance.jsonld)"})
+    stac["links"].append({"rel": "related", "href": f"../../data/{inputs_ld.name}", "type": "application/ld+json",
+                          "title": "Parameter, unit and output-variable definitions (model_inputs.jsonld)"})
+
     stac_path.write_text(json.dumps(stac, indent=2, ensure_ascii=False) + "\n")
     return {"gpkg": gpkg, "stac": stac_path, "execution": execution_path, "inputs": inputs_dir,
-            "scenario_results": scenarios_path, "cf_sensitivity": cf_path, "pv_sensitivity": pv_path}
+            "scenario_results": scenarios_path, "cf_sensitivity": cf_path, "pv_sensitivity": pv_path,
+            "jsonld": jsonld_paths, "context": context_path, "run_parameters": run_path}
+
+
+# ---------------------------------------------------------------- result tables as JSON-LD
+RESULT_CONTEXT = "production-results.context.jsonld"
+SCENARIO_COLUMNS = {"CF (contracted, capacity-weighted)": "capacity_factor", "p_e (EUR m per GW-yr)": "wind_revenue_per_gw",
+                    "PV wind": "pv_wind", "PV fishery": "pv_fishery", "PV public": "pv_public", "PV total": "pv_total"}
+LAYOUT_COLUMNS = {"turbines": "turbine_count", "model": "turbine_model", "rotor_m": "rotor_diameter",
+                  "hub_m_osm": "hub_height_osm", "project": "project", "unit_mw": "unit_power", "hub_m": "hub_height",
+                  "MW_from_turbines": "power_from_turbines", "MW_national": "power_national"}
+GROSS_COLUMNS = {"project": "project", "turbine": "turbine_model", "hub_m": "hub_height", "band at hub (ICON)": "gross_cf_band"}
+
+
+def _graph(path):
+    raw = json.loads(Path(path).read_text(encoding="utf-8"))
+    return raw.get("@context", {}), raw.get("@graph", [])
+
+
+def result_context(model_inputs):
+    """JSON-LD context of the result tables, generated from the ses:OutputVariable nodes of model_inputs.jsonld:
+    each column term maps to its variable IRI (numbers typed xsd:double when the variable has a unit)."""
+    _, graph = _graph(model_inputs)
+    ctx = {"@version": 1.1, "ses": "urn:baltic-ses:vocab:", "dct": "http://purl.org/dc/terms/",
+           "prov": "http://www.w3.org/ns/prov#", "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+           "xsd": "http://www.w3.org/2001/XMLSchema#",
+           "ResultTable": "ses:ResultTable", "title": "dct:title",
+           "isPartOf": {"@id": "dct:isPartOf", "@type": "@id"},
+           "generatedBy": {"@id": "prov:wasGeneratedBy", "@type": "@id"},
+           "alternateOf": {"@id": "prov:alternateOf", "@type": "@id"},
+           "definedBy": {"@id": "rdfs:isDefinedBy", "@type": "@id"},
+           "rows": {"@id": "ses:row", "@container": "@set"},
+           "estimates": {"@id": "ses:estimate", "@container": "@set"}}
+    for n in graph:
+        if n.get("@type") == "ses:OutputVariable" and n.get("term"):
+            ctx[n["term"]] = {"@id": n["@id"], "@type": "xsd:double"} if n.get("modelUnit") else n["@id"]
+    return {"@context": ctx}
+
+
+def _plain(v):
+    if v is None or (isinstance(v, float) and np.isnan(v)) or (not isinstance(v, str) and pd.isna(v)):
+        return None
+    return v.item() if hasattr(v, "item") else v
+
+
+def _rows(df, columns, index_term):
+    out = []
+    for idx, row in df.iterrows():
+        r = {index_term: _plain(idx)}
+        r.update({term: _plain(row[col]) for col, term in columns.items() if col in row and _plain(row[col]) is not None})
+        out.append(r)
+    return out
+
+
+def _grid_rows(grid, value_term):
+    return [{"wind_dataset": str(w), "power_curve": str(c), value_term: _plain(v)}
+            for w, row in grid.iterrows() for c, v in row.items() if _plain(v) is not None]
+
+
+def _result_tables(scenarios_path, cf_path, pv_path, gross_path, summary_path,
+                   scenario_results, cf_grid, pv_grid, gross, summary):
+    estimates = [c for c in gross.columns if c not in GROSS_COLUMNS]
+    gross_rows = []
+    for site, row in gross.iterrows():
+        r = {"wind_site": site, **{t: _plain(row[c]) for c, t in GROSS_COLUMNS.items() if c in row and _plain(row[c]) is not None}}
+        r["estimates"] = [{"configuration": c, "gross_capacity_factor": _plain(row[c])} for c in estimates if _plain(row[c]) is not None]
+        gross_rows.append(r)
+    return {
+        "scenario_present_values": (scenarios_path, "Scenario present values", _rows(scenario_results, SCENARIO_COLUMNS, "scenario")),
+        "capacity_factor_sensitivity": (cf_path, "Net capacity factor of the contracted pipeline by wind dataset and power curve",
+                                        _grid_rows(cf_grid, "net_capacity_factor")),
+        "wind_present_value_sensitivity": (pv_path, "Present value of wind by wind dataset and power curve", _grid_rows(pv_grid, "pv_wind")),
+        "gross_capacity_factors": (gross_path, "Gross capacity factors by wind site", gross_rows),
+        "layout_summary": (summary_path, "Turbine layout and reported capacity by wind site", _rows(summary, LAYOUT_COLUMNS, "wind_site")),
+    }
+
+
+# ---------------------------------------------------------------- run parameters as PROV
+def record_run(data_dir, run_id, label, values, generated=(), note=None):
+    """Append one run's control parameters to data/model_run_provenance.jsonld, in the vocabulary of
+    data/model_inputs.jsonld: a prov:Activity that used the source datasets, and one prov:Entity per
+    parameter value (derived from the parameter definition, with its value, unit and evidence status).
+
+    Runs of other notebooks in the file are kept; an earlier run with the same ``label`` is replaced."""
+    data_dir = Path(data_dir)
+    context, graph = _graph(data_dir / "model_inputs.jsonld")
+    node = {n["@id"]: n for n in graph}
+    params = {n["key"]: n for n in graph if n.get("@type") in ("ses:ModelParameter", "ses:ProductionParameter") and n.get("key")}
+
+    def datasets(i, seen):
+        if i in seen:
+            return set()
+        seen.add(i)
+        n = node.get(i, {})
+        if n.get("@type") == "dcat:Dataset":
+            return {i}
+        nxt = [x for k in ("derivedFrom", "generatedBy", "used") for x in (n.get(k) if isinstance(n.get(k), list) else [n.get(k)]) if x]
+        return set().union(set(), *[datasets(j, seen) for j in nxt])
+
+    used = sorted(set().union(set(), *[datasets(params[k]["@id"], set()) for k in values if k in params]))
+    run = [{"@id": run_id, "@type": "prov:Activity", "label": label, "used": used,
+            **({"generated": list(generated)} if generated else {}), **({"note": note} if note else {})}]
+    for key, value in values.items():
+        p = params.get(key)
+        if p is None:
+            continue
+        run.append({"@id": f"{run_id}:{key}", "@type": "prov:Entity", "generatedBy": run_id, "derivedFrom": [p["@id"]],
+                    "label": f"{key} = {value:.6g}", "value": float(value), "status": p.get("status"),
+                    **({"unit": p["modelUnit"]} if p.get("modelUnit") else {})})
+    path = data_dir / "model_run_provenance.jsonld"
+    kept = []
+    if path.is_file():
+        _, old = _graph(path)
+        replaced = {n["@id"] for n in old if n.get("@type") == "prov:Activity" and n.get("label") == label}
+        kept = [n for n in old if n["@id"] not in replaced and n.get("generatedBy") not in replaced]
+    path.write_text(json.dumps({"@context": context, "@graph": kept + run}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return path
 
 
 CATALOG_EXTENSIONS = ["https://stac-extensions.github.io/cf/v0.2.0/schema.json",

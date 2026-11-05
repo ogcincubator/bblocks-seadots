@@ -1,0 +1,36 @@
+{
+  "id": "wind_speed_hist_by_height_2023-2025",
+  "type": "Feature",
+  "itemType": "record",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
+    "https://stac-extensions.github.io/prov/v1.0.0/schema.json"
+  ],
+  "geometry": null,
+  "properties": {
+    "title": "Wind-speed histograms by height",
+    "description": "Columns site, lon, lat, source, height_m, n_hours, mean_ms, counts_0_to_30ms; each count is hours in a 1 m/s speed bin, by source (ICON-EU, DMI HARMONIE-AROME, ERA5), height and site. Drives gross production.",
+    "datetime": "2026-10-30T10:01:15+00:00",
+    "role": "input"
+  },
+  "assets": {
+    "data": {
+      "href": "../../../data/wind_speed_hist_by_height_2023-2025.csv",
+      "type": "text/csv",
+      "title": "wind_speed_hist_by_height_2023-2025.csv",
+      "roles": [
+        "data",
+        "input"
+      ]
+    }
+  },
+  "links": [
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-data",
+      "type": "application/schema+json",
+      "title": "SeaDOTs Catalog Data bblock"
+    }
+  ]
+}

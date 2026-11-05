@@ -1,0 +1,586 @@
+<meta charset="utf-8">
+<title>Baltic Production Run</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap">
+<style>
+/* Layout: a run header, figures, then map + tables + provenance; any record opens in a side panel (hash #r-…) */
+:root {
+  --bg: #f4f6f7; --panel: #ffffff; --ink: #14262f; --muted: #56656e; --line: #d8e0e3;
+  --sea: #1f5f7a; --sea-soft: #e3eef2; --land: #c9d3d6; --amber: #b5651d; --amber-soft: #f6e9dc;
+  --ok: #2f7d4f; --warn: #b5651d; --bad: #a33a3a;
+  --font-body: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --font-display: "IBM Plex Serif", Georgia, serif;
+  --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f1a20; --panel: #16242c; --ink: #e4ecef; --muted: #9db0b9; --line: #2a3d47;
+  --sea: #6fb7d4; --sea-soft: #1c3440; --land: #2c3d45; --amber: #e2a064; --amber-soft: #3a2a1c;
+  --ok: #6cc28f; --warn: #e2a064; --bad: #e08585; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f1a20; --panel: #16242c; --ink: #e4ecef; --muted: #9db0b9; --line: #2a3d47;
+  --sea: #6fb7d4; --sea-soft: #1c3440; --land: #2c3d45; --amber: #e2a064; --amber-soft: #3a2a1c;
+  --ok: #6cc28f; --warn: #e2a064; --bad: #e08585; color-scheme: dark }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.45; }
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 24px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 24px; }
+a { color: var(--sea); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 30px; line-height: 1.15; margin: 0; text-wrap: balance; }
+h2 { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; }
+.mono { font-family: var(--font-mono); font-size: 12.5px; }
+.muted { color: var(--muted); }
+header.run { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: end; justify-content: space-between; }
+header.run .meta { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: 13px; text-decoration: none; color: var(--ink); }
+.chip b { color: var(--sea); font-weight: 600; }
+.chip:hover { border-color: var(--sea); }
+.figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.fig { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fig .v { font-family: var(--font-display); font-size: 34px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.fig .l { font-size: 13.5px; color: var(--ink); }
+.fig .src { font-size: 12px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; }
+@media (max-width: 920px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+section.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: baseline; }
+.card-head .src { font-size: 12.5px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+td.n, th.n { text-align: right; }
+tr:last-child td { border-bottom: none; }
+.pill { display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; }
+.pill.DATA { background: var(--sea-soft); color: var(--sea); }
+.pill.FIT { background: var(--sea-soft); color: var(--ok); }
+.pill.ASSUMPTION { background: var(--amber-soft); color: var(--amber); }
+svg text { fill: var(--ink); font-family: var(--font-body); }
+svg .axis text { fill: var(--muted); font-size: 11.5px; }
+svg .axis path, svg .axis line { stroke: var(--line); }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12.5px; color: var(--muted); align-items: center; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 5px; }
+.ramp { display: inline-block; width: 120px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.tip { position: fixed; pointer-events: none; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 280px; z-index: 30; }
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 12px; align-items: stretch; }
+@media (max-width: 920px) { .flow { grid-template-columns: minmax(0, 1fr); } .flow .arrow { transform: rotate(90deg); justify-self: center; } }
+.flow .col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.flow .box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--bg); min-width: 0; overflow-wrap: anywhere; }
+.flow .box.key { border-color: var(--sea); background: var(--sea-soft); }
+.flow .arrow { align-self: center; color: var(--muted); font-size: 22px; }
+.flow .rel { font-size: 11.5px; color: var(--muted); font-family: var(--font-mono); }
+.eq-stage { display: flex; flex-direction: column; gap: 10px; }
+.eq-stage h3 { margin: 6px 0 0; font-size: 14px; font-weight: 600; color: var(--sea); }
+.eq { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.eq .num { font-family: var(--font-mono); color: var(--muted); font-size: 13px; padding-top: 2px; }
+.eq .name { font-weight: 600; }
+.eq .math { grid-column: 2; overflow-x: auto; padding: 6px 0; color: var(--ink); }
+.eq .math svg { max-width: none; }
+.eq .math code { font-family: var(--font-mono); font-size: 12.5px; white-space: pre-wrap; }
+.eq .io { grid-column: 2; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12.5px; }
+.eq .io .q { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; background: var(--bg); }
+.eq .io .q b { font-family: var(--font-mono); font-weight: 500; margin-left: 4px; color: var(--muted); }
+.eq .note { grid-column: 2; font-size: 12.5px; color: var(--muted); }
+pre.code { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; overflow-x: auto; margin: 0; }
+.status { padding: 12px 14px; border-radius: 8px; background: var(--amber-soft); color: var(--ink); font-size: 13.5px; }
+/* record panel */
+.panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(560px, 100vw); background: var(--panel); border-left: 1px solid var(--line); box-shadow: -8px 0 24px rgba(0,0,0,.12); z-index: 20; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.panel header { display: flex; gap: 12px; justify-content: space-between; align-items: start; padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.panel .body { overflow-y: auto; padding: 14px 18px 24px; display: flex; flex-direction: column; gap: 14px; }
+.panel h3 { margin: 0; font-family: var(--font-display); font-size: 19px; font-weight: 600; overflow-wrap: anywhere; }
+.panel .kind { font-size: 12px; color: var(--muted); }
+.panel dl { display: grid; grid-template-columns: minmax(110px, 34%) minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 13.5px; }
+.panel dt { color: var(--muted); overflow-wrap: anywhere; }
+.panel dd { margin: 0; overflow-wrap: anywhere; min-width: 0; }
+.panel dd ul { margin: 0; padding-left: 18px; }
+.panel .nest { border-left: 2px solid var(--line); padding-left: 10px; }
+.btn { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.btn:hover { border-color: var(--sea); }
+.backrefs li { margin-bottom: 4px; }
+@media (prefers-reduced-motion: no-preference) { .panel { animation: slide .18s ease-out; } @keyframes slide { from { transform: translateX(24px); opacity: .6; } } }
+</style>
+
+<div class="wrap">
+  <header class="run">
+    <div class="meta">
+      <h2>Baltic SES · production extension · stored run</h2>
+      <h1 id="run-title">Loading the run record…</h1>
+      <div class="muted" id="run-sub">Reading stac-item.json and following its links.</div>
+    </div>
+    <nav class="chips" id="run-links" aria-label="Run records"></nav>
+  </header>
+  <div id="load-status" class="status" hidden></div>
+  <div class="figs" id="figs"></div>
+
+  <div class="grid2">
+    <section class="card" id="map-card">
+      <div class="card-head"><h2>Turbines and farms · GeoPackage</h2><span class="src" id="map-src"></span></div>
+      <div id="map" style="width:100%"></div>
+      <div class="legend" id="map-legend"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Net capacity factor by project</h2><span class="src" id="farms-src"></span></div>
+      <div class="scroll"><table id="farms"></table></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head"><h2>Present value by scenario</h2><span class="src" id="pv-src"></span></div>
+      <div id="pv-chart"></div>
+      <div class="legend" id="pv-legend"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2>Sensitivity: wind data × power curve</h2><span class="src" id="sens-src"></span></div>
+      <div class="chips" role="tablist" id="sens-tabs"></div>
+      <div id="sens-chart"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><h2>Gross capacity factor by site</h2><span class="src" id="gross-src"></span></div>
+    <div id="gross-chart"></div>
+    <div class="legend" id="gross-legend"></div>
+  </section>
+
+  <section class="card" id="equations">
+    <div class="card-head"><h2>Calculation pipeline · equations</h2><span class="src" id="eq-src"></span></div>
+    <div class="muted" style="font-size:13px">In the order they run. Each symbol links to its definition; values are this run's. The code link opens the function that computes it.</div>
+    <div id="eq-list"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Provenance of this run</h2><span class="src" id="prov-src"></span></div>
+    <div class="flow" id="flow"></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Control parameters of this run</h2><span class="src" id="params-src"></span></div>
+    <div class="scroll"><table id="params"></table></div>
+  </section>
+</div>
+<aside class="panel" id="panel" hidden aria-label="Record"></aside>
+<div class="tip" id="tip" hidden></div>
+
+<script>window.MathJax = { startup: { typeset: false }, svg: { fontCache: "local" }, options: { enableMenu: false, enableAssistiveMml: false } };</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+<script>
+(() => {
+/* ------------------------------------------------------------------ store: every loaded document and node, by address */
+const ENTRY = "outputs/production/stac-item.json";
+const COAST = "data/ne_10m_coastline_PL_Baltic.geojson";
+const REGISTER = "https://ogcincubator.github.io/bblocks-seadots/bblock/";
+const PREFIXES = { ses: "urn:baltic-ses:vocab:", prov: "http://www.w3.org/ns/prov#", dct: "http://purl.org/dc/terms/",
+                   dcat: "http://www.w3.org/ns/dcat#", skos: "http://www.w3.org/2004/02/skos/core#", rdfs: "http://www.w3.org/2000/01/rdf-schema#" };
+let ROOT = "";
+const docs = new Map();      // logical path -> parsed document
+const nodes = new Map();     // address -> {node, file, kind, title}
+const backrefs = new Map();  // address -> [{from, via}]
+const S = {};                // things the views need
+
+const norm = id => { if (typeof id !== "string") return id; const m = /^([a-z][\w-]*):(.*)$/i.exec(id);
+  return m && PREFIXES[m[1]] && !id.startsWith(PREFIXES[m[1]]) ? PREFIXES[m[1]] + m[2] : id; };
+const resolvePath = (base, href) => { const u = new URL(href, "https://repo.invalid/" + base);
+  return u.host === "repo.invalid" ? decodeURIComponent(u.pathname.slice(1)) + (u.hash || "") : null; };
+async function fetchFirst(paths, how) { for (const p of paths) { try { const r = await fetch(p); if (r.ok) return how === "buf" ? r.arrayBuffer() : r.json(); } catch (e) {} } throw new Error("not found: " + paths[0]); }
+async function load(path, how = "json") {
+  if (docs.has(path)) return docs.get(path);
+  let d;
+  try { d = await fetchFirst([ROOT + path], how); }
+  catch (e) {   // a host that cannot serve the binary file directly may serve it as base64 text next to it
+    if (how !== "buf") throw e;
+    const r = await fetch(ROOT + path + ".base64.txt"); if (!r.ok) throw e;
+    const bin = atob((await r.text()).trim()); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); d = u.buffer;
+  }
+  docs.set(path, d); return d;
+}
+function addNode(addr, node, file, kind, title, member = false) {
+  if (!addr) return; addr = norm(addr);
+  if (!nodes.has(addr)) nodes.set(addr, { node, file, kind, member, title: title || node?.title || node?.properties?.title || node?.label || addr });
+}
+function addRef(to, from, via) { if (!to || to === from) return; to = norm(to); const l = backrefs.get(to) || []; if (!l.some(x => x.from === from && x.via === via)) l.push({ from, via }); backrefs.set(to, l); }
+/* every string in a document that names another known thing becomes a reference */
+function scanRefs(obj, from, file, via = "") {
+  if (Array.isArray(obj)) return obj.forEach(v => scanRefs(v, from, file, via));
+  if (obj && typeof obj === "object") { for (const [k, v] of Object.entries(obj)) { if (k === "@context") continue; scanRefs(v, from, file, k === "href" ? via : k); } return; }
+  if (typeof obj !== "string") return;
+  const target = address(obj, file); if (target && target !== from) addRef(target, from, via || "link");
+}
+function address(value, file) {
+  if (typeof value !== "string" || value.length > 300) return null;
+  if (nodes.has(norm(value))) return norm(value);
+  if (/^(urn:|https?:|bblocks:)/.test(value)) return value.startsWith("urn:") ? norm(value) : null;
+  if (/\.(json|jsonld|geojson|gpkg|csv|ipynb|py)(#.*)?$/.test(value) && file) { const p = resolvePath(file, value); return p; }
+  return null;
+}
+
+/* ------------------------------------------------------------------ loading: follow the links from the STAC item */
+async function crawl() {
+  for (const r of ["", "../../", "../"]) { try { const x = await fetch(r + ENTRY); if (x.ok) { ROOT = r; break; } } catch (e) {} }
+  const stac = await load(ENTRY); S.stac = stac;
+  addNode(ENTRY, stac, ENTRY, "STAC item · catalog-data, role output", stac.properties?.title); addNode(stac.id, stac, ENTRY, "STAC item id", stac.properties?.title);
+  if (stac.wasGeneratedBy?.id) S.runId = norm(stac.wasGeneratedBy.id);
+  const linked = [...(stac.links || []), ...Object.values(stac.assets || {})].map(l => ({ ...l, path: l.href && resolvePath(ENTRY, l.href) })).filter(l => l.path);
+  const jsonish = [...new Map(linked.filter(l => l.path.startsWith("outputs/production/") && /\.(json|jsonld)$/.test(l.path) || /^data\/model_(inputs|run_provenance)\.jsonld$/.test(l.path)).map(l => [l.path, l])).values()];
+  await Promise.all(jsonish.map(async l => { try {
+    const d = await load(l.path); const kind = kindOf(l.path, d);
+    addNode(l.path, d, l.path, kind, d.title || d.properties?.title || l.title);
+    if (d["@id"]) addNode(d["@id"], d, l.path, kind, d.title || l.title);
+    if (d.id && /execution|inputs\//.test(l.path)) addNode(d.id, d, l.path, kind, d.properties?.title);
+    for (const n of d["@graph"] || []) addNode(n["@id"], n, l.path, typeLabel(n), n.label || n.title || n.key, true);
+  } catch (e) { S.missing = (S.missing || []).concat(l.path); } }));
+  // the GeoPackage
+  const gp = linked.find(l => /\.gpkg$/.test(l.path)); S.gpkgPath = gp?.path;
+  if (gp) { addNode(gp.path, { title: gp.title, href: gp.href, type: gp.type, roles: gp.roles }, ENTRY, "GeoPackage", gp.title); await readGpkg(gp.path); }
+  try { S.coast = await load(COAST); } catch (e) {}
+}
+function kindOf(path, d) {
+  if (path.endsWith("execution.json")) return "Execution record · catalog-execution, prov:Activity";
+  if (path.includes("/inputs/")) return "Input record · catalog-data, role input";
+  if (path.endsWith("context.jsonld")) return "JSON-LD context of the result tables";
+  if (d["@type"] === "ResultTable") return "Result table · JSON-LD alternate of " + (d.alternateOf || "CSV");
+  if (path.endsWith("model_inputs.jsonld")) return "Parameter, unit and variable definitions";
+  if (path.endsWith("model_run_provenance.jsonld")) return "Run parameters · PROV";
+  return "Document";
+}
+function typeLabel(n) { const t = [].concat(n["@type"] || []).join(", "); return t || "node"; }
+
+/* ------------------------------------------------------------------ GeoPackage: sql.js + the GPKG binary header + WKB */
+async function readGpkg(path) {
+  try {
+    const buf = await load(path, "buf");
+    let wasmBinary; try { const r = await fetch(ROOT + "vendor/sql-wasm.wasm"); if (r.ok) wasmBinary = await r.arrayBuffer(); } catch (e) {}
+    const SQL = await initSqlJs(wasmBinary ? { wasmBinary } : { locateFile: f => "https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/" + f });
+    const db = new SQL.Database(new Uint8Array(buf));
+    const layers = db.exec("SELECT c.table_name, g.column_name FROM gpkg_contents c JOIN gpkg_geometry_columns g USING(table_name) WHERE c.data_type='features'")[0].values;
+    S.layers = {};
+    for (const [table, gcol] of layers) {
+      const res = db.exec(`SELECT * FROM "${table}"`)[0];
+      const feats = res.values.map(row => { const o = {}; res.columns.forEach((c, i) => o[c] = row[i]);
+        const geom = o[gcol] ? gpkgGeom(o[gcol]) : null; delete o[gcol]; return { properties: o, geometry: geom }; });
+      S.layers[table] = feats;
+      feats.forEach(f => { const a = `${path}#${table}/${f.properties.fid}`; f.address = a;
+        addNode(a, { ...f.properties, geometry: f.geometry && `${f.geometry.type} (${(f.geometry.type === "Point" ? 1 : f.geometry.coordinates.length)} position${f.geometry.type === "Point" ? "" : "s"})`, layer: table, partOf: path }, path,
+                `GeoPackage feature · layer ${table}`, f.properties.ref ? `${f.properties.wind_site} · ${f.properties.ref}` : (f.properties.project || f.properties.turbine_id || `${table} ${f.properties.fid}`), true); });
+    }
+  } catch (e) { S.gpkgError = String(e.message || e); }
+}
+function gpkgGeom(bytes) {
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const flags = dv.getUint8(3), env = (flags >> 1) & 7, le = (flags & 1) === 1;
+  const envLen = [0, 32, 48, 48, 64][env] || 0;
+  let off = 8 + envLen;
+  function wkb() {
+    const l = dv.getUint8(off) === 1; off += 1; const type = dv.getUint32(off, l) % 1000; off += 4;
+    const pt = () => { const x = dv.getFloat64(off, l), y = dv.getFloat64(off + 8, l); off += 16; return [x, y]; };
+    if (type === 1) return { type: "Point", coordinates: pt() };
+    if (type === 4) { const n = dv.getUint32(off, l); off += 4; const c = []; for (let i = 0; i < n; i++) c.push(wkb().coordinates); return { type: "MultiPoint", coordinates: c }; }
+    if (type === 2) { const n = dv.getUint32(off, l); off += 4; const c = []; for (let i = 0; i < n; i++) c.push(pt()); return { type: "LineString", coordinates: c }; }
+    if (type === 3) { const r = dv.getUint32(off, l); off += 4; const c = []; for (let k = 0; k < r; k++) { const n = dv.getUint32(off, l); off += 4; const ring = []; for (let i = 0; i < n; i++) ring.push(pt()); c.push(ring); } return { type: "Polygon", coordinates: c }; }
+    throw new Error("WKB type " + type + " not handled");
+  }
+  return wkb();
+}
+
+/* ------------------------------------------------------------------ helpers */
+const el = (tag, attrs = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") e.className = v; else if (k === "text") e.textContent = v; else e.setAttribute(k, v); } kids.flat().forEach(k => k != null && e.append(k)); return e; };
+const hashOf = s => { let h = 2166136261; for (const c of s) { h ^= c.codePointAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36); };
+const route = new Map();
+function recLink(addr, text, cls) {
+  addr = norm(addr); const h = "r-" + hashOf(addr); route.set(h, addr);
+  const a = el("a", { href: "#" + h, class: cls || "" }); a.textContent = text ?? (nodes.get(addr)?.title || addr); a.title = addr; return a;
+}
+function extLink(href, text) { const a = el("a", { href, target: "_blank", rel: "noopener" }); a.textContent = text || href; return a; }
+function linkify(value, file) {
+  if (typeof value !== "string") return document.createTextNode(value === null ? "null" : String(value));
+  if (value.startsWith("bblocks://")) { const id = value.slice(10).split("/")[0]; return extLink(REGISTER + id, value); }
+  const addr = address(value, file);
+  if (addr && (nodes.has(addr) || nodes.has(addr.split("#")[0]))) return recLink(nodes.has(addr) ? addr : addr.split("#")[0], value);
+  if (/^https?:\/\//.test(value)) return extLink(value);
+  if (addr && /\.(csv|ipynb|py|json|geojson)$/.test(addr)) { const a = el("a", { href: ROOT + addr, target: "_blank", rel: "noopener" }); a.textContent = value; a.title = addr + " (file in the repository)"; return a; }
+  return document.createTextNode(value);
+}
+const fmt = (v, d = 3) => typeof v === "number" ? (Math.abs(v) >= 100 ? d3.format(",.0f")(v) : d3.format(`.${d}~f`)(v)) : (v ?? "—");
+const defsByTerm = () => { if (S.terms) return S.terms; S.terms = {}; const mi = docs.get("data/model_inputs.jsonld");
+  for (const n of mi?.["@graph"] || []) if (n.term) S.terms[n.term] = n; return S.terms; };
+const unitLabel = u => { const mi = docs.get("data/model_inputs.jsonld"); const n = (mi?.["@graph"] || []).find(x => x["@id"] === u); return n?.label || u || ""; };
+const tip = document.getElementById("tip");
+function showTip(ev, html) { tip.replaceChildren(...html); tip.hidden = false; const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(ev.clientX + 14, innerWidth - w - 8) + "px"; tip.style.top = Math.min(ev.clientY + 14, innerHeight - h - 8) + "px"; }
+const hideTip = () => tip.hidden = true;
+const table = name => docs.get(`outputs/production/${name}.jsonld`);
+const rowAddr = (name, i) => `outputs/production/${name}.jsonld#row-${i}`;
+function registerRows() {
+  for (const name of ["scenario_present_values", "capacity_factor_sensitivity", "wind_present_value_sensitivity", "gross_capacity_factors", "layout_summary"]) {
+    const t = table(name); if (!t) continue;
+    t.rows.forEach((r, i) => { const a = rowAddr(name, i); addNode(a, { ...r, rowOf: `outputs/production/${name}.jsonld` }, `outputs/production/${name}.jsonld`, `Row ${i} of ${t.title}`,
+      r.scenario || r.wind_site || [r.wind_dataset, r.power_curve].filter(Boolean).join(" · "), true); });
+  }
+}
+function srcLink(addr, label) { const s = el("span", { class: "muted" }, "source: "); s.append(recLink(addr, label)); return s; }
+
+/* ------------------------------------------------------------------ views */
+function renderHeader() {
+  const st = S.stac, p = st.properties || {};
+  document.getElementById("run-title").textContent = p.title || st.id;
+  const sub = document.getElementById("run-sub"); sub.replaceChildren(
+    el("span", { class: "mono" }, st.id), " · ", new Date(p.datetime).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" }),
+    " · horizon ", (p.start_datetime || "").slice(0, 4), "–", (p.end_datetime || "").slice(0, 4));
+  const nav = document.getElementById("run-links");
+  const chip = (addr, b, t) => { const a = recLink(addr, ""); a.className = "chip"; a.replaceChildren(el("b", { text: b }), t); return a; };
+  nav.append(chip(ENTRY, "STAC", "output record"));
+  const ex = [...nodes.keys()].find(k => k.endsWith("execution.json")); if (ex) nav.append(chip(ex, "PROV", "execution record"));
+  if (S.runId && nodes.has(S.runId)) nav.append(chip(S.runId, "PROV", "run parameters"));
+  if (nodes.has("data/model_inputs.jsonld")) nav.append(chip("data/model_inputs.jsonld", "DEF", "parameters & units"));
+  if (S.gpkgPath) nav.append(chip(S.gpkgPath, "GPKG", "spatial output"));
+}
+function renderFigures() {
+  const sp = table("scenario_present_values"); const figs = document.getElementById("figs"); if (!sp) return;
+  const i = sp.rows.findIndex(r => /This extension/.test(r.scenario)); const r = sp.rows[i]; const base = sp.rows[0]; const defs = defsByTerm();
+  const items = [["capacity_factor", 3], ["wind_revenue_per_gw", 0], ["pv_wind", 0], ["pv_total", 0]];
+  for (const [term, d] of items) {
+    const def = defs[term] || {}; const unit = def.modelUnit && def.modelUnit !== "unit:UNITLESS" ? unitLabel(def.modelUnit) : "";
+    const f = el("div", { class: "fig" }, el("div", { class: "v", text: fmt(r[term], d) }),
+      el("div", { class: "l" }, recLink(def["@id"] || term, def.label || term), unit ? el("span", { class: "muted", text: " · " + unit }) : null),
+      el("div", { class: "src" }, `assumed CF 0.45 gives ${fmt(base[term], d)} · `, recLink(rowAddr("scenario_present_values", i), "row")));
+    figs.append(f);
+  }
+  const farms = S.layers?.farm_model_results; if (farms) {
+    const w = farms.filter(f => /OSM layout/.test(f.properties.wake)).map(f => 1 - f.properties.wake_eff);
+    figs.append(el("div", { class: "fig" }, el("div", { class: "v", text: `${d3.format(".0f")(d3.min(w) * 100)}–${d3.format(".0f")(d3.max(w) * 100)} %` }),
+      el("div", { class: "l", text: "wake losses on the mapped layouts" }), el("div", { class: "src" }, `${S.layers.turbines.length} turbines · `, recLink(S.gpkgPath + "#farm_model_results/1", "farm layer"))));
+  }
+}
+function renderMap() {
+  const host = document.getElementById("map"); host.replaceChildren();
+  if (!S.layers) { host.append(el("div", { class: "status", text: "The GeoPackage could not be read here: " + (S.gpkgError || "no GeoPackage linked from the STAC item") + ". The tables below still come from the JSON-LD files." })); return; }
+  document.getElementById("map-src").replaceChildren(srcLink(S.gpkgPath, S.gpkgPath.split("/").pop()));
+  const W = host.clientWidth || 700, H = Math.max(320, Math.min(520, W * 0.66));
+  const tur = S.layers.turbines, farms = S.layers.farm_model_results;
+  const pts = { type: "FeatureCollection", features: tur.map(f => ({ type: "Feature", geometry: f.geometry, properties: f.properties })) };
+  const proj = d3.geoMercator().fitExtent([[40, 56], [W - 40, H - 56]], pts);
+  const path = d3.geoPath(proj);
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%").attr("role", "img").attr("aria-label", "Map of turbines and farms");
+  svg.append("rect").attr("width", W).attr("height", H).attr("fill", "var(--sea-soft)").attr("rx", 8);
+  if (S.coast) svg.append("g").selectAll("path").data(S.coast.features).join("path").attr("d", path).attr("fill", "none").attr("stroke", "var(--muted)").attr("stroke-width", 1);
+  const color = d3.scaleSequential([0.78, 0.98], d3.interpolateRdYlBu);
+  const hulls = farms.filter(f => f.geometry && f.geometry.coordinates.length > 2).map(f => ({ f, hull: d3.polygonHull(f.geometry.coordinates.map(c => proj(c))) }));
+  svg.append("g").selectAll("path").data(hulls).join("path").attr("d", d => "M" + d.hull.join("L") + "Z")
+    .attr("fill", "var(--panel)").attr("fill-opacity", .35).attr("stroke", "var(--sea)").attr("stroke-width", 1.2).attr("stroke-dasharray", "4 3");
+  const lab = svg.append("g");
+  hulls.sort((a, b) => d3.polygonCentroid(a.hull)[0] - d3.polygonCentroid(b.hull)[0]).forEach(({ f, hull }, i) => {
+    const [x] = d3.polygonCentroid(hull); const above = i % 2 === 0; const yy = above ? d3.min(hull, p => p[1]) - 8 : d3.max(hull, p => p[1]) + 18;
+    const xx = Math.max(70, Math.min(W - 70, x));
+    lab.append("a").attr("href", "#" + recLink(f.address).getAttribute("href").slice(1)).append("text").attr("x", xx).attr("y", yy).attr("text-anchor", "middle").attr("font-size", 12).attr("font-weight", 600)
+      .style("paint-order", "stroke").style("stroke", "var(--sea-soft)").style("stroke-width", 3)
+      .text(`${f.properties.project} · CF ${fmt(f.properties.net_cf)}`); });
+  svg.append("g").selectAll("circle").data(tur).join("circle").attr("cx", d => proj(d.geometry.coordinates)[0]).attr("cy", d => proj(d.geometry.coordinates)[1])
+    .attr("r", W < 500 ? 2.4 : 3.2).attr("fill", d => color(d.properties.wake_efficiency)).attr("stroke", "var(--ink)").attr("stroke-width", .3).style("cursor", "pointer")
+    .on("mousemove", (ev, d) => showTip(ev, [el("b", { text: `${d.properties.wind_site} · ${d.properties.ref}` }), el("br"), `${d.properties.model}, rotor ${d.properties.rotor_d} m`, el("br"),
+       `wake efficiency ${fmt(d.properties.wake_efficiency)} · net CF ${fmt(d.properties.net_capacity_factor)}`]))
+    .on("mouseleave", hideTip).on("click", (ev, d) => { hideTip(); location.hash = recLink(d.address).getAttribute("href"); });
+  const sb = proj.invert([W - 120, H - 20]), sb2 = [sb[0] + 10 / (111.32 * Math.cos(sb[1] * Math.PI / 180)), sb[1]]; const x2 = proj(sb2)[0];
+  svg.append("line").attr("x1", W - 120).attr("x2", x2).attr("y1", H - 20).attr("y2", H - 20).attr("stroke", "var(--ink)").attr("stroke-width", 2);
+  svg.append("text").attr("x", W - 120).attr("y", H - 26).attr("font-size", 11).text("10 km");
+  const lg = document.getElementById("map-legend");
+  const grad = Array.from({ length: 6 }, (_, i) => color(0.78 + i * 0.04)).join(",");
+  lg.replaceChildren(el("span", {}, "wake efficiency ", el("span", { class: "ramp", style: `background:linear-gradient(90deg,${grad})` }), " 0.78 → 0.98"),
+    el("span", {}, el("span", { class: "sw", style: "border:1.2px dashed var(--sea)" }), "farm outline (hull of its turbines, farm layer)"), el("span", { text: "click a turbine or farm for its record" }));
+}
+function renderFarms() {
+  const farms = S.layers?.farm_model_results; const t = d3.select("#farms");
+  const defs = defsByTerm();
+  if (!farms) { const lt = table("layout_summary"); if (!lt) return; }
+  document.getElementById("farms-src").replaceChildren(srcLink(S.gpkgPath, "farm_model_results layer"));
+  const head = t.append("tr"); [["Project", ""], ["MW", "n"], ["Turbine", ""], ["Gross", "n"], ["Wake", "n"], ["Net CF", "n"]].forEach(([h, c]) => head.append("th").attr("class", c).text(h));
+  const max = d3.max(farms, f => f.properties.net_cf);
+  for (const f of farms) { const p = f.properties; const tr = t.append("tr");
+    tr.append("td").node().append(recLink(f.address, p.project));
+    tr.append("td").attr("class", "n").text(fmt(p.MW)); tr.append("td").text(p.turbine);
+    tr.append("td").attr("class", "n").text(fmt(p.gross_cf)); tr.append("td").attr("class", "n").attr("title", p.wake).text(fmt(p.wake_eff) + (/assumed/.test(p.wake) ? "*" : ""));
+    tr.append("td").attr("class", "n").html("").append("span").style("font-weight", p.net_cf === max ? 600 : 400).text(fmt(p.net_cf)); }
+  t.append("tr").append("td").attr("colspan", 6).attr("class", "muted").text("* no mapped layout: mean wake efficiency of the modelled farms (assumption)");
+}
+function renderPV() {
+  const sp = table("scenario_present_values"); if (!sp) return; const defs = defsByTerm();
+  document.getElementById("pv-src").replaceChildren(srcLink("outputs/production/scenario_present_values.jsonld", "scenario_present_values.jsonld"));
+  const keys = ["pv_wind", "pv_fishery", "pv_public"]; const cols = [dash(0), dash(1), dash(2)];
+  const host = document.getElementById("pv-chart"); host.replaceChildren(); const W = host.clientWidth || 600, rowH = 74, H = sp.rows.length * rowH + 30, L = Math.min(230, W * 0.36);
+  const x = d3.scaleLinear().domain([Math.min(0, d3.min(sp.rows, r => d3.min(keys, k => r[k]))), d3.max(sp.rows, r => d3.max(keys, k => r[k]))]).nice().range([L, W - 12]);
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - 22})`).call(d3.axisBottom(x).ticks(Math.max(3, W / 120)).tickFormat(d3.format(",")));
+  svg.append("line").attr("x1", x(0)).attr("x2", x(0)).attr("y1", 0).attr("y2", H - 22).attr("stroke", "var(--muted)");
+  sp.rows.forEach((r, i) => { const y0 = i * rowH + 6;
+    const a = svg.append("a").attr("href", "#" + recLink(rowAddr("scenario_present_values", i)).getAttribute("href").slice(1));
+    a.append("foreignObject").attr("x", 0).attr("y", y0).attr("width", L - 10).attr("height", rowH - 8).append("xhtml:div").style("font-size", "12.5px").style("line-height", "1.25").style("color", "var(--ink)").text(r.scenario);
+    keys.forEach((k, j) => svg.append("rect").attr("x", Math.min(x(0), x(r[k]))).attr("y", y0 + j * 20).attr("height", 16).attr("width", Math.abs(x(r[k]) - x(0))).attr("fill", cols[j]).attr("rx", 2)
+      .on("mousemove", ev => showTip(ev, [el("b", { text: defs[k]?.label || k }), el("br"), `${fmt(r[k])} ${unitLabel(defs[k]?.modelUnit)}`])).on("mouseleave", hideTip)); });
+  document.getElementById("pv-legend").replaceChildren(...keys.map((k, j) => el("span", {}, el("span", { class: "sw", style: `background:${cols[j]}` }), recLink(defs[k]?.["@id"] || k, defs[k]?.label || k))),
+    el("span", { text: "million EUR, 2025–2050, discounted" }));
+}
+function dash(i) { return ["var(--sea)", "#7a9e3a", "var(--amber)"][i]; }
+function renderSens() {
+  const tabs = document.getElementById("sens-tabs"); const defs = defsByTerm();
+  const opts = [["capacity_factor_sensitivity", "net_capacity_factor", "Net CF"], ["wind_present_value_sensitivity", "pv_wind", "PV wind"]];
+  let cur = 0;
+  const draw = () => { const [name, term] = opts[cur]; const t = table(name); if (!t) return;
+    document.getElementById("sens-src").replaceChildren(srcLink(`outputs/production/${name}.jsonld`, name + ".jsonld"));
+    const host = document.getElementById("sens-chart"); host.replaceChildren(); const W = host.clientWidth || 500;
+    const rows = [...new Set(t.rows.map(r => r.wind_dataset))], cols = [...new Set(t.rows.map(r => r.power_curve))];
+    const L = 120, T = 54, cw = (W - L - 4) / cols.length, ch = 46, H = T + rows.length * ch + 6;
+    const ext = d3.extent(t.rows, r => r[term]); const c = d3.scaleSequential(ext, term === "pv_wind" ? d3.interpolatePuBuGn : d3.interpolateGnBu);
+    const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+    cols.forEach((col, j) => svg.append("foreignObject").attr("x", L + j * cw).attr("y", 0).attr("width", cw).attr("height", T - 4).append("xhtml:div")
+      .style("font-size", "11.5px").style("line-height", "1.2").style("color", "var(--muted)").style("text-align", "center").style("padding", "0 2px").text(col));
+    rows.forEach((rw, i) => svg.append("text").attr("x", 0).attr("y", T + i * ch + ch / 2 + 4).attr("font-size", 12).text(rw));
+    t.rows.forEach((r, k) => { const i = rows.indexOf(r.wind_dataset), j = cols.indexOf(r.power_curve);
+      const a = svg.append("a").attr("href", "#" + recLink(rowAddr(name, k)).getAttribute("href").slice(1));
+      a.append("rect").attr("x", L + j * cw + 1).attr("y", T + i * ch + 1).attr("width", cw - 2).attr("height", ch - 2).attr("rx", 4).attr("fill", c(r[term]));
+      const light = d3.lab(c(r[term])).l > 60;
+      a.append("text").attr("x", L + j * cw + cw / 2).attr("y", T + i * ch + ch / 2 + 4).attr("text-anchor", "middle").attr("font-size", 12.5).style("fill", light ? "#14262f" : "#ffffff")
+        .style("font-variant-numeric", "tabular-nums").text(term === "pv_wind" ? d3.format(",.0f")(r[term]) : fmt(r[term])); });
+  };
+  opts.forEach(([, term, lab], i) => { const b = el("button", { class: "chip", role: "tab", "aria-selected": String(i === 0), id: "sens-tab-" + i, text: lab });
+    b.addEventListener("click", () => { cur = i; [...tabs.children].forEach((x, j) => x.setAttribute("aria-selected", String(j === i))); draw(); }); tabs.append(b); });
+  draw(); S.redrawSens = draw;
+}
+function renderGross() {
+  const t = table("gross_capacity_factors"); if (!t) return; const defs = defsByTerm();
+  document.getElementById("gross-src").replaceChildren(srcLink("outputs/production/gross_capacity_factors.jsonld", "gross_capacity_factors.jsonld"));
+  const host = document.getElementById("gross-chart"); host.replaceChildren(); const W = host.clientWidth || 800;
+  const confs = [...new Set(t.rows.flatMap(r => r.estimates.map(e => e.configuration)))];
+  const color = d3.scaleOrdinal(confs, ["var(--muted)", "#7a9e3a", "var(--sea)", "#8e6bbf", "var(--amber)"]);
+  const L = Math.min(170, W * 0.32), rh = 30, H = t.rows.length * rh + 34;
+  const all = t.rows.flatMap(r => r.estimates.map(e => e.gross_capacity_factor));
+  const x = d3.scaleLinear().domain([d3.min(all) - 0.01, d3.max(all) + 0.01]).range([L, W - 10]);
+  const svg = d3.select(host).append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - 24})`).call(d3.axisBottom(x).ticks(Math.max(3, W / 110)).tickFormat(d3.format(".2f")));
+  t.rows.forEach((r, i) => { const y = i * rh + 14;
+    svg.append("a").attr("href", "#" + recLink(rowAddr("gross_capacity_factors", i)).getAttribute("href").slice(1)).append("text").attr("x", 0).attr("y", y + 4).attr("font-size", 12.5).text(r.wind_site);
+    const v = r.estimates.map(e => e.gross_capacity_factor); svg.append("line").attr("x1", x(d3.min(v))).attr("x2", x(d3.max(v))).attr("y1", y).attr("y2", y).attr("stroke", "var(--line)").attr("stroke-width", 3);
+    r.estimates.forEach(e => svg.append("circle").attr("cx", x(e.gross_capacity_factor)).attr("cy", y).attr("r", 5).attr("fill", color(e.configuration)).attr("stroke", "var(--panel)")
+      .on("mousemove", ev => showTip(ev, [el("b", { text: r.wind_site }), el("br"), e.configuration, el("br"), `gross CF ${fmt(e.gross_capacity_factor)}`])).on("mouseleave", hideTip)); });
+  document.getElementById("gross-legend").replaceChildren(...confs.map(c => el("span", {}, el("span", { class: "sw", style: `background:${color(c)}` }), c)));
+}
+function renderProv() {
+  const st = S.stac, ex = [...nodes.entries()].find(([k]) => k.endsWith("execution.json"));
+  document.getElementById("prov-src").replaceChildren(srcLink(ENTRY, "stac-item.json"));
+  const flow = document.getElementById("flow"); flow.replaceChildren();
+  const inputs = st.properties?.derivedFrom || [];
+  const col1 = el("div", { class: "col" }, el("div", { class: "rel", text: `${inputs.length} input records · prov:used` }));
+  for (const h of inputs) { const p = resolvePath(ENTRY, h); const n = nodes.get(p); const box = el("div", { class: "box" }, recLink(p, n?.title || h));
+    const src = n?.node?.properties?.derivedFrom; if (src?.length) box.append(el("div", { class: "rel" }, "from ", ...src.map(s => linkify(s, p))));
+    col1.append(box); }
+  const exNode = ex?.[1].node || {};
+  const col2 = el("div", { class: "col" }, el("div", { class: "rel", text: "execution · prov:Activity" }),
+    el("div", { class: "box key" }, recLink(ex?.[0], "Execution record"), el("div", { class: "rel", text: exNode.properties?.endTime || "" })),
+    el("div", { class: "box" }, el("div", { class: "rel", text: "prov:wasAssociatedWith" }), linkify(st.wasGeneratedBy?.wasAssociatedWith?.id || "", ENTRY)),
+    S.runId && nodes.has(S.runId) ? el("div", { class: "box" }, el("div", { class: "rel", text: "control parameters" }), recLink(S.runId, "run in model_run_provenance.jsonld")) : null);
+  const outs = Object.entries(st.assets || {}).filter(([, a]) => (a.roles || []).includes("result") || (a.roles || []).includes("data") && !(a.roles || []).includes("input"));
+  const col3 = el("div", { class: "col" }, el("div", { class: "rel", text: "outputs · prov:generated" }), el("div", { class: "box key" }, recLink(ENTRY, "STAC item (catalog-data, role output)")));
+  for (const [k, a] of outs) { const p = resolvePath(ENTRY, a.href); col3.append(el("div", { class: "box" }, linkify(a.href, ENTRY), el("div", { class: "rel", text: a.type }))); }
+  flow.append(col1, el("div", { class: "arrow", text: "→" }), col2, el("div", { class: "arrow", text: "→" }), col3);
+}
+function renderParams() {
+  const prov = docs.get("data/model_run_provenance.jsonld"), mi = docs.get("data/model_inputs.jsonld"); if (!prov || !S.runId) return;
+  document.getElementById("params-src").replaceChildren(srcLink(S.runId, "model_run_provenance.jsonld"));
+  const defs = new Map((mi?.["@graph"] || []).map(n => [n["@id"], n]));
+  const ents = (prov["@graph"] || []).filter(n => norm(n.generatedBy) === S.runId);
+  const t = d3.select("#params"); const head = t.append("tr"); ["Parameter", "", "Value", "Unit", "Status", "Defined in"].forEach((h, i) => head.append("th").attr("class", i === 2 ? "n" : "").text(h));
+  const order = { ASSUMPTION: 0, FIT: 1, DATA: 2 };
+  ents.sort((a, b) => (order[(a.status || "").split(":")[1]] - order[(b.status || "").split(":")[1]]) || String(a.label).localeCompare(b.label));
+  for (const e of ents) { const d = defs.get(e.derivedFrom?.[0]) || {}; const status = (e.status || "").split(":")[1] || ""; const tr = t.append("tr");
+    tr.append("td").node().append(recLink(e["@id"], d.label || e.label));
+    tr.append("td").attr("class", "mono").text(d.symbol || ""); tr.append("td").attr("class", "n").text(fmt(e.value, 4));
+    tr.append("td").attr("class", "muted").text(d.modelUnit && d.modelUnit !== "unit:UNITLESS" ? unitLabel(d.modelUnit) : "");
+    tr.append("td").append("span").attr("class", "pill " + status).text(status);
+    tr.append("td").node().append(d["@id"] ? recLink(d["@id"], d.key || d["@id"]) : document.createTextNode("")); }
+}
+
+/* ------------------------------------------------------------------ equations: ses:Equation nodes of model_inputs.jsonld */
+function registerEquations() {
+  const mi = "data/model_inputs.jsonld"; const g = docs.get(mi)?.["@graph"] || [];
+  S.equations = g.filter(n => n["@type"] === "ses:Equation").sort((a, b) => a.step - b.step);
+  S.runValues = new Map();
+  for (const e of docs.get("data/model_run_provenance.jsonld")?.["@graph"] || [])
+    if (norm(e.generatedBy) === S.runId && e.derivedFrom?.[0]) S.runValues.set(norm(e.derivedFrom[0]), e.value);
+  for (const q of S.equations) { const code = q.implementedBy && resolvePath(mi, q.implementedBy);
+    if (code) { const [file, fn] = code.split("#"); addNode(code, { function: fn + "()", file, implements: [q["@id"]] }, file, "Python function", `${fn}() · ${file}`, true); } }
+}
+function renderEquations() {
+  const host = document.getElementById("eq-list"); if (!S.equations?.length) { host.textContent = "No equations in model_inputs.jsonld."; return; }
+  document.getElementById("eq-src").replaceChildren(srcLink("data/model_inputs.jsonld", "model_inputs.jsonld · ses:Equation"));
+  const stages = d3.groups(S.equations, q => q.stage); host.replaceChildren();
+  for (const [stage, list] of stages) {
+    const box = el("div", { class: "eq-stage" }, el("h3", { text: stage }));
+    for (const q of list) {
+      const math = el("div", { class: "math" });
+      try { if (!window.MathJax?.tex2svg) throw 0; math.append(MathJax.tex2svg(q.tex, { display: true })); }
+      catch (e) { math.append(el("code", { text: q.tex })); }
+      const io = el("div", { class: "io" });
+      const chip = id => { const s = el("span", { class: "q" }, recLink(id, nodes.get(norm(id))?.node?.symbol || nodes.get(norm(id))?.title || id));
+        const v = S.runValues.get(norm(id)); if (typeof v === "number") s.append(el("b", { text: "= " + fmt(v, 4) })); return s; };
+      if (q.inputs?.length) io.append(el("span", { class: "muted", text: "uses" }), ...q.inputs.map(chip));
+      if (q.outputs?.length) io.append(el("span", { class: "muted", text: "→ gives" }), ...q.outputs.map(chip));
+      const code = resolvePath("data/model_inputs.jsonld", q.implementedBy || "");
+      if (code) io.append(el("span", { class: "muted", text: "· code" }), recLink(code, code.split("#")[1] + "()"));
+      box.append(el("div", { class: "eq" }, el("div", { class: "num", text: String(q.step).padStart(2, "0") }),
+        el("div", { class: "name" }, recLink(q["@id"], q.label)), math, io, q.note ? el("div", { class: "note", text: q.note }) : null));
+    }
+    host.append(box);
+  }
+}
+async function functionSource(file, fn) {
+  try { const r = await fetch(ROOT + file); if (!r.ok) throw 0; const lines = (await r.text()).split("\n");
+    const i = lines.findIndex(l => l.startsWith(`def ${fn}(`)); if (i < 0) return null;
+    let j = i + 1; while (j < lines.length && !/^(def |class |[A-Za-z_#@])/.test(lines[j])) j++;
+    while (j > i + 1 && !lines[j - 1].trim()) j--; return lines.slice(i, j).join("\n"); } catch (e) { return null; }
+}
+
+/* ------------------------------------------------------------------ record panel: any address, its properties as links, and what refers to it */
+const panel = document.getElementById("panel");
+function renderValue(v, file, depth = 0) {
+  if (Array.isArray(v)) { if (v.length && v.every(x => typeof x !== "object")) { const ul = el("ul"); v.forEach(x => ul.append(el("li", {}, linkify(x, file)))); return ul; }
+    const box = el("div", { class: "nest" }); v.slice(0, 40).forEach((x, i) => box.append(renderValue(x, file, depth + 1))); if (v.length > 40) box.append(el("div", { class: "muted", text: `… ${v.length - 40} more` })); return box; }
+  if (v && typeof v === "object") { if (depth > 3) return document.createTextNode(JSON.stringify(v).slice(0, 200));
+    const dl = el("dl", { class: depth ? "nest" : "" }); for (const [k, x] of Object.entries(v)) { if (k === "@context") continue; dl.append(el("dt", {}, termLink(k, file)), el("dd", {}, renderValue(x, file, depth + 1))); } return dl; }
+  if (typeof v === "string" && v.length > 600) { const d = el("div"); d.textContent = v.slice(0, 600) + "…"; const b = el("button", { class: "btn", text: "Show all" }); b.addEventListener("click", () => d.textContent = v); return el("div", {}, d, b); }
+  return linkify(v, file);
+}
+function termLink(k, file) { const def = defsByTerm()[k]; if (def && /\/outputs\/production\//.test("/" + file)) return recLink(def["@id"], k); return document.createTextNode(k); }
+function openRecord(addr) {
+  const n = nodes.get(addr) || nodes.get(addr.split("#")[0]); if (!n) { panel.hidden = true; return; }
+  const close = el("button", { class: "btn", text: "Close", "aria-label": "Close record" }); close.addEventListener("click", () => { history.replaceState(null, "", location.pathname + location.search); panel.hidden = true; });
+  const head = el("header", {}, el("div", {}, el("div", { class: "kind", text: n.kind }), el("h3", { text: n.title }), el("div", { class: "mono muted", text: addr })), close);
+  const body = el("div", { class: "body" });
+  if (/\.(json|jsonld|gpkg)$/.test(n.file) && n.file === addr) { const a = el("a", { href: ROOT + n.file, target: "_blank", rel: "noopener" }); a.textContent = "Open the file " + n.file.split("/").pop(); body.append(el("div", {}, a)); }
+  else if (n.file && n.file !== addr) body.append(el("div", { class: "muted" }, "in ", recLink(n.file, n.file.split("/").pop())));
+  body.append(renderValue(n.node, n.file));
+  if (n.kind === "Python function") { const pre = el("pre", { class: "code", text: "Loading the source…" }); body.append(pre);
+    functionSource(n.node.file, n.node.function.replace("()", "")).then(src => pre.textContent = src || `Source not available here: open ${n.node.file} in the repository.`); }
+  if (n.node?.["@type"] === "ses:Equation" && n.node.tex && window.MathJax?.tex2svg) { const m = el("div", { class: "eq" }); m.style.borderTop = "none"; const x = el("div", { class: "math" }); x.style.gridColumn = "1 / -1"; x.append(MathJax.tex2svg(n.node.tex, { display: true })); m.append(x); body.insertBefore(m, body.children[1] || null); }
+  const refs = backrefs.get(addr) || [];
+  if (refs.length) { const ul = el("ul", { class: "backrefs" }); refs.slice(0, 60).forEach(r => ul.append(el("li", {}, recLink(r.from), el("span", { class: "muted mono", text: "  " + r.via })))); body.append(el("h2", { text: `Referred to by ${refs.length}` }), ul); }
+  panel.replaceChildren(head, body); panel.hidden = false; body.scrollTop = 0;
+}
+function onHash() { const h = location.hash.slice(1); if (h.startsWith("r-") && route.has(h)) openRecord(route.get(h)); else panel.hidden = true; }
+addEventListener("hashchange", onHash);
+addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { panel.hidden = true; history.replaceState(null, "", location.pathname + location.search); } });
+
+/* ------------------------------------------------------------------ boot */
+crawl().then(async () => {
+  try { await window.MathJax?.startup?.promise; if (MathJax.svgStylesheet) document.head.appendChild(MathJax.svgStylesheet()); } catch (e) {}
+  registerRows(); registerEquations();
+  for (const [addr, n] of nodes) if (n.node && !n.node["@graph"] && (addr === n.file || n.member)) scanRefs(n.node, addr, n.file);
+  renderHeader(); renderFigures(); renderMap(); if (S.layers) renderFarms(); renderPV(); renderSens(); renderGross(); renderEquations(); renderProv(); renderParams();
+  // register every address so that a hash typed or shared resolves
+  for (const addr of nodes.keys()) route.set("r-" + hashOf(addr), addr);
+  if (S.missing) { const s = document.getElementById("load-status"); s.hidden = false; s.textContent = "Not found next to the STAC item: " + S.missing.join(", "); }
+  onHash();
+  let w = innerWidth; addEventListener("resize", () => { if (Math.abs(innerWidth - w) < 40) return; w = innerWidth; renderMap(); renderPV(); S.redrawSens?.(); renderGross(); });
+}).catch(e => { const s = document.getElementById("load-status"); s.hidden = false; s.textContent = "The run could not be loaded: " + e.message + ". Open this page next to outputs/production/ (see the README)."; });
+})();
+</script>
