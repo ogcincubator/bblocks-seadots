@@ -139,13 +139,13 @@ dataset. No source properties are intentionally dropped.
         <https://docs.ogc.org/is/20-004/20-004.html> ;
     rdfs:seeAlso [ dct:format "application/geo+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data/examples/input-stac-item.json> ],
-        [ dct:format "application/geo+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/related> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-workflow/examples/workflow.json> ],
         [ dct:format "application/geo+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data/examples/output-stac-item.json> ] ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data/examples/output-stac-item.json> ],
+        [ dct:format "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data/examples/input-stac-item.json> ] ;
     prov:generated <file:///catalog-data/examples/output-stac-item.json> ;
     prov:hadPlan <file:///catalog-workflow/examples/workflow.json> ;
     prov:used <file:///catalog-data/examples/input-stac-item.json> ;
@@ -366,24 +366,87 @@ x-jsonld-extra-terms:
       '@base': http://example.com/variables/
       '@vocab': https://www.opengis.net/def/ogc-api/records/
   wasInfluencedBy:
+    x-jsonld-context:
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasInfluencedBy
     x-jsonld-type: '@id'
   qualifiedInfluence:
+    x-jsonld-context:
+      influencer:
+        '@context':
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#influencer
+        '@type': '@id'
+      activity:
+        '@context':
+          wasAssociatedWith:
+            '@context':
+              rel:
+                '@context':
+                  '@base': http://www.iana.org/assignments/relation/
+                '@id': http://www.iana.org/assignments/relation
+                '@type': '@id'
+              type: http://purl.org/dc/terms/type
+              hreflang: http://purl.org/dc/terms/language
+              title: http://www.w3.org/2000/01/rdf-schema#label
+              length: http://purl.org/dc/terms/extent
+            '@id': http://www.w3.org/ns/prov#wasAssociatedWith
+            '@type': '@id'
+        '@id': http://www.w3.org/ns/prov#activity
+        '@type': '@id'
+      agent:
+        '@context':
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#agent
+        '@type': '@id'
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedInfluence
     x-jsonld-type: '@id'
   hadMember:
     x-jsonld-id: http://www.w3.org/ns/prov#hadMember
     x-jsonld-type: '@id'
   provType: '@type'
-  featureType: '@type'
-  entityType: '@type'
-  has_provenance:
-    x-jsonld-id: http://purl.org/dc/terms/provenance
+  entityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
     x-jsonld-type: '@id'
+  name: http://www.w3.org/2000/01/rdf-schema#label
   wasGeneratedBy:
     x-jsonld-id: http://www.w3.org/ns/prov#wasGeneratedBy
     x-jsonld-type: '@id'
   wasAttributedTo:
+    x-jsonld-context:
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasAttributedTo
     x-jsonld-type: '@id'
   wasDerivedFrom:
@@ -407,6 +470,9 @@ x-jsonld-extra-terms:
   wasRevisionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#wasRevisionOf
     x-jsonld-type: '@id'
+  atLocation:
+    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
+    x-jsonld-type: '@id'
   generatedAtTime:
     x-jsonld-id: http://www.w3.org/ns/prov#generatedAtTime
     x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
@@ -423,9 +489,6 @@ x-jsonld-extra-terms:
   qualifiedRevision:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedRevision
     x-jsonld-type: '@id'
-  atLocation:
-    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
-    x-jsonld-type: '@id'
   qualifiedGeneration:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedGeneration
     x-jsonld-type: '@id'
@@ -438,8 +501,9 @@ x-jsonld-extra-terms:
   qualifiedAttribution:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedAttribution
     x-jsonld-type: '@id'
-  activityType: '@type'
-  agentType: '@type'
+  href:
+    x-jsonld-type: '@id'
+    x-jsonld-id: http://www.w3.org/ns/oa#hasTarget
   Activity: http://www.w3.org/ns/prov#Activity
   ActivityInfluence: http://www.w3.org/ns/prov#ActivityInfluence
   Agent: http://www.w3.org/ns/prov#Agent
@@ -493,9 +557,6 @@ x-jsonld-extra-terms:
   atTime:
     x-jsonld-id: http://www.w3.org/ns/prov#atTime
     x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
-  endedAtTime:
-    x-jsonld-id: http://www.w3.org/ns/prov#endedAtTime
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
   startedAtTime:
     x-jsonld-id: http://www.w3.org/ns/prov#startedAtTime
     x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
@@ -514,9 +575,6 @@ x-jsonld-extra-terms:
     x-jsonld-type: '@id'
   entity:
     x-jsonld-id: http://www.w3.org/ns/prov#entity
-    x-jsonld-type: '@id'
-  generated:
-    x-jsonld-id: http://www.w3.org/ns/prov#generated
     x-jsonld-type: '@id'
   hadActivity:
     x-jsonld-id: http://www.w3.org/ns/prov#hadActivity
@@ -542,41 +600,8 @@ x-jsonld-extra-terms:
   influencer:
     x-jsonld-id: http://www.w3.org/ns/prov#influencer
     x-jsonld-type: '@id'
-  invalidated:
-    x-jsonld-id: http://www.w3.org/ns/prov#invalidated
-    x-jsonld-type: '@id'
-  qualifiedAssociation:
-    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedAssociation
-    x-jsonld-type: '@id'
-  qualifiedCommunication:
-    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedCommunication
-    x-jsonld-type: '@id'
   qualifiedDelegation:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedDelegation
-    x-jsonld-type: '@id'
-  qualifiedEnd:
-    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedEnd
-    x-jsonld-type: '@id'
-  qualifiedStart:
-    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedStart
-    x-jsonld-type: '@id'
-  qualifiedUsage:
-    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedUsage
-    x-jsonld-type: '@id'
-  used:
-    x-jsonld-id: http://www.w3.org/ns/prov#used
-    x-jsonld-type: '@id'
-  wasAssociatedWith:
-    x-jsonld-id: http://www.w3.org/ns/prov#wasAssociatedWith
-    x-jsonld-type: '@id'
-  wasEndedBy:
-    x-jsonld-id: http://www.w3.org/ns/prov#wasEndedBy
-    x-jsonld-type: '@id'
-  wasInformedBy:
-    x-jsonld-id: http://www.w3.org/ns/prov#wasInformedBy
-    x-jsonld-type: '@id'
-  wasStartedBy:
-    x-jsonld-id: http://www.w3.org/ns/prov#wasStartedBy
     x-jsonld-type: '@id'
   has_anchor:
     x-jsonld-id: http://www.w3.org/ns/prov#has_anchor
@@ -620,10 +645,54 @@ x-jsonld-extra-terms:
   mentionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#mentionOf
     x-jsonld-type: '@id'
-  name: http://www.w3.org/2000/01/rdf-schema#label
-  href:
+  activityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
     x-jsonld-type: '@id'
-    x-jsonld-id: http://www.w3.org/ns/oa#hasTarget
+  agentType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  influenceType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  endedAtTime:
+    x-jsonld-id: http://www.w3.org/ns/prov#endedAtTime
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  generated:
+    x-jsonld-id: http://www.w3.org/ns/prov#generated
+    x-jsonld-type: '@id'
+  invalidated:
+    x-jsonld-id: http://www.w3.org/ns/prov#invalidated
+    x-jsonld-type: '@id'
+  qualifiedAssociation:
+    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedAssociation
+    x-jsonld-type: '@id'
+  qualifiedCommunication:
+    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedCommunication
+    x-jsonld-type: '@id'
+  qualifiedEnd:
+    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedEnd
+    x-jsonld-type: '@id'
+  qualifiedStart:
+    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedStart
+    x-jsonld-type: '@id'
+  qualifiedUsage:
+    x-jsonld-id: http://www.w3.org/ns/prov#qualifiedUsage
+    x-jsonld-type: '@id'
+  used:
+    x-jsonld-id: http://www.w3.org/ns/prov#used
+    x-jsonld-type: '@id'
+  wasAssociatedWith:
+    x-jsonld-id: http://www.w3.org/ns/prov#wasAssociatedWith
+    x-jsonld-type: '@id'
+  wasEndedBy:
+    x-jsonld-id: http://www.w3.org/ns/prov#wasEndedBy
+    x-jsonld-type: '@id'
+  wasInformedBy:
+    x-jsonld-id: http://www.w3.org/ns/prov#wasInformedBy
+    x-jsonld-type: '@id'
+  wasStartedBy:
+    x-jsonld-id: http://www.w3.org/ns/prov#wasStartedBy
+    x-jsonld-type: '@id'
   rights: http://www.w3.org/ns/dcat#rights
   Execution: http://www.w3.org/ns/prov#Activity
 x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog/
@@ -645,11 +714,15 @@ x-jsonld-prefixes:
   dctype: http://purl.org/dc/dcmitype/
   vcard: http://www.w3.org/2006/vcard/ns#
   foaf: http://xmlns.com/foaf/0.1/
+  schema: https://schema.org/
+  wfprov: http://purl.org/wf4ever/wfprov#
+  wfdesc: http://purl.org/wf4ever/wfdesc#
+  wf4ever: http://purl.org/wf4ever/wf4ever#
 x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.catalog-execution
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-10'
+  dateOfLastChange: '2026-11-04'
 
 ```
 
@@ -829,10 +902,82 @@ Links to the schema:
       }
     },
     "wasInfluencedBy": {
+      "@context": {
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
@@ -841,17 +986,29 @@ Links to the schema:
       "@type": "@id"
     },
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -883,6 +1040,10 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
+    "atLocation": {
+      "@id": "prov:atLocation",
+      "@type": "@id"
+    },
     "generatedAtTime": {
       "@id": "prov:generatedAtTime",
       "@type": "xsd:dateTime"
@@ -904,10 +1065,6 @@ Links to the schema:
       "@id": "prov:qualifiedRevision",
       "@type": "@id"
     },
-    "atLocation": {
-      "@id": "prov:atLocation",
-      "@type": "@id"
-    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -924,8 +1081,10 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "href": {
+      "@type": "@id",
+      "@id": "oa:hasTarget"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -980,10 +1139,6 @@ Links to the schema:
       "@id": "prov:atTime",
       "@type": "xsd:dateTime"
     },
-    "endedAtTime": {
-      "@id": "prov:endedAtTime",
-      "@type": "xsd:dateTime"
-    },
     "startedAtTime": {
       "@id": "prov:startedAtTime",
       "@type": "xsd:dateTime"
@@ -1007,10 +1162,6 @@ Links to the schema:
     },
     "entity": {
       "@id": "prov:entity",
-      "@type": "@id"
-    },
-    "generated": {
-      "@id": "prov:generated",
       "@type": "@id"
     },
     "hadActivity": {
@@ -1045,52 +1196,8 @@ Links to the schema:
       "@id": "prov:influencer",
       "@type": "@id"
     },
-    "invalidated": {
-      "@id": "prov:invalidated",
-      "@type": "@id"
-    },
-    "qualifiedAssociation": {
-      "@id": "prov:qualifiedAssociation",
-      "@type": "@id"
-    },
-    "qualifiedCommunication": {
-      "@id": "prov:qualifiedCommunication",
-      "@type": "@id"
-    },
     "qualifiedDelegation": {
       "@id": "prov:qualifiedDelegation",
-      "@type": "@id"
-    },
-    "qualifiedEnd": {
-      "@id": "prov:qualifiedEnd",
-      "@type": "@id"
-    },
-    "qualifiedStart": {
-      "@id": "prov:qualifiedStart",
-      "@type": "@id"
-    },
-    "qualifiedUsage": {
-      "@id": "prov:qualifiedUsage",
-      "@type": "@id"
-    },
-    "used": {
-      "@id": "prov:used",
-      "@type": "@id"
-    },
-    "wasAssociatedWith": {
-      "@id": "prov:wasAssociatedWith",
-      "@type": "@id"
-    },
-    "wasEndedBy": {
-      "@id": "prov:wasEndedBy",
-      "@type": "@id"
-    },
-    "wasInformedBy": {
-      "@id": "prov:wasInformedBy",
-      "@type": "@id"
-    },
-    "wasStartedBy": {
-      "@id": "prov:wasStartedBy",
       "@type": "@id"
     },
     "has_anchor": {
@@ -1149,10 +1256,69 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
-    "href": {
-      "@type": "@id",
-      "@id": "oa:hasTarget"
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "endedAtTime": {
+      "@id": "prov:endedAtTime",
+      "@type": "xsd:dateTime"
+    },
+    "generated": {
+      "@id": "prov:generated",
+      "@type": "@id"
+    },
+    "invalidated": {
+      "@id": "prov:invalidated",
+      "@type": "@id"
+    },
+    "qualifiedAssociation": {
+      "@id": "prov:qualifiedAssociation",
+      "@type": "@id"
+    },
+    "qualifiedCommunication": {
+      "@id": "prov:qualifiedCommunication",
+      "@type": "@id"
+    },
+    "qualifiedEnd": {
+      "@id": "prov:qualifiedEnd",
+      "@type": "@id"
+    },
+    "qualifiedStart": {
+      "@id": "prov:qualifiedStart",
+      "@type": "@id"
+    },
+    "qualifiedUsage": {
+      "@id": "prov:qualifiedUsage",
+      "@type": "@id"
+    },
+    "used": {
+      "@id": "prov:used",
+      "@type": "@id"
+    },
+    "wasAssociatedWith": {
+      "@id": "prov:wasAssociatedWith",
+      "@type": "@id"
+    },
+    "wasEndedBy": {
+      "@id": "prov:wasEndedBy",
+      "@type": "@id"
+    },
+    "wasInformedBy": {
+      "@id": "prov:wasInformedBy",
+      "@type": "@id"
+    },
+    "wasStartedBy": {
+      "@id": "prov:wasStartedBy",
+      "@type": "@id"
     },
     "rights": "dcat:rights",
     "Execution": "prov:Activity",
@@ -1172,6 +1338,10 @@ Links to the schema:
     "prov": "http://www.w3.org/ns/prov#",
     "foaf": "http://xmlns.com/foaf/0.1/",
     "thns": "https://w3id.org/ogc/stac/themes/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "workflow": {
       "@id": "prov:hadPlan",

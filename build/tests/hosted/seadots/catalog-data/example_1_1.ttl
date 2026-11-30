@@ -8,6 +8,7 @@
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -24,9 +25,9 @@
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 4.7e+00 5.91e+01 ) ( 5e+00 5.91e+01 ) ( 5e+00 5.94e+01 ) ( 4.7e+00 5.94e+01 ) ( 4.7e+00 5.91e+01 ) ) ) ] ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Example CF-style parameter declaration." ;
+    cf:parameter [ dcterms:description "Example CF-style parameter declaration." ;
             qudt:hasUnit "K" ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
             ns1:name "sea_water_temperature" ] ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
@@ -38,9 +39,9 @@
 
 <https://example.org/seadots/catalog-data.nc> dcterms:format "application/x-netcdf" ;
     dcterms:title "Generic data asset" ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Example CF-style parameter declaration." ;
+    cf:parameter [ dcterms:description "Example CF-style parameter declaration." ;
             qudt:hasUnit "K" ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
             ns1:name "sea_water_temperature" ] ;
     stac:hasAssetroles "data"^^xsd:string .
 

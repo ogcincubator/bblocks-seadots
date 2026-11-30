@@ -476,13 +476,10 @@ their weights, while the raw block preserves the individual point features.
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <https://example.org/norwegian-ses/benthic-biomass-density-imr/mareano-aoi-aggregate> a geojson:Feature ;
-    rdfs:seeAlso [ rdfs:label "MAREANO programme" ;
-            ns1:relation <http://www.iana.org/assignments/relation/cite-as> ;
-            oa:hasTarget <https://mareano.no/> ],
-        [ rdfs:label "IMR Benthic Biomass Density Observation bblock" ;
+    rdfs:seeAlso [ rdfs:label "IMR benthic biomass observations bblock" ;
             dcterms:type "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.benthic-biomass-density-imr> ],
+            ns1:relation <http://www.iana.org/assignments/relation/derivedFrom> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.benthic-biomass-observations-imr> ],
         [ rdfs:label "OIM Observations profile" ;
             dcterms:type "application/schema+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/profile> ;
@@ -490,10 +487,13 @@ their weights, while the raw block preserves the individual point features.
         [ rdfs:label "Institute of Marine Research" ;
             ns1:relation <http://www.iana.org/assignments/relation/cite-as> ;
             oa:hasTarget <https://www.hi.no/> ],
-        [ rdfs:label "IMR benthic biomass observations bblock" ;
+        [ rdfs:label "MAREANO programme" ;
+            ns1:relation <http://www.iana.org/assignments/relation/cite-as> ;
+            oa:hasTarget <https://mareano.no/> ],
+        [ rdfs:label "IMR Benthic Biomass Density Observation bblock" ;
             dcterms:type "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/derivedFrom> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.benthic-biomass-observations-imr> ] ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.benthic-biomass-density-imr> ] ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( -5e+00 5.6e+01 ) ( 3.3e+01 5.6e+01 ) ( 3.3e+01 8.2e+01 ) ( -5e+00 8.2e+01 ) ( -5e+00 5.6e+01 ) ) ) ] ;
     geojson:properties [ a seadots:Dataset ;
@@ -835,7 +835,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.benthic-biomass-density-imr
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-10'
+  dateOfLastChange: '2026-11-04'
 
 ```
 

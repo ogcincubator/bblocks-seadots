@@ -1,5 +1,5 @@
 Validation report for ogc.hosted.seadots.catalog-data-tabular-survey - SeaDOTs Catalog Data Tabular Survey
-Generated 2026-11-10T16:03:07.764237+00:00
+Generated 2026-11-30T14:30:47.592641+00:00
 === Files ===
 Using examples/saltmarsh-perceptions-survey.json from examples
 JSON-LD context is present - uplifting
@@ -10,37 +10,297 @@ Output Turtle example_1_1.ttl created
 === JSON Schema ===
 
 ** Validation error **
-ValidationError: {'id': 'saltmarsh-perceptions-norway', 'type': 'Feature', 'itemType': 'record', 'stac_version': '1.0.0', 'stac_extensions': ['https://stac-extensions.github.io/table/v1.2.0/schema.json', 'https://stac-extensions.github.io/cf/v0.2.0/schema.json'], 'properties': {'title': 'Saltmarsh perceptions survey (Norway)', 'description': 'Questionnaire export describing public perceptions of saltmarsh management and coastal ecosystem services.', 'datetime': '2024-03-01T00:00:00Z', 'role': 'data', 'license': 'CC-BY-NC-SA-4.0', 'table:columns': [{'name': 'caseid', 'type': 'string', 'description': 'Respondent identifier'}, {'name': 'Country', 'type': 'string', 'description': 'Country of residence'}, {'name': 'Q1', 'type': 'string', 'description': 'Respondent age group'}, {'name': 'Q2', 'type': 'string', 'description': 'Respondent gender'}], 'table:primary_geometry': 'none', 'table:row_count': 5046, 'survey:studyTitle': 'Saltmarsh perceptions survey', 'survey:studyDescription': 'Monadic survey on attitudes toward saltmarsh management in Norway.', 'survey:variableMetadata': [{'variableName': 'Q1', 'label': 'Age group', 'questionText': 'What is your age group?', 'conceptUri': 'https://elsst.uk/terms/age', 'vocabularyUri': 'https://www.cessda.eu/cessda-vocabularies#age', 'ddi:variableDescription': 'Age group of the respondent'}, {'variableName': 'Q5_1', 'label': 'Environmental concern', 'questionText': 'How important is the protection of the environment to you?', 'conceptUri': 'https://elsst.uk/terms/environmental-concern', 'vocabularyUri': 'https://www.cessda.eu/cessda-vocabularies#environmental-attitudes', 'ddi:variableDescription': 'Likert-style attitude question'}], 'survey:controlledVocabulary': [{'scheme': 'ELSST', 'uri': 'https://elsst.uk/', 'label': 'European Language Social Science Thesaurus'}, {'scheme': 'CESSDA', 'uri': 'https://www.cessda.eu/', 'label': 'CESSDA controlled vocabularies'}]}, 'assets': {'data': {'href': 'https://gitlab.sintef.no/Lara.Veylit/saltmarsh_perceptions/-/tree/master/data/processed?ref_type=heads', 'type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'title': 'Norway monadic survey workbook'}}, 'links': [{'rel': 'profile', 'href': 'bblocks://ogc.hosted.seadots.catalog-data-tabular-survey', 'type': 'application/schema+json', 'title': 'SeaDOTs Catalog Data Tabular Survey'}, {'rel': 'describedby', 'href': 'https://www.sciencedirect.com/science/article/pii/S0964569124000942', 'type': 'text/html', 'title': 'Do citizens value climate change mitigation over biodiversity protection? Exploring citizen support for salt marsh management'}]} is not valid under any of the given schemas
+ValidationError: 'geometry' is a required property
 
-Failed validating 'anyOf' in schema['allOf'][0]['allOf'][0]['allOf'][0]:
-    {'$schema': 'https://json-schema.org/draft/2020-12/schema',
-     'description': 'Schema for OGCAPI records profile and STAC profile '
-                    'used by EarthCODE',
-     'anyOf': [{'allOf': [{'anyOf': [{'$ref': 'https://ogcincubator.github.io/geodcat-ogcapi-records/build/annotated/geo/geodcat/stac/geodcat-stac-item/schema.yaml'},
-                                     {'$ref': 'https://ogcincubator.github.io/geodcat-ogcapi-records/build/annotated/geo/geodcat/stac/geodcat-stac-collection/schema.yaml'}]},
-                          {'$ref': 'https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/themes/schema.yaml'},
-                          {'$ref': 'https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/osc/schema.yaml'}]},
-               {'$ref': 'https://ogcincubator.github.io/geodcat-ogcapi-records/build/annotated/geo/geodcat/geodcat-records/schema.yaml'}],
-     '$defs': {'osc:workflow': {'title': 'Workflow',
-                                'type': 'string',
-                                'format': 'osc-workflow',
-                                'minLength': 1},
-               'via_links': {'title': 'Via Link',
-                             'properties': {'type': {'enum': ['application/json',
-                                                              'application/pdf',
-                                                              'application/zip',
-                                                              'text/html',
-                                                              'text/plain'],
-                                                     'options': {'enum_titles': ['JSON',
-                                                                                 'PDF',
-                                                                                 'ZIP',
-                                                                                 'HTML',
-                                                                                 'Text']}},
-                                            'rel': {'enum': ['via']}}},
-               'osc:project': {'title': 'Project',
-                               'type': 'string',
-                               'format': 'osc-project',
-                               'minLength': 1}}}
+Failed validating 'required' in schema['allOf'][0]['allOf'][0]['allOf'][0]['allOf'][0]['allOf'][0]['allOf'][0]['allOf'][0]:
+    {'$schema': 'http://json-schema.org/draft-07/schema#',
+     '$id': 'https://geojson.org/schema/Feature.json',
+     'title': 'GeoJSON Feature',
+     'type': 'object',
+     'required': ['type', 'properties', 'geometry'],
+     'properties': {'type': {'type': 'string',
+                             'enum': ['Feature'],
+                             'x-jsonld-id': '@type'},
+                    'id': {'oneOf': [{'type': 'number'},
+                                     {'type': 'string'}],
+                           'x-jsonld-id': '@id'},
+                    'properties': {'oneOf': [{'type': 'null'},
+                                             {'type': 'object'}],
+                                   'x-jsonld-id': '@nest'},
+                    'geometry': {'oneOf': [{'type': 'null'},
+                                           {'title': 'GeoJSON Point',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'coordinates'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['Point'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'coordinates': {'type': 'array',
+                                                                           'minItems': 2,
+                                                                           'items': {'type': 'number'},
+                                                                           'x-jsonld-container': '@list',
+                                                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                           {'title': 'GeoJSON LineString',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'coordinates'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['LineString'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'coordinates': {'type': 'array',
+                                                                           'minItems': 2,
+                                                                           'items': {'type': 'array',
+                                                                                     'minItems': 2,
+                                                                                     'items': {'type': 'number'}},
+                                                                           'x-jsonld-container': '@list',
+                                                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                           {'title': 'GeoJSON Polygon',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'coordinates'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['Polygon'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'coordinates': {'type': 'array',
+                                                                           'items': {'type': 'array',
+                                                                                     'minItems': 4,
+                                                                                     'items': {'type': 'array',
+                                                                                               'minItems': 2,
+                                                                                               'items': {'type': 'number'}}},
+                                                                           'x-jsonld-container': '@list',
+                                                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                           {'title': 'GeoJSON MultiPoint',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'coordinates'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['MultiPoint'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'coordinates': {'type': 'array',
+                                                                           'items': {'type': 'array',
+                                                                                     'minItems': 2,
+                                                                                     'items': {'type': 'number'}},
+                                                                           'x-jsonld-container': '@list',
+                                                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                           {'title': 'GeoJSON '
+                                                     'MultiLineString',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'coordinates'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['MultiLineString'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'coordinates': {'type': 'array',
+                                                                           'items': {'type': 'array',
+                                                                                     'minItems': 2,
+                                                                                     'items': {'type': 'array',
+                                                                                               'minItems': 2,
+                                                                                               'items': {'type': 'number'}}},
+                                                                           'x-jsonld-container': '@list',
+                                                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                           {'title': 'GeoJSON MultiPolygon',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'coordinates'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['MultiPolygon'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'coordinates': {'type': 'array',
+                                                                           'items': {'type': 'array',
+                                                                                     'items': {'type': 'array',
+                                                                                               'minItems': 4,
+                                                                                               'items': {'type': 'array',
+                                                                                                         'minItems': 2,
+                                                                                                         'items': {'type': 'number'}}}},
+                                                                           'x-jsonld-container': '@list',
+                                                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                           {'title': 'GeoJSON '
+                                                     'GeometryCollection',
+                                            'type': 'object',
+                                            'required': ['type',
+                                                         'geometries'],
+                                            'properties': {'type': {'type': 'string',
+                                                                    'enum': ['GeometryCollection'],
+                                                                    'x-jsonld-id': '@type'},
+                                                           'geometries': {'type': 'array',
+                                                                          'items': {'oneOf': [{'title': 'GeoJSON '
+                                                                                                        'Point',
+                                                                                               'type': 'object',
+                                                                                               'required': ['type',
+                                                                                                            'coordinates'],
+                                                                                               'properties': {'type': {'type': 'string',
+                                                                                                                       'enum': ['Point'],
+                                                                                                                       'x-jsonld-id': '@type'},
+                                                                                                              'coordinates': {'type': 'array',
+                                                                                                                              'minItems': 2,
+                                                                                                                              'items': {'type': 'number'},
+                                                                                                                              'x-jsonld-container': '@list',
+                                                                                                                              'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                                                                              'bbox': {'type': 'array',
+                                                                                                                       'minItems': 4,
+                                                                                                                       'items': {'type': 'number'},
+                                                                                                                       'x-jsonld-container': '@list',
+                                                                                                                       'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                                                                              {'title': 'GeoJSON '
+                                                                                                        'LineString',
+                                                                                               'type': 'object',
+                                                                                               'required': ['type',
+                                                                                                            'coordinates'],
+                                                                                               'properties': {'type': {'type': 'string',
+                                                                                                                       'enum': ['LineString'],
+                                                                                                                       'x-jsonld-id': '@type'},
+                                                                                                              'coordinates': {'type': 'array',
+                                                                                                                              'minItems': 2,
+                                                                                                                              'items': {'type': 'array',
+                                                                                                                                        'minItems': 2,
+                                                                                                                                        'items': {'type': 'number'}},
+                                                                                                                              'x-jsonld-container': '@list',
+                                                                                                                              'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                                                                              'bbox': {'type': 'array',
+                                                                                                                       'minItems': 4,
+                                                                                                                       'items': {'type': 'number'},
+                                                                                                                       'x-jsonld-container': '@list',
+                                                                                                                       'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                                                                              {'title': 'GeoJSON '
+                                                                                                        'Polygon',
+                                                                                               'type': 'object',
+                                                                                               'required': ['type',
+                                                                                                            'coordinates'],
+                                                                                               'properties': {'type': {'type': 'string',
+                                                                                                                       'enum': ['Polygon'],
+                                                                                                                       'x-jsonld-id': '@type'},
+                                                                                                              'coordinates': {'type': 'array',
+                                                                                                                              'items': {'type': 'array',
+                                                                                                                                        'minItems': 4,
+                                                                                                                                        'items': {'type': 'array',
+                                                                                                                                                  'minItems': 2,
+                                                                                                                                                  'items': {'type': 'number'}}},
+                                                                                                                              'x-jsonld-container': '@list',
+                                                                                                                              'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                                                                              'bbox': {'type': 'array',
+                                                                                                                       'minItems': 4,
+                                                                                                                       'items': {'type': 'number'},
+                                                                                                                       'x-jsonld-container': '@list',
+                                                                                                                       'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                                                                              {'title': 'GeoJSON '
+                                                                                                        'MultiPoint',
+                                                                                               'type': 'object',
+                                                                                               'required': ['type',
+                                                                                                            'coordinates'],
+                                                                                               'properties': {'type': {'type': 'string',
+                                                                                                                       'enum': ['MultiPoint'],
+                                                                                                                       'x-jsonld-id': '@type'},
+                                                                                                              'coordinates': {'type': 'array',
+                                                                                                                              'items': {'type': 'array',
+                                                                                                                                        'minItems': 2,
+                                                                                                                                        'items': {'type': 'number'}},
+                                                                                                                              'x-jsonld-container': '@list',
+                                                                                                                              'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                                                                              'bbox': {'type': 'array',
+                                                                                                                       'minItems': 4,
+                                                                                                                       'items': {'type': 'number'},
+                                                                                                                       'x-jsonld-container': '@list',
+                                                                                                                       'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                                                                              {'title': 'GeoJSON '
+                                                                                                        'MultiLineString',
+                                                                                               'type': 'object',
+                                                                                               'required': ['type',
+                                                                                                            'coordinates'],
+                                                                                               'properties': {'type': {'type': 'string',
+                                                                                                                       'enum': ['MultiLineString'],
+                                                                                                                       'x-jsonld-id': '@type'},
+                                                                                                              'coordinates': {'type': 'array',
+                                                                                                                              'items': {'type': 'array',
+                                                                                                                                        'minItems': 2,
+                                                                                                                                        'items': {'type': 'array',
+                                                                                                                                                  'minItems': 2,
+                                                                                                                                                  'items': {'type': 'number'}}},
+                                                                                                                              'x-jsonld-container': '@list',
+                                                                                                                              'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                                                                              'bbox': {'type': 'array',
+                                                                                                                       'minItems': 4,
+                                                                                                                       'items': {'type': 'number'},
+                                                                                                                       'x-jsonld-container': '@list',
+                                                                                                                       'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}},
+                                                                                              {'title': 'GeoJSON '
+                                                                                                        'MultiPolygon',
+                                                                                               'type': 'object',
+                                                                                               'required': ['type',
+                                                                                                            'coordinates'],
+                                                                                               'properties': {'type': {'type': 'string',
+                                                                                                                       'enum': ['MultiPolygon'],
+                                                                                                                       'x-jsonld-id': '@type'},
+                                                                                                              'coordinates': {'type': 'array',
+                                                                                                                              'items': {'type': 'array',
+                                                                                                                                        'items': {'type': 'array',
+                                                                                                                                                  'minItems': 4,
+                                                                                                                                                  'items': {'type': 'array',
+                                                                                                                                                            'minItems': 2,
+                                                                                                                                                            'items': {'type': 'number'}}}},
+                                                                                                                              'x-jsonld-container': '@list',
+                                                                                                                              'x-jsonld-id': 'https://purl.org/geojson/vocab#coordinates'},
+                                                                                                              'bbox': {'type': 'array',
+                                                                                                                       'minItems': 4,
+                                                                                                                       'items': {'type': 'number'},
+                                                                                                                       'x-jsonld-container': '@list',
+                                                                                                                       'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}}]}},
+                                                           'bbox': {'type': 'array',
+                                                                    'minItems': 4,
+                                                                    'items': {'type': 'number'},
+                                                                    'x-jsonld-container': '@list',
+                                                                    'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}}}],
+                                 'x-jsonld-id': 'https://purl.org/geojson/vocab#geometry'},
+                    'bbox': {'type': 'array',
+                             'minItems': 4,
+                             'items': {'type': 'number'},
+                             'x-jsonld-container': '@list',
+                             'x-jsonld-id': 'https://purl.org/geojson/vocab#bbox'}},
+     'x-jsonld-extra-terms': {'Feature': 'https://purl.org/geojson/vocab#Feature',
+                              'FeatureCollection': 'https://purl.org/geojson/vocab#FeatureCollection',
+                              'GeometryCollection': 'https://purl.org/geojson/vocab#GeometryCollection',
+                              'LineString': 'https://purl.org/geojson/vocab#LineString',
+                              'MultiLineString': 'https://purl.org/geojson/vocab#MultiLineString',
+                              'MultiPoint': 'https://purl.org/geojson/vocab#MultiPoint',
+                              'MultiPolygon': 'https://purl.org/geojson/vocab#MultiPolygon',
+                              'Point': 'https://purl.org/geojson/vocab#Point',
+                              'Polygon': 'https://purl.org/geojson/vocab#Polygon',
+                              'features': {'x-jsonld-container': '@set',
+                                           'x-jsonld-id': 'https://purl.org/geojson/vocab#features'}},
+     'x-jsonld-prefixes': {'geojson': 'https://purl.org/geojson/vocab#'},
+     'x-bblocks-metadata': {'itemIdentifier': 'ogc.geo.common.data_types.geojson',
+                            'register': 'https://opengeospatial.github.io/bblocks/register.json',
+                            'version': '1.0',
+                            'dateOfLastChange': '2023-08-29'}}
 
 On instance:
     {'id': 'saltmarsh-perceptions-norway',
@@ -132,24 +392,21 @@ On instance:
 === End JSON Schema ===
 
 === SHACL ===
-Error processing closure source ../osc-ontology/skos.ttl: [Errno 2] No such file or directory: '/osc-ontology/skos.ttl' - SHACL validation will run against an incomplete closure graph
-Error processing closure source skos.ttl: [Errno 2] No such file or directory: '/github/skos.ttl' - SHACL validation will run against an incomplete closure graph
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/osc-ontology/ontology.ttl
+ - https://www.w3.org/ns/dcat3.ttl
+ - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/core-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets-ontology/ontology.ttl
+ - https://www.w3.org/ns/dcat2.ttl
  - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/cf-ontology/ontology.ttl
  - https://www.w3.org/ns/prov-o
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/themes-ontology/ontology.ttl
- - https://www.w3.org/ns/dcat3.ttl
- - https://www.w3.org/ns/dcat2.ttl
- - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets-ontology/ontology.ttl
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/core-ontology/ontology.ttl
 Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl:
  - Shape assets:RolesShape: *none*
 
 Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl:
+ - Shape stac:CatalogShape: *none*
  - Shape stac:CollectionShape: *none*
  - Shape stac:LinkShape: *none*
  - Shape stac:AssetShape: *none*
@@ -157,66 +414,66 @@ Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontolo
 
 Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
- - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
 
 Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl:
- - Shape cf:ObjectShape: *none*
  - Shape cf:ParameterShape: *none*
+ - Shape cf:ObjectShape: *none*
 
 Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
@@ -224,28 +481,11 @@ Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v
 
 Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:LinkShape: *none*
- - Shape geojson:GeometryShape: *none*
- - Shape geojson:FeatureShape: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
-
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl: no results
-Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl:
- - Shape osc:VariablesShape: *none*
- - Shape osc:StatusShape: *none*
- - Shape osc:ProjectShape: *none*
- - Shape osc:MissionsShape: *none*
- - Shape osc:WorkflowsShape: *none*
- - Shape osc:TypeShape: *none*
- - Shape osc:RegionShape: *none*
- - Shape osc:ExperimentShape: *none*
-
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl: no results
-Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl:
- - Shape thns:SchemesUsageShape: *none*
- - Shape thns:ThemeShape: *none*
- - Shape thns:ConceptShape: *none*
+ - Shape geojson:FeatureShape: *none*
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
 
 === End SHACL ===
 
