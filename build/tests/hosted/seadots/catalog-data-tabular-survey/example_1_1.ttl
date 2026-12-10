@@ -9,7 +9,6 @@
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix survey: <https://example.org/seadots/survey#> .
 @prefix table: <https://stac-extensions.github.io/table/v1.2.0/schema.json#> .
-@prefix thns: <https://w3id.org/ogc/stac/themes/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <file:///github/workspace/saltmarsh-perceptions-norway> dcterms:date "2024-03-01T00:00:00+00:00"^^xsd:dateTime ;
@@ -17,20 +16,20 @@
     dcterms:license "CC-BY-NC-SA-4.0" ;
     dcterms:title "Saltmarsh perceptions survey (Norway)" ;
     dcterms:type "Feature" ;
-    rdfs:seeAlso [ rdfs:label "Do citizens value climate change mitigation over biodiversity protection? Exploring citizen support for salt marsh management" ;
-            dcterms:type "text/html" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <https://www.sciencedirect.com/science/article/pii/S0964569124000942> ],
-        [ rdfs:label "SeaDOTs Catalog Data Tabular Survey" ;
+    rdfs:seeAlso [ rdfs:label "SeaDOTs Catalog Data Tabular Survey" ;
             dcterms:type "application/schema+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/profile> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data-tabular-survey> ] ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data-tabular-survey> ],
+        [ rdfs:label "Do citizens value climate change mitigation over biodiversity protection? Exploring citizen support for salt marsh management" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://www.sciencedirect.com/science/article/pii/S0964569124000942> ] ;
     survey:controlledVocabulary [ seadots:label "European Language Social Science Thesaurus" ;
-            seadots:uri "https://elsst.uk/" ;
-            thns:scheme "ELSST" ],
+            seadots:scheme "ELSST" ;
+            seadots:uri "https://elsst.uk/" ],
         [ seadots:label "CESSDA controlled vocabularies" ;
-            seadots:uri "https://www.cessda.eu/" ;
-            thns:scheme "CESSDA" ] ;
+            seadots:scheme "CESSDA" ;
+            seadots:uri "https://www.cessda.eu/" ] ;
     survey:studyDescription "Monadic survey on attitudes toward saltmarsh management in Norway." ;
     survey:studyTitle "Saltmarsh perceptions survey" ;
     survey:variableMetadata [ ddi:variableDescription "Age group of the respondent" ;

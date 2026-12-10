@@ -224,6 +224,12 @@ OGC Feature profile carrying per-taxon dimensionless reef aggregation index AF_i
 
 OGC API Records profile for describing a single output artefact produced by the reef-effect calculation. Captures the output role, format, vocabulary term for the produced quantity, producing experiment URI, conformance classes, and inline result values with provenance.
 
+### `ogc.hosted.seadots.catalog-data` — SeaDOTs Catalog Data
+
+**Type:** schema
+
+Generic Records/DCAT, STAC Item, CF, and provenance profile for SeaDOTs catalog records that describe data artefacts independent of their workflow role or data type.
+
 ### `ogc.hosted.seadots.floating-wind-infrastructure` — Floating-Wind Submerged Infrastructure
 
 **Type:** schema
@@ -241,6 +247,18 @@ Schema profile for OIM/SOSA observations of SEADOTS variables and indicators, in
 **Type:** schema
 
 OGC API Records profile for simulation model publications using the ODD Protocol (Overview, Design concepts, Details). Provides a structured, open-ended scaffold for describing agent-based and individual-based models; domain-specific vocabularies (NERC, CF, Darwin Core, ICES) are injected at the entity and variable level by domain profiles.
+
+### `ogc.hosted.seadots.catalog-data-tabular` — SeaDOTs Catalog Data Tabular
+
+**Type:** schema
+
+OGC API Records profile for catalog records that describe tabular data products (CSV/TSV, GeoParquet, Parquet, attribute tables), reusing the shared SeaDOTs catalog-data profile and adding tabular structural metadata (STAC table extension columns and GeoParquet column metadata).
+
+### `ogc.hosted.seadots.catalog-workflow` — SeaDOTs Catalog Workflow
+
+**Type:** schema
+
+Generic OGC API Records and PROV-O profile for a discoverable reusable workflow, model, transformer, or digital-twin application.
 
 ### `ogc.hosted.seadots.benthic-biomass-density-imr` — IMR Benthic Biomass Density Observation
 
@@ -266,42 +284,6 @@ Profile for Swedish Digital Twin herring/sprat fishery simulation output rows, w
 
 Source-faithful GeoJSON point time-series profile for the supplied harvest_timeseries_scenario_Scen_M3 export. It preserves the source feature identifier, Point geometry, bwmus numeric measurement and time string without assigning undocumented scientific meaning or units.
 
-### `ogc.hosted.seadots.catalog-data` — SeaDOTs Catalog Data
-
-**Type:** schema
-
-Generic Records/DCAT, STAC Item, CF, and provenance profile for SeaDOTs catalog records that describe data artefacts independent of their workflow role or data type.
-
-### `ogc.hosted.seadots.reef-effect-process` — Reef Effect Process
-
-**Type:** schema
-
-OGC API Processes Part 1 process description for the reef-effect biomass calculation, aligned with the OSPD pattern (ogc.osc.api-profiles.processes.ospd). Wraps the deterministic Python reproducibility script utsira_reef_biomass.py as an executable Process whose inputs are per-class SeaDOTs records (area-of-interest, floating-wind-infrastructure, benthic-biomass-density-mareano, benthic-biomass-density-imr, reef-aggregation-index, colonisation-time-factor) and whose output is a reef-effect-output record.
-
-### `ogc.hosted.seadots.harvest-timeseries-scen-m3-geoparquet` — Harvest time series scenario Scen M3 — GeoParquet representation
-
-**Type:** schema
-
-GeoParquet representation of the source-faithful harvest_timeseries_scenario_Scen_M3 point time series: id, Point geometry, bwmus and time, unchanged from harvest-timeseries-scen-m3-source. geometry_types, bbox and CRS are derived from the actual data, not declared placeholders.
-
-### `ogc.hosted.seadots.catalog-data-multidim` — SeaDOTs Catalog Data Multidimensional
-
-**Type:** schema
-
-OGC API Records profile for catalog records that describe multidimensional gridded or array-oriented data products, reusing the ILIAD STAC/DCAT multidimensional data profile.
-
-### `ogc.hosted.seadots.catalog-data-tabular` — SeaDOTs Catalog Data Tabular
-
-**Type:** schema
-
-OGC API Records profile for catalog records that describe tabular data products (CSV/TSV, GeoParquet, Parquet, attribute tables), reusing the shared SeaDOTs catalog-data profile and adding tabular structural metadata (STAC table extension columns and GeoParquet column metadata).
-
-### `ogc.hosted.seadots.catalog-workflow` — SeaDOTs Catalog Workflow
-
-**Type:** schema
-
-Generic OGC API Records and PROV-O profile for a discoverable reusable workflow, model, transformer, or digital-twin application.
-
 ### `ogc.hosted.seadots.catalog-data-tabular-survey` — SeaDOTs Catalog Data Tabular Survey
 
 **Type:** schema
@@ -320,11 +302,29 @@ SeaDOTs Catalog Workflow profile for the fuzzy-cognitive-map solver: the workflo
 
 Generic OGC API Records and PROV-O profile for one concrete execution, experiment run, or digital twin run represented as links to workflow, input, and output records.
 
+### `ogc.hosted.seadots.catalog-data-multidim` — SeaDOTs Catalog Data Multidimensional
+
+**Type:** schema
+
+OGC API Records profile for catalog records that describe multidimensional gridded or array-oriented data products, reusing the ILIAD STAC/DCAT multidimensional data profile.
+
 ### `ogc.hosted.seadots.reef-effect` — Reef Effect
 
 **Type:** schema
 
 OGC API Records profile for describing the executable reef-effect calculation realising a documented model. Points at the code that runs the calculation and binds it to the ODD record, evidence equation, input records, and reef-effect-output records.
+
+### `ogc.hosted.seadots.reef-effect-process` — Reef Effect Process
+
+**Type:** schema
+
+OGC API Processes Part 1 process description for the reef-effect biomass calculation, aligned with the OSPD pattern (ogc.osc.api-profiles.processes.ospd). Wraps the deterministic Python reproducibility script utsira_reef_biomass.py as an executable Process whose inputs are per-class SeaDOTs records (area-of-interest, floating-wind-infrastructure, benthic-biomass-density-mareano, benthic-biomass-density-imr, reef-aggregation-index, colonisation-time-factor) and whose output is a reef-effect-output record.
+
+### `ogc.hosted.seadots.harvest-timeseries-scen-m3-geoparquet` — Harvest time series scenario Scen M3 — GeoParquet representation
+
+**Type:** schema
+
+GeoParquet representation of the source-faithful harvest_timeseries_scenario_Scen_M3 point time series: id, Point geometry, bwmus and time, unchanged from harvest-timeseries-scen-m3-source. geometry_types, bbox and CRS are derived from the actual data, not declared placeholders.
 
 ### `ogc.hosted.seadots.reef-effect-utsira` — Reef Effect Utsira Execution
 

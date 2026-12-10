@@ -2,8 +2,8 @@
   "title": "Validation report for ogc.hosted.seadots.reef-effect - Reef Effect",
   "bblockName": "Reef Effect",
   "bblockId": "ogc.hosted.seadots.reef-effect",
-  "generated": "2026-11-05T05:26:08.922214+00:00",
-  "result": true,
+  "generated": "2026-11-30T14:31:00.216017+00:00",
+  "result": false,
   "items": [
     {
       "source": {
@@ -15,7 +15,8 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": true,
+      "result": false,
+      "hasWarnings": false,
       "sections": [
         {
           "name": "FILES",
@@ -52,9 +53,11 @@
           "entries": [
             {
               "op": "validation",
-              "result": true,
-              "isError": false,
-              "message": "Validation passed"
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'provType' is a required property",
+              "isError": true,
+              "message": "ValidationError: 'provType' is a required property\n\nFailed validating 'required' in schema[0]:\n    {'$anchor': 'Entity',\n     'type': 'object',\n     'properties': {'id': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref',\n                           'x-jsonld-id': '@id'},\n                    'provType': {'const': 'Entity', 'x-jsonld-id': '@type'},\n                    'entityType': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreObjectref',\n                                   'x-jsonld-id': 'http://www.w3.org/ns/prov#type',\n                                   'x-jsonld-type': '@id'},\n                    'name': {'type': 'string',\n                             'x-jsonld-id': 'http://www.w3.org/2000/01/rdf-schema#label'},\n                    'hadMember': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                  'x-jsonld-id': 'http://www.w3.org/ns/prov#hadMember',\n                                  'x-jsonld-type': '@id'},\n                    'wasGeneratedBy': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreActivitiesOrRefIds',\n                                       'x-jsonld-id': 'http://www.w3.org/ns/prov#wasGeneratedBy',\n                                       'x-jsonld-type': '@id'},\n                    'wasAttributedTo': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreAgentsOrRefIds',\n                                        'x-jsonld-id': 'http://www.w3.org/ns/prov#wasAttributedTo',\n                                        'x-jsonld-type': '@id'},\n                    'wasDerivedFrom': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                       'x-jsonld-id': 'http://www.w3.org/ns/prov#wasDerivedFrom',\n                                       'x-jsonld-type': '@id'},\n                    'alternateOf': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                    'x-jsonld-id': 'http://www.w3.org/ns/prov#alternateOf',\n                                    'x-jsonld-type': '@id'},\n                    'hadPrimarySource': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                         'x-jsonld-id': 'http://www.w3.org/ns/prov#hadPrimarySource',\n                                         'x-jsonld-type': '@id'},\n                    'specializationOf': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                         'x-jsonld-id': 'http://www.w3.org/ns/prov#specializationOf',\n                                         'x-jsonld-type': '@id'},\n                    'wasInvalidatedBy': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreActivitiesOrRefIds',\n                                         'x-jsonld-id': 'http://www.w3.org/ns/prov#wasInvalidatedBy',\n                                         'x-jsonld-type': '@id'},\n                    'wasQuotedFrom': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#wasQuotedFrom',\n                                      'x-jsonld-type': '@id'},\n                    'wasRevisionOf': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',\n                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#wasRevisionOf',\n                                      'x-jsonld-type': '@id'},\n                    'atLocation': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref',\n                                   'x-jsonld-id': 'http://www.w3.org/ns/prov#atLocation',\n                                   'x-jsonld-type': '@id'},\n                    'links': {'type': 'array',\n                              'items': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#externalLink'},\n                              'x-jsonld-id': 'http://www.w3.org/2000/01/rdf-schema#seeAlso'},\n                    'generatedAtTime': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#dateTime',\n                                        'x-jsonld-id': 'http://www.w3.org/ns/prov#generatedAtTime',\n                                        'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#dateTime'},\n                    'invalidatedAtTime': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#dateTime',\n                                          'x-jsonld-id': 'http://www.w3.org/ns/prov#invalidatedAtTime',\n                                          'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#dateTime'},\n                    'value': {'x-jsonld-id': 'http://www.w3.org/ns/prov#value'},\n                    'qualifiedPrimarySource': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                         {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#PrimarySource'},\n                                                         {'type': 'array',\n                                                          'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                              {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#PrimarySource'}]}}],\n                                               'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedPrimarySource',\n                                               'x-jsonld-type': '@id'},\n                    'qualifiedQuotation': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                     {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Quotation'},\n                                                     {'type': 'array',\n                                                      'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                          {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Quotation'}]}}],\n                                           'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedQuotation',\n                                           'x-jsonld-type': '@id'},\n                    'qualifiedRevision': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                    {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Revision'},\n                                                    {'type': 'array',\n                                                     'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                         {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Revision'}]}}],\n                                          'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedRevision',\n                                          'x-jsonld-type': '@id'},\n                    'qualifiedGeneration': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                      {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Generation'},\n                                                      {'type': 'array',\n                                                       'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                           {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Generation'}]}}],\n                                            'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedGeneration',\n                                            'x-jsonld-type': '@id'},\n                    'qualifiedInvalidation': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                        {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Invalidation'},\n                                                        {'type': 'array',\n                                                         'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                             {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Invalidation'}]}}],\n                                              'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedInvalidation',\n                                              'x-jsonld-type': '@id'},\n                    'qualifiedDerivation': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                      {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Derivation'},\n                                                      {'type': 'array',\n                                                       'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                           {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Derivation'}]}}],\n                                            'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedDerivation',\n                                            'x-jsonld-type': '@id'},\n                    'qualifiedAttribution': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                       {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Attribution'},\n                                                       {'type': 'array',\n                                                        'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},\n                                                                            {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Attribution'}]}}],\n                                             'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedAttribution',\n                                             'x-jsonld-type': '@id'}},\n     'required': ['id', 'provType'],\n     'allOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#influenced'},\n               {'if': {'properties': {'entityType': {'anyOf': [{'const': 'Collection'},\n                                                               {'type': 'array',\n                                                                'contains': {'const': 'Collection'}}]}},\n                       'required': ['entityType']},\n                'then': {'required': ['hadMember'],\n                         'properties': {'hadMember': {'type': 'array',\n                                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#hadMember',\n                                                      'x-jsonld-type': '@id'}}}},\n               {'if': {'properties': {'entityType': {'anyOf': [{'const': 'EmptyCollection'},\n                                                               {'type': 'array',\n                                                                'contains': {'const': 'EmptyCollection'}}]}},\n                       'required': ['entityType']},\n                'then': {'required': ['hadMember'],\n                         'properties': {'hadMember': {'type': 'array',\n                                                      'maxItems': 0,\n                                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#hadMember',\n                                                      'x-jsonld-type': '@id'}}}}]}\n\nOn instance:\n    {'id': 'https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1',\n     'type': 'Feature',\n     'itemType': 'record',\n     'conformsTo': ['https://docs.ogc.org/is/20-004/20-004.html',\n                    'http://www.w3.org/TR/prov-o/',\n                    'bblocks://ogc.hosted.seadots.catalog-workflow',\n                    'bblocks://ogc.hosted.seadots.reef-effect'],\n     'geometry': {'type': 'Polygon',\n                  'coordinates': [[[4.2, 59.1],\n                                   [5.3, 59.1],\n                                   [5.3, 59.7],\n                                   [4.2, 59.7],\n                                   [4.2, 59.1]]]},\n     'time': {'interval': ['2026-05-13', '2028-05-13'],\n              'resolution': 'P12M'},\n     'properties': {'type': 'Workflow',\n                    'softwareType': 'SoftwareSourceCode',\n                    'title': 'Utsira surroundings \u2014 reef-biomass '\n                             'experiment',\n                    'description': 'Experiment record for an executable '\n                                   'run of the Utsira reef-biomass '\n                                   'calculation over the surroundings of '\n                                   'Utsira island. Realises the '\n                                   'one-submodel ODD demonstrator '\n                                   '`utsira_reef_biomass_demonstrator` and '\n                                   'the canonical equation record '\n                                   '`reef-biomass-equation`. Inputs and '\n                                   'outputs are referenced by URI as '\n                                   'standalone per-class input records and '\n                                   '`reef-effect-output` records. The '\n                                   'executable is a self-contained Python '\n                                   'reproducibility script '\n                                   '(`scripts/utsira_reef_biomass.py`).',\n                    'applicationCategory': 'DigitalTwinApplication',\n                    'version': '0.2',\n                    'method': 'Evaluate the deterministic reef-biomass '\n                              'equation B_reef = sum_i (A_sub . D_pre,i . '\n                              'AF_i . C_t) over the Utsira surroundings '\n                              'area using linked per-class input records '\n                              'and produce reef-effect-output records.',\n                    'activity': 'https://w3id.org/indicators/marine/obs/floating-wind-reef-biomass-effect',\n                    'softwareVersion': '0.2',\n                    'programmingLanguage': 'Python',\n                    'applicationPackage': '../scripts/utsira_reef_biomass.py',\n                    'inputs': [{'profileId': 'ogc.hosted.seadots.area-of-interest',\n                                'required': True,\n                                'role': 'area-of-interest',\n                                'description': 'Polygon delimiting the '\n                                               'study area; defaults to '\n                                               'the surroundings of Utsira '\n                                               'island.'},\n                               {'profileId': 'ogc.hosted.seadots.floating-wind-infrastructure',\n                                'required': True,\n                                'role': 'submerged-infrastructure',\n                                'description': 'Floating wind '\n                                               'infrastructure layout '\n                                               'bound to A_{sub}.'},\n                               {'profileId': 'ogc.hosted.seadots.benthic-biomass-density-mareano',\n                                'required': True,\n                                'role': 'primary-benthic-biomass-density',\n                                'description': 'Primary MAREANO '\n                                               'biomass-density baseline '\n                                               'bound to D_{pre,i}.'},\n                               {'profileId': 'ogc.hosted.seadots.benthic-biomass-density-imr',\n                                'required': False,\n                                'role': 'fallback-benthic-biomass-density',\n                                'description': 'IMR fallback '\n                                               'biomass-density baseline '\n                                               'bound to D_{pre,i}.'},\n                               {'profileId': 'ogc.hosted.seadots.reef-aggregation-index',\n                                'required': True,\n                                'role': 'reef-aggregation-index',\n                                'description': 'Taxon-specific aggregation '\n                                               'factor bound to AF_i.'},\n                               {'profileId': 'ogc.hosted.seadots.colonisation-time-factor',\n                                'required': True,\n                                'role': 'colonisation-time-factor',\n                                'description': 'Colonisation time factor '\n                                               'bound to C_t.'}],\n                    'outputs': [{'profileId': 'ogc.hosted.seadots.reef-effect-output',\n                                 'required': True,\n                                 'role': 'reef-biomass-result',\n                                 'description': 'Structured '\n                                                'reef-associated biomass '\n                                                'output.'},\n                                {'profileId': 'ogc.hosted.seadots.catalog-data',\n                                 'required': False,\n                                 'role': 'output',\n                                 'description': 'Optional catalog/STAC '\n                                                'representation for the '\n                                                'run output.'}],\n                    'created': '2026-05-18',\n                    'updated': '2026-05-19',\n                    'language': {'code': 'en'},\n                    'license': 'https://creativecommons.org/licenses/by/4.0/',\n                    'contacts': [{'name': 'Utsira biomass upscaler v1',\n                                  'roles': ['author'],\n                                  'organization': 'SINTEF Ocean '\n                                                  '(SeaDOTs)'}],\n                    'themes': [{'concepts': [{'id': 'reef-effect',\n                                              'label': 'Floating-wind reef '\n                                                       'effect'},\n                                             {'id': 'computational-experiment',\n                                              'label': 'Computational '\n                                                       'experiment'}],\n                                'scheme': 'https://id3.seadots.eu/themes'}],\n                    'keywords': ['reef-effect',\n                                 'Utsira',\n                                 'surroundings',\n                                 'reef biomass',\n                                 'SeaDOTs',\n                                 'Python'],\n                    'formats': [{'mediaType': 'text/x-python'},\n                                {'mediaType': 'application/geo+json'},\n                                {'mediaType': 'application/json'}],\n                    'conformsTo': ['https://ogcincubator.github.io/geodcat-ogcapi-records/'],\n                    'experiment': {'kind': 'computational',\n                                   'purpose': 'Evaluate the reef-biomass '\n                                              'equation B_reef = sum_i '\n                                              '(A_sub . D_pre,i . AF_i . '\n                                              'C_t) for the surroundings '\n                                              'of Utsira island under the '\n                                              'Norwegian SES scenario. '\n                                              'Inputs are the six '\n                                              'per-class input records '\n                                              'cited below; outputs are '\n                                              'the two reef-effect-output '\n                                              'records cited below. The '\n                                              'PROV-O provenance record is '\n                                              'embedded in the structured '\n                                              'result output.',\n                                   'application': {'href': 'bblocks://ogc.hosted.seadots.reef-effect/scripts/utsira_reef_biomass.py',\n                                                   'type': 'text/x-python',\n                                                   'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/application',\n                                                   'title': 'Utsira '\n                                                            'reef-biomass '\n                                                            'calculator '\n                                                            '(Python '\n                                                            'script)'},\n                                   'modelledBy': {'href': 'https://w3id.org/ogc/hosted/seadots/odd-protocol/examples/utsira_reef_biomass_demonstrator',\n                                                  'rel': 'describedby',\n                                                  'title': 'ODD record for '\n                                                           'the '\n                                                           'reef-biomass '\n                                                           'demonstrator'},\n                                   'evidenceEquation': {'href': 'https://w3id.org/ogc/hosted/seadots/equation-property-relationship/examples/reef-biomass-equation',\n                                                        'rel': 'cite-as',\n                                                        'title': 'Reef-biomass '\n                                                                 'equation '\n                                                                 '\u2014 symbol '\n                                                                 'table, '\n                                                                 'bindings, '\n                                                                 'provenance'},\n                                   'parameters': [{'name': 'aoi',\n                                                   'title': 'Area of '\n                                                            'interest',\n                                                   'description': 'Polygon '\n                                                                  'delimiting '\n                                                                  'the '\n                                                                  'study '\n                                                                  'area. '\n                                                                  'Defaults '\n                                                                  'to the '\n                                                                  'surroundings '\n                                                                  'of '\n                                                                  'Utsira '\n                                                                  'island.',\n                                                   'parameterSchema': {'format': 'application/geo+json'},\n                                                   'vocabularyTerm': 'http://www.opengis.net/def/property/OGC/0/area-of-interest'},\n                                                  {'name': 'taxon_groups',\n                                                   'title': 'TaxonGroup '\n                                                            'index values',\n                                                   'description': 'Scientific '\n                                                                  'names '\n                                                                  'iterated '\n                                                                  'by '\n                                                                  'index '\n                                                                  'i.',\n                                                   'parameterSchema': {'type': 'array',\n                                                                       'items': {'type': 'string'}},\n                                                   'vocabularyTerm': 'http://rs.tdwg.org/dwc/terms/scientificName'},\n                                                  {'name': 'scenario_t0',\n                                                   'title': 'Scenario '\n                                                            'start date',\n                                                   'parameterSchema': {'type': 'string',\n                                                                       'format': 'date'}},\n                                                  {'name': 'colonisation_months',\n                                                   'title': 'Months since '\n                                                            'installation',\n                                                   'parameterSchema': {'type': 'integer',\n                                                                       'minimum': 0}}],\n                                   'inputs': [{'href': 'https://example.org/norwegian-ses/area-of-interest/utsira-surroundings',\n                                               'type': 'application/json',\n                                               'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/input',\n                                               'title': 'AOI \u2014 '\n                                                        'surroundings of '\n                                                        'Utsira island',\n                                               'equationBinding': None},\n                                              {'href': 'https://example.org/norwegian-ses/floating-wind-infrastructure/utsira-nord-60x15mw',\n                                               'type': 'application/json',\n                                               'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/input',\n                                               'title': 'Submerged '\n                                                        'infrastructure '\n                                                        'layout \u2014 Utsira '\n                                                        'Nord 60 \u00d7 15 MW',\n                                               'equationBinding': 'A_{sub}'},\n                                              {'href': 'https://example.org/norwegian-ses/benthic-biomass-density-mareano/norwegian-shelf',\n                                               'type': 'application/json',\n                                               'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/input',\n                                               'title': 'MAREANO benthic '\n                                                        'biomass density \u2014 '\n                                                        'primary baseline',\n                                               'equationBinding': 'D_{pre,i}'},\n                                              {'href': 'https://example.org/norwegian-ses/benthic-biomass-density-imr/ices-iva-fallback',\n                                               'type': 'application/json',\n                                               'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/input',\n                                               'title': 'IMR benthic '\n                                                        'biomass baseline '\n                                                        '\u2014 fallback',\n                                               'equationBinding': 'D_{pre,i}'},\n                                              {'href': 'https://example.org/norwegian-ses/reef-aggregation-index/degraer2020-bindings',\n                                               'type': 'application/json',\n                                               'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/input',\n                                               'title': 'Reef aggregation '\n                                                        'index bindings',\n                                               'equationBinding': 'AF_i'},\n                                              {'href': 'https://example.org/norwegian-ses/colonisation-time-factor/default-sigmoid',\n                                               'type': 'application/json',\n                                               'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/input',\n                                               'title': 'Colonisation time '\n                                                        'factor',\n                                               'equationBinding': 'C_t'}],\n                                   'outputs': [{'href': 'https://example.org/norwegian-ses/reef-effect-output/reef-biomass-result',\n                                                'type': 'application/json',\n                                                'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/output',\n                                                'title': 'Reef-associated '\n                                                         'biomass \u2014 '\n                                                         'structured '\n                                                         'result'},\n                                               {'href': 'https://example.org/norwegian-ses/reef-effect-output/stac-catalog',\n                                                'type': 'application/json',\n                                                'rel': 'https://w3id.org/ogc/hosted/seadots/reef-effect/output',\n                                                'title': 'STAC catalog for '\n                                                         'the run'}],\n                                   'execution': {'language': 'python',\n                                                 'languageVersion': '>=3.9',\n                                                 'dependencies': [],\n                                                 'entrypoint': 'python3 '\n                                                               '_sources/reef-effect/scripts/utsira_reef_biomass.py',\n                                                 'scheduling': 'single '\n                                                               'deterministic '\n                                                               'pass over '\n                                                               'taxon_groups '\n                                                               '(ODD '\n                                                               'processOverview.scheduling)',\n                                                 'reproducibility': {'seedPolicy': 'deterministic '\n                                                                                   '\u2014 '\n                                                                                   'equation '\n                                                                                   'is '\n                                                                                   'closed-form, '\n                                                                                   'no '\n                                                                                   'stochastic '\n                                                                                   'submodels',\n                                                                     'provenance': 'PROV-O '\n                                                                                   'record '\n                                                                                   'embedded '\n                                                                                   'in '\n                                                                                   'the '\n                                                                                   'structured '\n                                                                                   'result '\n                                                                                   'output'}},\n                                   'successCriteria': ['B_reef_total > 0 '\n                                                       'and finite',\n                                                       'Every TaxonGroup '\n                                                       'has either a '\n                                                       'MAREANO primary '\n                                                       'binding or an IMR '\n                                                       'fallback for every '\n                                                       'AOI cell; '\n                                                       'uncovered cells '\n                                                       'are flagged in '\n                                                       'PROV',\n                                                       'STAC catalog '\n                                                       'validates against '\n                                                       'the SeaDOTs EDITO '\n                                                       'output conventions',\n                                                       'PROV-O record '\n                                                       'resolves the '\n                                                       'equation record '\n                                                       'and the ODD record '\n                                                       'by URI']}},\n     'links': [{'rel': 'describedby',\n                'href': 'bblocks://ogc.hosted.seadots.reef-effect',\n                'type': 'application/schema+json',\n                'title': 'Experiment bblock'},\n               {'rel': 'alternate',\n                'href': 'bblocks://ogc.hosted.seadots.reef-effect/scripts/utsira_reef_biomass.py',\n                'type': 'text/x-python',\n                'title': 'Reproducibility script \u2014 runs the worked example '\n                         'end-to-end'},\n               {'rel': 'related',\n                'href': 'https://w3id.org/ogc/hosted/seadots/odd-protocol/examples/utsira_reef_biomass_demonstrator',\n                'type': 'application/json',\n                'title': 'ODD demonstrator that this experiment realises'},\n               {'rel': 'cite-as',\n                'href': 'https://w3id.org/ogc/hosted/seadots/equation-property-relationship/examples/reef-biomass-equation',\n                'type': 'application/ld+json',\n                'title': 'Reef-biomass equation record'}]}"
             }
           ]
         },
@@ -64,15 +67,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Error processing closure source ../osc-ontology/skos.ttl: [Errno 2] No such file or directory: '/osc-ontology/skos.ttl' - SHACL validation will run against an incomplete closure graph"
-            },
-            {
-              "isError": false,
               "message": "Error processing closure source https://raw.githubusercontent.com/ILIAD-ocean-twin/OIM/refs/heads/main/extensions/jellyfish.ttl: No plugin registered for (text/plain, <class 'rdflib.parser.Parser'>) - SHACL validation will run against an incomplete closure graph"
-            },
-            {
-              "isError": false,
-              "message": "Error processing closure source skos.ttl: [Errno 2] No such file or directory: '/github/skos.ttl' - SHACL validation will run against an incomplete closure graph"
             },
             {
               "isError": false,
@@ -80,14 +75,14 @@
             },
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/core-ontology/ontology.ttl\n - https://www.w3.org/ns/dcat2.ttl\n - http://qudt.org/2.1/schema/qudt\n - https://www.w3.org/ns/sosa/sosa.ttl\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/cf-ontology/ontology.ttl\n - https://www.w3.org/ns/prov-o\n - https://defs.opengis.net/prez-backend/object?uri=http://www.opengis.net/ont/geosparql&_mediatype=text/turtle\n - /github/workspace/_sources/ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/osc-ontology/ontology.ttl\n - https://www.w3.org/ns/dcat3.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/themes-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets-ontology/ontology.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - https://www.w3.org/ns/dcat3.ttl\n - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/core-ontology/ontology.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets-ontology/ontology.ttl\n - https://www.w3.org/ns/dcat2.ttl\n - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/cf-ontology/ontology.ttl\n - /github/workspace/_sources/ontology/ontology.ttl\n - https://www.w3.org/ns/prov-o\n - https://defs.opengis.net/prez-backend/object?uri=http://www.opengis.net/ont/geosparql&_mediatype=text/turtle\n - https://www.w3.org/ns/sosa/sosa.ttl\n - http://qudt.org/2.1/schema/qudt"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/iliad-apis-features/_sources/oim-obs/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/iliad-apis-features/_sources/oim-obs/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/iliad-apis-features/_sources/oim-obs/rules.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/iliad-apis-features/_sources/oim-obs/rules.shacl",
@@ -104,7 +99,7 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
@@ -112,7 +107,7 @@
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "geojson:GeometryShape": {
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "geojson:FeatureShape": {
@@ -120,33 +115,36 @@
                     "<https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>"
                   ]
                 },
-                "geojson:LinkShape": {
+                "geojson:GeometryShape": {
                   "nodes": []
                 },
-                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                "geojson:LinkShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:FeatureShape: <https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/execution/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/execution/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/execution/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/execution/shapes.shacl",
               "focusNodes": {
-                "<https://www.ogc.org/rules/sosa/#testFeatureOfInterest>": {
-                  "nodes": []
-                },
                 "<https://www.ogc.org/rules/sosa/#testResult>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/sosa/#testCollectionPropertyValues>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/sosa/#testFeatureOfInterest>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/sosa/#testRequiredTime>": {
@@ -154,75 +152,72 @@
                 },
                 "<https://www.ogc.org/rules/sosa/#testCollectionPropertyValuesInterval>": {
                   "nodes": []
-                },
-                "<https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/execution/shapes.shacl:\n - Shape <https://www.ogc.org/rules/sosa/#testFeatureOfInterest>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testResult>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testCollectionPropertyValues>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testRequiredTime>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testCollectionPropertyValuesInterval>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/execution/shapes.shacl:\n - Shape <https://www.ogc.org/rules/sosa/#testResult>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testCollectionPropertyValues>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testFeatureOfInterest>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testRequiredTime>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testCollectionPropertyValuesInterval>: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/observation/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/observation/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/observation/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/observation/shapes.shacl",
               "focusNodes": {
-                "<https://www.ogc.org/rules/sosa/#testObservedPropertyPresent>": {
+                "<https://www.ogc.org/rules/sosa/#testObservedPropertyConsistent>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/sosa/#testResultNotEmptyNode>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/sosa/#testObservedPropertyConsistent>": {
+                "<https://www.ogc.org/rules/sosa/#testObservedPropertyPresent>": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/observation/shapes.shacl:\n - Shape <https://www.ogc.org/rules/sosa/#testObservedPropertyPresent>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testResultNotEmptyNode>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testObservedPropertyConsistent>: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/ogcapi-sosa/_sources/properties/observation/shapes.shacl:\n - Shape <https://www.ogc.org/rules/sosa/#testObservedPropertyConsistent>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testResultNotEmptyNode>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testObservedPropertyPresent>: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl",
               "focusNodes": {
-                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
                 "geojson:FeatureCollectionShape": {
                   "nodes": []
                 },
-                "geojson:GeometryShape": {
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "geojson:FeatureShape": {
                   "nodes": []
                 },
-                "geojson:LinkShape": {
+                "geojson:GeometryShape": {
                   "nodes": []
                 },
-                "geojson:GeometryShape/sh:or/rdf:first": {
+                "geojson:LinkShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureCollectionShape: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n - Shape geojson:FeatureCollectionShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl",
@@ -239,12 +234,12 @@
               "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl",
               "focusNodes": {
-                "stac:ItemShape": {
+                "stac:CatalogShape": {
                   "nodes": []
                 },
                 "stac:CollectionShape": {
@@ -255,43 +250,135 @@
                 },
                 "stac:AssetShape": {
                   "nodes": []
+                },
+                "stac:ItemShape": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl:\n - Shape stac:ItemShape: *none*\n - Shape stac:CollectionShape: *none*\n - Shape stac:LinkShape: *none*\n - Shape stac:AssetShape: *none*\n"
+              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl:\n - Shape stac:CatalogShape: *none*\n - Shape stac:CollectionShape: *none*\n - Shape stac:LinkShape: *none*\n - Shape stac:AssetShape: *none*\n - Shape stac:ItemShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl",
               "focusNodes": {
+                "<https://www.ogc.org/rules/prov/#prop-hadPrimarySource>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasRevisionOf>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-activity>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadGeneration>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#EmptyCollection-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>": {
+                  "nodes": []
+                },
                 "<https://www.ogc.org/rules/prov/#Invalidation-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-hadActivity>": {
+                "<https://www.ogc.org/rules/prov/#Entity-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>": {
+                "<https://www.ogc.org/rules/prov/#prop-generated>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-atLocation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#End-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#Collection-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-influencer>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedEnd>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasStartedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-entity>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-hadUsage>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-agent>": {
+                "<https://www.ogc.org/rules/prov/#prop-invalidated>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>": {
+                "<https://www.ogc.org/rules/prov/#prop-alternateOf>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>": {
+                "<https://www.ogc.org/rules/prov/#Bundle-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>": {
+                "<https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasEndedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedRevision>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedStart>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-used>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#Plan-shape>": {
+                  "nodes": [
+                    "<https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>"
+                  ]
+                },
+                "<https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-specializationOf>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadRole>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>": {
@@ -300,173 +387,84 @@
                 "<https://www.ogc.org/rules/prov/#Start-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedEnd>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#EmptyCollection-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Usage-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadPrimarySource>": {
-                  "nodes": []
-                },
                 "<https://www.ogc.org/rules/prov/#prop-wasAttributedTo>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadRole>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasEndedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-used>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Generation-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Activity-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadPlan>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#End-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Bundle-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-entity>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Entity-shape>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-influencer>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasRevisionOf>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-hadGeneration>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-atLocation>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasStartedBy>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-alternateOf>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-invalidated>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedStart>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#Plan-shape>": {
-                  "nodes": [
-                    "<https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>"
-                  ]
-                },
-                "<https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-hadMember>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedRevision>": {
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-specializationOf>": {
+                "<https://www.ogc.org/rules/prov/#prop-hadPlan>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>": {
+                "<https://www.ogc.org/rules/prov/#Activity-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-activity>": {
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>": {
+                "<https://www.ogc.org/rules/prov/#prop-wasInformedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-agent>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-hadActivity>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/prov/#prop-qualifiedUsage>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-generated>": {
+                "<https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#Collection-shape>": {
+                "<https://www.ogc.org/rules/prov/#Generation-shape>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/prov/#prop-wasInformedBy>": {
+                "<https://www.ogc.org/rules/prov/#Usage-shape>": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:\n - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*\n - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: <https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*\n"
+              "message": "Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: <https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>\n - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*\n - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*\n - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl",
               "focusNodes": {
-                "cf:ObjectShape": {
+                "cf:ParameterShape": {
                   "nodes": []
                 },
-                "cf:ParameterShape": {
+                "cf:ObjectShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl:\n - Shape cf:ObjectShape: *none*\n - Shape cf:ParameterShape: *none*\n"
+              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl:\n - Shape cf:ParameterShape: *none*\n - Shape cf:ObjectShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
@@ -480,85 +478,24 @@
             },
             {
               "op": "shacl-report",
-              "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl",
-              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
-              "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
-            },
-            {
-              "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl",
-              "focusNodes": {
-                "osc:MissionsShape": {
-                  "nodes": []
-                },
-                "osc:ExperimentShape": {
-                  "nodes": []
-                },
-                "osc:StatusShape": {
-                  "nodes": []
-                },
-                "osc:RegionShape": {
-                  "nodes": []
-                },
-                "osc:WorkflowsShape": {
-                  "nodes": []
-                },
-                "osc:TypeShape": {
-                  "nodes": []
-                },
-                "osc:ProjectShape": {
-                  "nodes": []
-                },
-                "osc:VariablesShape": {
-                  "nodes": []
-                }
-              },
-              "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl:\n - Shape osc:MissionsShape: *none*\n - Shape osc:ExperimentShape: *none*\n - Shape osc:StatusShape: *none*\n - Shape osc:RegionShape: *none*\n - Shape osc:WorkflowsShape: *none*\n - Shape osc:TypeShape: *none*\n - Shape osc:ProjectShape: *none*\n - Shape osc:VariablesShape: *none*\n"
-            },
-            {
-              "op": "shacl-report",
-              "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl",
-              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
-              "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
-            },
-            {
-              "shaclFile": "https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl",
-              "focusNodes": {
-                "thns:ThemeShape": {
-                  "nodes": []
-                },
-                "thns:ConceptShape": {
-                  "nodes": []
-                },
-                "thns:SchemesUsageShape": {
-                  "nodes": []
-                }
-              },
-              "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl:\n - Shape thns:ThemeShape: *none*\n - Shape thns:ConceptShape: *none*\n - Shape thns:SchemesUsageShape: *none*\n"
-            },
-            {
-              "op": "shacl-report",
               "shaclFile": "_sources/ontology/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/ontology/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for _sources/ontology/rules.shacl: no results"
             },
             {
               "shaclFile": "_sources/ontology/rules.shacl",
               "focusNodes": {
-                ":ProvClosureShape": {
+                ":SymbolInEquationShape": {
+                  "nodes": []
+                },
+                ":EquationByteEqualityShape": {
                   "nodes": []
                 },
                 ":PrimaryEntryShape": {
                   "nodes": []
                 },
-                ":SymbolInEquationShape": {
-                  "nodes": []
-                },
-                ":EquationByteEqualityShape": {
+                ":ProvClosureShape": {
                   "nodes": []
                 },
                 ":IndexedTermShape": {
@@ -566,103 +503,211 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/ontology/rules.shacl:\n - Shape :ProvClosureShape: *none*\n - Shape :PrimaryEntryShape: *none*\n - Shape :SymbolInEquationShape: *none*\n - Shape :EquationByteEqualityShape: *none*\n - Shape :IndexedTermShape: *none*\n"
+              "message": "Focus nodes for _sources/ontology/rules.shacl:\n - Shape :SymbolInEquationShape: *none*\n - Shape :EquationByteEqualityShape: *none*\n - Shape :PrimaryEntryShape: *none*\n - Shape :ProvClosureShape: *none*\n - Shape :IndexedTermShape: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "http://qudt.org/2.1/schema/shacl/qudt",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for http://qudt.org/2.1/schema/shacl/qudt:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for http://qudt.org/2.1/schema/shacl/qudt: no results"
             },
             {
               "shaclFile": "http://qudt.org/2.1/schema/shacl/qudt",
               "focusNodes": {
-                "qudt:Datatype": {
+                "qudt:DimensionlessUnit": {
                   "nodes": []
                 },
-                "_:n7b68d820f4124a9aa955e797aa12d63db14": {
+                "qudt:AbstractQuantityKind": {
                   "nodes": []
                 },
-                "qudt:NumericTypeUnion/rdf:rest/rdf:first": {
+                "qudt:IntervalScale": {
                   "nodes": []
                 },
-                "_:n7b68d820f4124a9aa955e797aa12d63db33": {
+                "qudt:CountingUnit": {
                   "nodes": []
                 },
-                "qudt:Scale": {
+                "qudt:EnumeratedValue": {
                   "nodes": []
                 },
-                "qudt:NumericTypeUnion/rdf:rest/rdf:rest/rdf:first": {
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b8": {
                   "nodes": []
                 },
-                "qudt:Quantifiable-value/sh:node/rdf:rest/rdf:first": {
+                "qudt:Quantifiable-value/sh:node": {
                   "nodes": []
                 },
-                "qudt:Quantifiable-datatype/sh:or/rdf:rest/rdf:first": {
+                "qudt:ScalarDataItem-value/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "qudt:QuantityKindDimensionVector_CGS-LH": {
-                  "nodes": []
-                },
-                "qudt:NumericListShape": {
-                  "nodes": []
-                },
-                "qudt:SystemOfQuantityKinds": {
-                  "nodes": []
-                },
-                "qudt:DerivedUnit": {
-                  "nodes": []
-                },
-                "qudt:SystemOfUnits": {
-                  "nodes": []
-                },
-                "qudt:BaseDimensionMagnitude": {
-                  "nodes": []
-                },
-                "qudt:Organization": {
-                  "nodes": []
-                },
-                "qudt:UCUMcs": {
-                  "nodes": []
-                },
-                "qudt:QuantityKindDimensionVector_CGS-EMU": {
-                  "nodes": []
-                },
-                "qudt:NumericListShape/sh:property/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "qudt:NominalScale": {
+                "qudt:Statement": {
                   "nodes": []
                 },
                 "qudt:QuantityValue": {
                   "nodes": []
                 },
-                "qudt:QuantityKindDimensionVector_CGS-GAUSS": {
+                "qudt:NumericListShape/sh:property/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "qudt:EnumeratedQuantity": {
+                "qudt:BaseDimensionMagnitude": {
                   "nodes": []
                 },
                 "qudt:ScaleType": {
                   "nodes": []
                 },
-                "qudt:Quantifiable-datatype/sh:or/rdf:first": {
+                "qudt:PlaneAngleUnit": {
                   "nodes": []
                 },
-                "_:n7b68d820f4124a9aa955e797aa12d63db8": {
+                "qudt:ScalarDataItem-value/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b33": {
+                  "nodes": []
+                },
+                "qudt:Organization": {
+                  "nodes": []
+                },
+                "qudt:CurrencyUnit": {
+                  "nodes": []
+                },
+                "qudt:OrdinalScale": {
+                  "nodes": []
+                },
+                "qudt:QuantityType": {
+                  "nodes": []
+                },
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b14": {
+                  "nodes": []
+                },
+                "qudt:SystemOfQuantityKinds": {
+                  "nodes": []
+                },
+                "qudt:QuantityKindDimensionVector": {
+                  "nodes": []
+                },
+                "qudt:AspectClass": {
+                  "nodes": []
+                },
+                "qudt:QuantityKindDimensionVector_CGS-ESU": {
+                  "nodes": []
+                },
+                "qudt:ScalarDatatype": {
+                  "nodes": []
+                },
+                "qudt:Quantifiable-value/sh:node/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:ScalarDataItem": {
                   "nodes": []
                 },
                 "qudt:TransformType": {
                   "nodes": []
                 },
+                "qudt:LogarithmicUnit": {
+                  "nodes": []
+                },
+                "qudt:UCUMcs": {
+                  "nodes": []
+                },
+                "qudt:QuantityKindDimensionVector_CGS-LH": {
+                  "nodes": []
+                },
+                "qudt:NumericTypeUnion/rdf:rest/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:InformativeReferencePropertyShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:DataItem": {
+                  "nodes": []
+                },
+                "qudt:ConstantValue": {
+                  "nodes": []
+                },
+                "qudt:AngleUnit": {
+                  "nodes": []
+                },
+                "qudt:Concept": {
+                  "nodes": []
+                },
+                "qudt:Comment": {
+                  "nodes": []
+                },
+                "qudt:QuantityKind": {
+                  "nodes": []
+                },
+                "qudt:Rule": {
+                  "nodes": []
+                },
+                "qudt:SystemOfUnits": {
+                  "nodes": []
+                },
+                "qudt:EnumeratedQuantity": {
+                  "nodes": []
+                },
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b15": {
+                  "nodes": []
+                },
+                "qudt:QuantityKindDimensionVector_CGS-EMU": {
+                  "nodes": []
+                },
+                "qudt:InformativeReferencePropertyShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:Discipline": {
+                  "nodes": []
+                },
+                "qudt:SymmetricRelation": {
+                  "nodes": []
+                },
+                "qudt:Symbol": {
+                  "nodes": []
+                },
+                "qudt:Quantifiable-datatype/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:BinaryPrefix": {
+                  "nodes": []
+                },
+                "qudt:NumericTypeUnion/rdf:rest/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:QuantityKindDimensionVector_ISO": {
+                  "nodes": []
+                },
+                "qudt:NominalScale": {
+                  "nodes": []
+                },
+                "qudt:NIST_SP811_Comment": {
+                  "nodes": []
+                },
                 "qudt:UserQuantityKind": {
                   "nodes": []
                 },
-                "_:n7b68d820f4124a9aa955e797aa12d63db15": {
+                "qudt:QuantityKindDimensionVector_CGS": {
                   "nodes": []
                 },
-                "qudt:Unit": {
+                "qudt:QuantityKindDimensionVector_Imperial": {
+                  "nodes": []
+                },
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b16": {
+                  "nodes": []
+                },
+                "qudt:Quantifiable-datatype/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "qudt:Datatype": {
+                  "nodes": []
+                },
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b18": {
+                  "nodes": []
+                },
+                "qudt:PhysicalConstant": {
+                  "nodes": []
+                },
+                "qudt:Scale": {
+                  "nodes": []
+                },
+                "qudt:QuantityKindDimensionVector_SI": {
                   "nodes": []
                 },
                 "qudt:Verifiable": {
@@ -671,210 +716,119 @@
                 "qudt:DecimalPrefix": {
                   "nodes": []
                 },
-                "qudt:LogarithmicUnit": {
-                  "nodes": []
-                },
-                "qudt:RuleType": {
-                  "nodes": []
-                },
-                "qudt:QuantityKindDimensionVector_CGS-ESU": {
-                  "nodes": []
-                },
-                "qudt:CurrencyUnit": {
-                  "nodes": []
-                },
-                "qudt:LatexString": {
-                  "nodes": []
-                },
                 "qudt:Prefix": {
-                  "nodes": []
-                },
-                "qudt:InformativeReferencePropertyShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "qudt:RatioScale": {
-                  "nodes": []
-                },
-                "_:n7b68d820f4124a9aa955e797aa12d63db17": {
-                  "nodes": []
-                },
-                "qudt:ScalarDatatype": {
-                  "nodes": []
-                },
-                "qudt:PlaneAngleUnit": {
-                  "nodes": []
-                },
-                "qudt:AngleUnit": {
-                  "nodes": []
-                },
-                "qudt:Aspect": {
-                  "nodes": []
-                },
-                "qudt:SymmetricRelation": {
-                  "nodes": []
-                },
-                "qudt:NumericTypeUnion/rdf:first": {
-                  "nodes": []
-                },
-                "qudt:DataItem": {
-                  "nodes": []
-                },
-                "qudt:ScalarDataItem-value/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
-                "qudt:QuantityKind": {
-                  "nodes": []
-                },
-                "qudt:Citation": {
-                  "nodes": []
-                },
-                "qudt:Rule": {
-                  "nodes": []
-                },
-                "qudt:QuantityKindDimensionVector": {
-                  "nodes": []
-                },
-                "rdf:nil": {
                   "nodes": []
                 },
                 "qudt:Quantifiable": {
                   "nodes": []
                 },
-                "qudt:BinaryPrefix": {
-                  "nodes": []
-                },
-                "qudt:QuantityType": {
-                  "nodes": []
-                },
-                "qudt:AbstractQuantityKind": {
-                  "nodes": []
-                },
-                "qudt:Symbol": {
-                  "nodes": []
-                },
-                "qudt:AspectClass": {
-                  "nodes": []
-                },
-                "qudt:ConstantValue": {
-                  "nodes": []
-                },
-                "qudt:Discipline": {
-                  "nodes": []
-                },
-                "qudt:SolidAngleUnit": {
-                  "nodes": []
-                },
-                "_:n7b68d820f4124a9aa955e797aa12d63db18": {
-                  "nodes": []
-                },
-                "qudt:ScalarDataItem": {
-                  "nodes": []
-                },
-                "qudt:EnumeratedValue": {
-                  "nodes": []
-                },
-                "qudt:QuantityKindDimensionVector_SI": {
-                  "nodes": []
-                },
-                "qudt:OrdinalScale": {
-                  "nodes": []
-                },
-                "qudt:DimensionlessUnit": {
+                "rdf:nil": {
                   "nodes": []
                 },
                 "qudt:Figure": {
                   "nodes": []
                 },
-                "qudt:PhysicalConstant": {
+                "qudt:NumericListShape": {
                   "nodes": []
                 },
-                "qudt:Enumeration": {
+                "qudt:LatexString": {
                   "nodes": []
                 },
-                "qudt:QuantityKindDimensionVector_CGS": {
+                "qudt:Unit": {
                   "nodes": []
                 },
-                "qudt:ScalarDataItem-value/sh:or/rdf:first": {
+                "qudt:QuantityKindDimensionVector_CGS-GAUSS": {
                   "nodes": []
                 },
-                "qudt:Concept": {
+                "qudt:DerivedUnit": {
                   "nodes": []
                 },
-                "_:n7b68d820f4124a9aa955e797aa12d63db16": {
-                  "nodes": []
-                },
-                "qudt:IntervalScale": {
+                "qudt:Aspect": {
                   "nodes": []
                 },
                 "qudt:Quantity": {
                   "nodes": []
                 },
-                "qudt:QuantityKindDimensionVector_ISO": {
+                "qudt:NumericTypeUnion/rdf:first": {
                   "nodes": []
                 },
-                "qudt:InformativeReferencePropertyShape/sh:or/rdf:rest/rdf:first": {
+                "qudt:RuleType": {
                   "nodes": []
                 },
-                "qudt:QuantityKindDimensionVector_Imperial": {
+                "_:nce802f4d53c3425e8ed79450dc5e50c7b17": {
                   "nodes": []
                 },
-                "qudt:Quantifiable-value/sh:node": {
+                "qudt:Citation": {
                   "nodes": []
                 },
-                "qudt:Comment": {
+                "qudt:SolidAngleUnit": {
                   "nodes": []
                 },
-                "qudt:NIST_SP811_Comment": {
+                "qudt:RatioScale": {
                   "nodes": []
                 },
-                "qudt:CountingUnit": {
-                  "nodes": []
-                },
-                "qudt:Statement": {
+                "qudt:Enumeration": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for http://qudt.org/2.1/schema/shacl/qudt:\n - Shape qudt:Datatype: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db14: *none*\n - Shape qudt:NumericTypeUnion/rdf:rest/rdf:first: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db33: *none*\n - Shape qudt:Scale: *none*\n - Shape qudt:NumericTypeUnion/rdf:rest/rdf:rest/rdf:first: *none*\n - Shape qudt:Quantifiable-value/sh:node/rdf:rest/rdf:first: *none*\n - Shape qudt:Quantifiable-datatype/sh:or/rdf:rest/rdf:first: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-LH: *none*\n - Shape qudt:NumericListShape: *none*\n - Shape qudt:SystemOfQuantityKinds: *none*\n - Shape qudt:DerivedUnit: *none*\n - Shape qudt:SystemOfUnits: *none*\n - Shape qudt:BaseDimensionMagnitude: *none*\n - Shape qudt:Organization: *none*\n - Shape qudt:UCUMcs: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-EMU: *none*\n - Shape qudt:NumericListShape/sh:property/sh:or/rdf:first: *none*\n - Shape qudt:NominalScale: *none*\n - Shape qudt:QuantityValue: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-GAUSS: *none*\n - Shape qudt:EnumeratedQuantity: *none*\n - Shape qudt:ScaleType: *none*\n - Shape qudt:Quantifiable-datatype/sh:or/rdf:first: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db8: *none*\n - Shape qudt:TransformType: *none*\n - Shape qudt:UserQuantityKind: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db15: *none*\n - Shape qudt:Unit: *none*\n - Shape qudt:Verifiable: *none*\n - Shape qudt:DecimalPrefix: *none*\n - Shape qudt:LogarithmicUnit: *none*\n - Shape qudt:RuleType: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-ESU: *none*\n - Shape qudt:CurrencyUnit: *none*\n - Shape qudt:LatexString: *none*\n - Shape qudt:Prefix: *none*\n - Shape qudt:InformativeReferencePropertyShape/sh:or/rdf:first: *none*\n - Shape qudt:RatioScale: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db17: *none*\n - Shape qudt:ScalarDatatype: *none*\n - Shape qudt:PlaneAngleUnit: *none*\n - Shape qudt:AngleUnit: *none*\n - Shape qudt:Aspect: *none*\n - Shape qudt:SymmetricRelation: *none*\n - Shape qudt:NumericTypeUnion/rdf:first: *none*\n - Shape qudt:DataItem: *none*\n - Shape qudt:ScalarDataItem-value/sh:or/rdf:rest/rdf:first: *none*\n - Shape qudt:QuantityKind: *none*\n - Shape qudt:Citation: *none*\n - Shape qudt:Rule: *none*\n - Shape qudt:QuantityKindDimensionVector: *none*\n - Shape rdf:nil: *none*\n - Shape qudt:Quantifiable: *none*\n - Shape qudt:BinaryPrefix: *none*\n - Shape qudt:QuantityType: *none*\n - Shape qudt:AbstractQuantityKind: *none*\n - Shape qudt:Symbol: *none*\n - Shape qudt:AspectClass: *none*\n - Shape qudt:ConstantValue: *none*\n - Shape qudt:Discipline: *none*\n - Shape qudt:SolidAngleUnit: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db18: *none*\n - Shape qudt:ScalarDataItem: *none*\n - Shape qudt:EnumeratedValue: *none*\n - Shape qudt:QuantityKindDimensionVector_SI: *none*\n - Shape qudt:OrdinalScale: *none*\n - Shape qudt:DimensionlessUnit: *none*\n - Shape qudt:Figure: *none*\n - Shape qudt:PhysicalConstant: *none*\n - Shape qudt:Enumeration: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS: *none*\n - Shape qudt:ScalarDataItem-value/sh:or/rdf:first: *none*\n - Shape qudt:Concept: *none*\n - Shape _:n7b68d820f4124a9aa955e797aa12d63db16: *none*\n - Shape qudt:IntervalScale: *none*\n - Shape qudt:Quantity: *none*\n - Shape qudt:QuantityKindDimensionVector_ISO: *none*\n - Shape qudt:InformativeReferencePropertyShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape qudt:QuantityKindDimensionVector_Imperial: *none*\n - Shape qudt:Quantifiable-value/sh:node: *none*\n - Shape qudt:Comment: *none*\n - Shape qudt:NIST_SP811_Comment: *none*\n - Shape qudt:CountingUnit: *none*\n - Shape qudt:Statement: *none*\n"
+              "message": "Focus nodes for http://qudt.org/2.1/schema/shacl/qudt:\n - Shape qudt:DimensionlessUnit: *none*\n - Shape qudt:AbstractQuantityKind: *none*\n - Shape qudt:IntervalScale: *none*\n - Shape qudt:CountingUnit: *none*\n - Shape qudt:EnumeratedValue: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b8: *none*\n - Shape qudt:Quantifiable-value/sh:node: *none*\n - Shape qudt:ScalarDataItem-value/sh:or/rdf:first: *none*\n - Shape qudt:Statement: *none*\n - Shape qudt:QuantityValue: *none*\n - Shape qudt:NumericListShape/sh:property/sh:or/rdf:first: *none*\n - Shape qudt:BaseDimensionMagnitude: *none*\n - Shape qudt:ScaleType: *none*\n - Shape qudt:PlaneAngleUnit: *none*\n - Shape qudt:ScalarDataItem-value/sh:or/rdf:rest/rdf:first: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b33: *none*\n - Shape qudt:Organization: *none*\n - Shape qudt:CurrencyUnit: *none*\n - Shape qudt:OrdinalScale: *none*\n - Shape qudt:QuantityType: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b14: *none*\n - Shape qudt:SystemOfQuantityKinds: *none*\n - Shape qudt:QuantityKindDimensionVector: *none*\n - Shape qudt:AspectClass: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-ESU: *none*\n - Shape qudt:ScalarDatatype: *none*\n - Shape qudt:Quantifiable-value/sh:node/rdf:rest/rdf:first: *none*\n - Shape qudt:ScalarDataItem: *none*\n - Shape qudt:TransformType: *none*\n - Shape qudt:LogarithmicUnit: *none*\n - Shape qudt:UCUMcs: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-LH: *none*\n - Shape qudt:NumericTypeUnion/rdf:rest/rdf:rest/rdf:first: *none*\n - Shape qudt:InformativeReferencePropertyShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape qudt:DataItem: *none*\n - Shape qudt:ConstantValue: *none*\n - Shape qudt:AngleUnit: *none*\n - Shape qudt:Concept: *none*\n - Shape qudt:Comment: *none*\n - Shape qudt:QuantityKind: *none*\n - Shape qudt:Rule: *none*\n - Shape qudt:SystemOfUnits: *none*\n - Shape qudt:EnumeratedQuantity: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b15: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-EMU: *none*\n - Shape qudt:InformativeReferencePropertyShape/sh:or/rdf:first: *none*\n - Shape qudt:Discipline: *none*\n - Shape qudt:SymmetricRelation: *none*\n - Shape qudt:Symbol: *none*\n - Shape qudt:Quantifiable-datatype/sh:or/rdf:rest/rdf:first: *none*\n - Shape qudt:BinaryPrefix: *none*\n - Shape qudt:NumericTypeUnion/rdf:rest/rdf:first: *none*\n - Shape qudt:QuantityKindDimensionVector_ISO: *none*\n - Shape qudt:NominalScale: *none*\n - Shape qudt:NIST_SP811_Comment: *none*\n - Shape qudt:UserQuantityKind: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS: *none*\n - Shape qudt:QuantityKindDimensionVector_Imperial: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b16: *none*\n - Shape qudt:Quantifiable-datatype/sh:or/rdf:first: *none*\n - Shape qudt:Datatype: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b18: *none*\n - Shape qudt:PhysicalConstant: *none*\n - Shape qudt:Scale: *none*\n - Shape qudt:QuantityKindDimensionVector_SI: *none*\n - Shape qudt:Verifiable: *none*\n - Shape qudt:DecimalPrefix: *none*\n - Shape qudt:Prefix: *none*\n - Shape qudt:Quantifiable: *none*\n - Shape rdf:nil: *none*\n - Shape qudt:Figure: *none*\n - Shape qudt:NumericListShape: *none*\n - Shape qudt:LatexString: *none*\n - Shape qudt:Unit: *none*\n - Shape qudt:QuantityKindDimensionVector_CGS-GAUSS: *none*\n - Shape qudt:DerivedUnit: *none*\n - Shape qudt:Aspect: *none*\n - Shape qudt:Quantity: *none*\n - Shape qudt:NumericTypeUnion/rdf:first: *none*\n - Shape qudt:RuleType: *none*\n - Shape _:nce802f4d53c3425e8ed79450dc5e50c7b17: *none*\n - Shape qudt:Citation: *none*\n - Shape qudt:SolidAngleUnit: *none*\n - Shape qudt:RatioScale: *none*\n - Shape qudt:Enumeration: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/cross-domain-model/_sources/sosa/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/sosa/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/sosa/rules.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/cross-domain-model/_sources/sosa/rules.shacl",
               "focusNodes": {
-                "<https://www.ogc.org/rules/sosa/#testFeatureOfInterest>": {
-                  "nodes": []
-                },
                 "<https://www.ogc.org/rules/sosa/#testResult>": {
-                  "nodes": []
-                },
-                "<https://www.ogc.org/rules/sosa/#testObservedProperty>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/sosa/#testResultNotEmptyNode>": {
                   "nodes": []
                 },
-                "<https://www.ogc.org/rules/sosa/#testRequiredTime>": {
+                "<https://www.ogc.org/rules/sosa/#testFeatureOfInterest>": {
                   "nodes": []
                 },
                 "<https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>": {
                   "nodes": []
+                },
+                "<https://www.ogc.org/rules/sosa/#testRequiredTime>": {
+                  "nodes": []
+                },
+                "<https://www.ogc.org/rules/sosa/#testObservedProperty>": {
+                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/sosa/rules.shacl:\n - Shape <https://www.ogc.org/rules/sosa/#testFeatureOfInterest>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testResult>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testObservedProperty>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testResultNotEmptyNode>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testRequiredTime>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>: *none*\n"
+              "message": "Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/sosa/rules.shacl:\n - Shape <https://www.ogc.org/rules/sosa/#testResult>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testResultNotEmptyNode>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testFeatureOfInterest>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testSimpleResultLiteral>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testRequiredTime>: *none*\n - Shape <https://www.ogc.org/rules/sosa/#testObservedProperty>: *none*\n"
+            },
+            {
+              "op": "shacl-report",
+              "shaclFile": "https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl",
+              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
+              "isError": false,
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl: no results"
+            },
+            {
+              "shaclFile": "https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl",
+              "focusNodes": {
+                ":relatedDisjointWithBroaderTransitive": {
+                  "nodes": []
+                }
+              },
+              "isError": false,
+              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl:\n - Shape :relatedDisjointWithBroaderTransitive: *none*\n"
             },
             {
               "op": "shacl-report",
               "shaclFile": "https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl",
@@ -888,23 +842,6 @@
               },
               "isError": false,
               "message": "Focus nodes for https://ogcincubator.github.io/bblocks-skos/_sources/common/rules.shacl:\n - Shape :singlePrefLabel: <https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>/rec:themes/rec:concept,<https://example.org/norwegian-ses/reef-effect/utsira-reef-biomass-surroundings-v1>/rec:themes/rec:concept\n"
-            },
-            {
-              "op": "shacl-report",
-              "shaclFile": "https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl",
-              "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
-              "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
-            },
-            {
-              "shaclFile": "https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl",
-              "focusNodes": {
-                ":relatedDisjointWithBroaderTransitive": {
-                  "nodes": []
-                }
-              },
-              "isError": false,
-              "message": "Focus nodes for https://ogcincubator.github.io/bblocks-skos/_sources/concept/rules.shacl:\n - Shape :relatedDisjointWithBroaderTransitive: *none*\n"
             }
           ]
         }
@@ -912,9 +849,10 @@
     }
   ],
   "globalErrors": {},
+  "hasWarnings": false,
   "counts": {
     "total": 1,
-    "passed": 1,
-    "failed": 0
+    "passed": 0,
+    "failed": 1
   }
 }

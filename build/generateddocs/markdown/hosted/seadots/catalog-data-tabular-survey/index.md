@@ -241,7 +241,6 @@ Use this block when the data asset is an Excel/CSV/Parquet survey export and you
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix survey: <https://example.org/seadots/survey#> .
 @prefix table: <https://stac-extensions.github.io/table/v1.2.0/schema.json#> .
-@prefix thns: <https://w3id.org/ogc/stac/themes/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 <file:///github/workspace/saltmarsh-perceptions-norway> dcterms:date "2024-03-01T00:00:00+00:00"^^xsd:dateTime ;
@@ -249,20 +248,20 @@ Use this block when the data asset is an Excel/CSV/Parquet survey export and you
     dcterms:license "CC-BY-NC-SA-4.0" ;
     dcterms:title "Saltmarsh perceptions survey (Norway)" ;
     dcterms:type "Feature" ;
-    rdfs:seeAlso [ rdfs:label "Do citizens value climate change mitigation over biodiversity protection? Exploring citizen support for salt marsh management" ;
-            dcterms:type "text/html" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <https://www.sciencedirect.com/science/article/pii/S0964569124000942> ],
-        [ rdfs:label "SeaDOTs Catalog Data Tabular Survey" ;
+    rdfs:seeAlso [ rdfs:label "SeaDOTs Catalog Data Tabular Survey" ;
             dcterms:type "application/schema+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/profile> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data-tabular-survey> ] ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data-tabular-survey> ],
+        [ rdfs:label "Do citizens value climate change mitigation over biodiversity protection? Exploring citizen support for salt marsh management" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://www.sciencedirect.com/science/article/pii/S0964569124000942> ] ;
     survey:controlledVocabulary [ seadots:label "European Language Social Science Thesaurus" ;
-            seadots:uri "https://elsst.uk/" ;
-            thns:scheme "ELSST" ],
+            seadots:scheme "ELSST" ;
+            seadots:uri "https://elsst.uk/" ],
         [ seadots:label "CESSDA controlled vocabularies" ;
-            seadots:uri "https://www.cessda.eu/" ;
-            thns:scheme "CESSDA" ] ;
+            seadots:scheme "CESSDA" ;
+            seadots:uri "https://www.cessda.eu/" ] ;
     survey:studyDescription "Monadic survey on attitudes toward saltmarsh management in Norway." ;
     survey:studyTitle "Saltmarsh perceptions survey" ;
     survey:variableMetadata [ ddi:variableDescription "Age group of the respondent" ;
@@ -527,22 +526,22 @@ Links to the schema:
     },
     "themes": {
       "@container": "@set",
-      "@id": "thns:schemes",
+      "@id": "rec:themes",
       "@context": {
         "concepts": {
-          "@id": "thns:concepts",
+          "@id": "rec:concept",
           "@context": {
             "id": {
               "@type": "xsd:string",
-              "@id": "thns:id"
+              "@id": "rec:conceptID"
             },
             "url": {
               "@type": "@id",
-              "@id": "@id"
+              "@id": "dcat:theme"
             }
-          },
-          "@container": "@set"
-        }
+          }
+        },
+        "scheme": "rec:scheme"
       }
     },
     "formats": {
@@ -566,100 +565,19 @@ Links to the schema:
         "@vocab": "https://www.opengis.net/def/ogc-api/records/"
       }
     },
-    "stac_extensions": "stac:hasExtension",
-    "assets": {
-      "@context": {
-        "@vocab": "https://w3id.org/ogc/stac/assets/",
-        "href": "@id",
-        "type": "dct:format",
-        "roles": {
-          "@id": "stac:hasAssetroles",
-          "@type": "xsd:string",
-          "@container": "@set"
-        }
-      },
-      "@id": "stac:hasAsset",
-      "@container": "@set"
-    },
-    "stac_version": "stac:version",
-    "start_datetime": {
-      "@id": "stac:start_datetime",
-      "@type": "xsd:dateTime"
-    },
-    "end_datetime": {
-      "@id": "stac:end_datetime",
-      "@type": "xsd:dateTime"
-    },
-    "providers": "stac:hasProvider",
-    "media_type": "dct:format",
-    "extent": "dct:extent",
-    "item_assets": {
-      "@context": {
-        "type": "@type"
-      }
-    },
-    "datetime": {
-      "@id": "dct:date",
-      "@type": "xsd:dateTime"
-    },
-    "concepts": {
-      "@id": "thns:concepts",
-      "@container": "@set",
-      "@context": {
-        "id": "thns:id",
-        "title": "thns:name",
-        "description": "thns:description",
-        "url": "@id"
-      }
-    },
-    "scheme": "thns:scheme",
-    "osc:type": {
-      "@id": "osc:type",
-      "@type": "@vocab",
-      "@context": {
-        "project": "osc:project-type",
-        "product": "osc:product-type"
-      }
-    },
-    "osc:status": {
-      "@id": "osc:status",
-      "@type": "@vocab",
-      "@context": {
-        "planned": "osc:planned",
-        "ongoing": "osc:ongoing",
-        "completed": "osc:completed"
-      }
-    },
-    "osc:project": {
-      "@id": "osc:project",
-      "@type": "xsd:string"
-    },
-    "osc:region": {
-      "@id": "osc:region",
-      "@type": "xsd:string"
-    },
-    "osc:variables": {
-      "@id": "osc:variables",
-      "@type": "xsd:string",
-      "@container": "@set"
-    },
-    "osc:missions": {
-      "@id": "osc:missions",
-      "@type": "xsd:string",
-      "@container": "@set"
-    },
-    "osc:experiment": {
-      "@id": "osc:experiment",
-      "@type": "xsd:string"
-    },
-    "osc:workflows": {
-      "@id": "osc:workflows",
-      "@type": "xsd:string",
-      "@container": "@set"
-    },
     "wasInfluencedBy": {
       "@context": {
-        "name": "rdfs:label"
+        "name": "rdfs:label",
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
       },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
@@ -668,20 +586,183 @@ Links to the schema:
       "@context": {
         "influencer": {
           "@context": {
-            "name": "rdfs:label"
+            "name": "rdfs:label",
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
           },
           "@id": "prov:influencer",
           "@type": "@id"
         },
+        "entity": {
+          "@context": {
+            "name": "rdfs:label",
+            "links": {
+              "@context": {
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "rdfs:seeAlso"
+            }
+          },
+          "@id": "prov:entity",
+          "@type": "@id"
+        },
         "activity": {
           "@context": {
-            "name": "rdfs:label"
+            "name": "rdfs:label",
+            "wasAssociatedWith": {
+              "@context": {
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            },
+            "used": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:used",
+              "@type": "@id"
+            },
+            "wasStartedBy": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:wasStartedBy",
+              "@type": "@id"
+            },
+            "wasEndedBy": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:wasEndedBy",
+              "@type": "@id"
+            },
+            "invalidated": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:invalidated",
+              "@type": "@id"
+            },
+            "generated": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:generated",
+              "@type": "@id"
+            }
           },
           "@id": "prov:activity",
           "@type": "@id"
         },
         "agent": {
           "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent",
             "name": "rdfs:label"
           },
           "@id": "prov:agent",
@@ -692,62 +773,192 @@ Links to the schema:
       "@type": "@id"
     },
     "hadMember": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:hadMember",
       "@type": "@id"
     },
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@context": {
-        "name": "rdfs:label"
-      },
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "dct:title",
     "wasGeneratedBy": {
-      "@context": {
-        "name": "rdfs:label"
-      },
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
       "@context": {
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent",
         "name": "rdfs:label"
       },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
     "wasDerivedFrom": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:wasDerivedFrom",
       "@type": "@id"
     },
     "alternateOf": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:alternateOf",
       "@type": "@id"
     },
     "hadPrimarySource": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:hadPrimarySource",
       "@type": "@id"
     },
     "specializationOf": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:specializationOf",
       "@type": "@id"
     },
     "wasInvalidatedBy": {
-      "@context": {
-        "name": "rdfs:label"
-      },
       "@id": "prov:wasInvalidatedBy",
       "@type": "@id"
     },
     "wasQuotedFrom": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:wasQuotedFrom",
       "@type": "@id"
     },
     "wasRevisionOf": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:wasRevisionOf",
+      "@type": "@id"
+    },
+    "atLocation": {
+      "@id": "prov:atLocation",
       "@type": "@id"
     },
     "generatedAtTime": {
@@ -760,103 +971,15 @@ Links to the schema:
     },
     "value": "prov:value",
     "qualifiedPrimarySource": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedPrimarySource",
       "@type": "@id"
     },
     "qualifiedQuotation": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedQuotation",
       "@type": "@id"
     },
     "qualifiedRevision": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
-    "atLocation": {
-      "@id": "prov:atLocation",
       "@type": "@id"
     },
     "qualifiedGeneration": {
@@ -868,52 +991,25 @@ Links to the schema:
       "@type": "@id"
     },
     "qualifiedDerivation": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedDerivation",
       "@type": "@id"
     },
     "qualifiedAttribution": {
-      "@context": {
-        "agent": {
-          "@context": {
-            "name": "rdfs:label"
-          },
-          "@id": "prov:agent",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -1137,7 +1233,42 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "dct:title",
+    "stac_extensions": "stac:hasExtension",
+    "assets": {
+      "@context": {
+        "@vocab": "https://w3id.org/ogc/stac/assets/",
+        "href": "@id",
+        "type": "dct:format",
+        "roles": {
+          "@id": "stac:hasAssetroles",
+          "@type": "xsd:string",
+          "@container": "@set"
+        }
+      },
+      "@id": "stac:hasAsset",
+      "@container": "@set"
+    },
+    "stac_version": "stac:version",
+    "start_datetime": {
+      "@id": "stac:start_datetime",
+      "@type": "xsd:dateTime"
+    },
+    "end_datetime": {
+      "@id": "stac:end_datetime",
+      "@type": "xsd:dateTime"
+    },
+    "providers": "stac:hasProvider",
+    "media_type": "dct:format",
+    "extent": "dct:extent",
+    "item_assets": {
+      "@context": {
+        "type": "@type"
+      }
+    },
+    "datetime": {
+      "@id": "dct:date",
+      "@type": "xsd:dateTime"
+    },
     "unit": {
       "@id": "qudt:unit",
       "@context": {
@@ -1148,10 +1279,6 @@ Links to the schema:
     "cf:parameter": {
       "@id": "cf:parameter",
       "@container": "@set"
-    },
-    "schema": {
-      "@id": "dct:conformsTo",
-      "@type": "@id"
     },
     "role": "seadots:role",
     "convention": "seadots:metadataConvention",
@@ -1183,11 +1310,14 @@ Links to the schema:
     "foaf": "http://xmlns.com/foaf/0.1/",
     "thns": "https://w3id.org/ogc/stac/themes/",
     "stac": "https://w3id.org/ogc/stac/core/",
-    "osc": "https://w3id.org/ogc/stac/osc/",
     "qudt": "http://qudt.org/schema/qudt/",
     "cf": "https://stac-extensions.github.io/cf/v0.2.0/schema.json#",
     "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "table": "https://stac-extensions.github.io/table/v1.2.0/schema.json#",
     "survey": "https://example.org/seadots/survey#",
     "ddi": "https://ddialliance.org/terms#",

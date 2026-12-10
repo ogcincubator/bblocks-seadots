@@ -222,13 +222,14 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
-@prefix ns2: <https://w3id.org/ogc/stac/cf/> .
+@prefix ns1: <https://w3id.org/ogc/stac/cf/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
 @prefix ns3: <http://www.iana.org/assignments/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -245,24 +246,24 @@ This block is the shared base for catalog input records, catalog output records,
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 4.7e+00 5.91e+01 ) ( 5e+00 5.91e+01 ) ( 5e+00 5.94e+01 ) ( 4.7e+00 5.94e+01 ) ( 4.7e+00 5.91e+01 ) ) ) ] ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Example CF-style parameter declaration." ;
+    cf:parameter [ dcterms:description "Example CF-style parameter declaration." ;
             qudt:hasUnit "K" ;
-            ns2:name "sea_water_temperature" ] ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
+            ns1:name "sea_water_temperature" ] ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "data" ;
-    stac:hasAsset [ ns1:data <https://example.org/seadots/catalog-data.nc> ] ;
+    stac:hasAsset [ ns2:data <https://example.org/seadots/catalog-data.nc> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
 
 <https://example.org/seadots/catalog-data.nc> dcterms:format "application/x-netcdf" ;
     dcterms:title "Generic data asset" ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Example CF-style parameter declaration." ;
+    cf:parameter [ dcterms:description "Example CF-style parameter declaration." ;
             qudt:hasUnit "K" ;
-            ns2:name "sea_water_temperature" ] ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
+            ns1:name "sea_water_temperature" ] ;
     stac:hasAssetroles "data"^^xsd:string .
 
 
@@ -456,13 +457,14 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/cf/> .
-@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns2: <https://w3id.org/ogc/stac/cf/> .
 @prefix ns3: <http://www.iana.org/assignments/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -471,39 +473,39 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:date "2026-05-26T00:00:00+00:00"^^xsd:dateTime ;
     dcterms:description "Example area-of-interest input for a SeaDOTs execution." ;
     dcterms:title "Utsira area of interest" ;
-    rdfs:seeAlso [ rdfs:label "SeaDOTs inputs" ;
+    rdfs:seeAlso [ rdfs:label "Utsira surroundings AOI" ;
+            dcterms:type "application/geo+json" ;
+            ns3:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.area-of-interest/examples/utsira_surroundings_aoi.json> ],
+        [ rdfs:label "SeaDOTs inputs" ;
             dcterms:type "application/json" ;
             ns3:relation <http://www.iana.org/assignments/relation/collection> ;
             oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-inputs> ],
         [ dcterms:type "application/schema+json" ;
             ns3:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
-        [ rdfs:label "Utsira surroundings AOI" ;
-            dcterms:type "application/geo+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.area-of-interest/examples/utsira_surroundings_aoi.json> ] ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ] ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 4.7e+00 5.91e+01 ) ( 5e+00 5.91e+01 ) ( 5e+00 5.94e+01 ) ( 4.7e+00 5.94e+01 ) ( 4.7e+00 5.91e+01 ) ) ) ] ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
+    cf:parameter [ dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
             qudt:hasUnit "m2" ;
-            ns1:name "area" ] ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
+            ns2:name "area" ] ;
     seadots:collection "seadots-inputs" ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "input" ;
-    stac:hasAsset [ ns2:data <file:///area-of-interest/examples/utsira_surroundings_aoi.json> ] ;
+    stac:hasAsset [ ns1:data <file:///area-of-interest/examples/utsira_surroundings_aoi.json> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
 
 <file:///area-of-interest/examples/utsira_surroundings_aoi.json> dcterms:format "application/geo+json" ;
     dcterms:title "Utsira surroundings AOI" ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
+    cf:parameter [ dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
             qudt:hasUnit "m2" ;
-            ns1:name "area" ] ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
+            ns2:name "area" ] ;
     stac:hasAssetroles "data"^^xsd:string,
         "input"^^xsd:string .
 
@@ -728,6 +730,7 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
 @prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
 @prefix stac: <https://w3id.org/ogc/stac/core/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -736,28 +739,28 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:date "2026-05-26T09:03:00+00:00"^^xsd:dateTime ;
     dcterms:description "Example output product generated by a SeaDOTs execution." ;
     dcterms:title "Reef biomass result" ;
-    rdfs:seeAlso [ ns1:relation <http://www.iana.org/assignments/relation/derived_from> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ],
-        [ dcterms:type "application/schema+json" ;
+    rdfs:seeAlso [ dcterms:type "application/schema+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
+        [ ns1:relation <http://www.iana.org/assignments/relation/derived_from> ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ],
+        [ rdfs:label "Reef biomass structured result" ;
+            dcterms:type "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/item> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.reef-effect-output/examples/reef_biomass_result.json> ],
         [ rdfs:label "SeaDOTs outputs" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/collection> ;
             oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-outputs> ],
         [ ns1:relation <http://www.iana.org/assignments/relation/via> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/execution/reef-effect-run-001> ],
-        [ rdfs:label "Reef biomass structured result" ;
-            dcterms:type "application/geo+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/item> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.reef-effect-output/examples/reef_biomass_result.json> ] ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/execution/reef-effect-run-001> ] ;
     prov:wasDerivedFrom <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
             geojson:coordinates ( ( ( 4.7e+00 5.91e+01 ) ( 5e+00 5.91e+01 ) ( 5e+00 5.94e+01 ) ( 4.7e+00 5.94e+01 ) ( 4.7e+00 5.91e+01 ) ) ) ] ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Optional CF-style parameter declaration for the output quantity." ;
+    cf:parameter [ dcterms:description "Optional CF-style parameter declaration for the output quantity." ;
             qudt:hasUnit "kg" ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
             ns2:name "biomass" ] ;
     seadots:collection "seadots-outputs" ;
     seadots:itemType "record" ;
@@ -770,9 +773,9 @@ This block is the shared base for catalog input records, catalog output records,
 
 <file:///reef-effect-output/examples/reef_biomass_result.json> dcterms:format "application/geo+json" ;
     dcterms:title "Reef biomass structured result" ;
-    cf:parameter [ dcterms:conformsTo <http://vocab.nerc.ac.uk/standard_name/> ;
-            dcterms:description "Optional CF-style parameter declaration for the output quantity." ;
+    cf:parameter [ dcterms:description "Optional CF-style parameter declaration for the output quantity." ;
             qudt:hasUnit "kg" ;
+            schema: "http://vocab.nerc.ac.uk/standard_name/" ;
             ns2:name "biomass" ] ;
     stac:hasAssetroles "data"^^xsd:string,
         "result"^^xsd:string .
@@ -962,7 +965,7 @@ description: 'Generic SeaDOTs catalog data profile. It composes the EarthCODE co
 
   '
 allOf:
-- $ref: https://ogcincubator.github.io/bblocks-openscience/build/annotated/osc/geodcat-stac-earthcode/common/schema.yaml
+- $ref: https://ogcincubator.github.io/geodcat-ogcapi-records/build/annotated/geo/geodcat/geodcat-records/schema.yaml
 - $ref: https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/item-prov/schema.yaml
 - $ref: https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/cf/schema.yaml
 type: object
@@ -1153,94 +1156,89 @@ x-jsonld-extra-terms:
     x-jsonld-context:
       '@base': http://example.com/variables/
       '@vocab': https://www.opengis.net/def/ogc-api/records/
-  stac_extensions: https://w3id.org/ogc/stac/core/hasExtension
-  assets:
-    x-jsonld-context:
-      '@vocab': https://w3id.org/ogc/stac/assets/
-      href: '@id'
-      type: http://purl.org/dc/terms/format
-      roles:
-        '@id': https://w3id.org/ogc/stac/core/hasAssetroles
-        '@type': http://www.w3.org/2001/XMLSchema#string
-        '@container': '@set'
-    x-jsonld-id: https://w3id.org/ogc/stac/core/hasAsset
-    x-jsonld-container: '@set'
-  datetime:
-    x-jsonld-id: http://purl.org/dc/terms/date
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
-  start_datetime:
-    x-jsonld-id: https://w3id.org/ogc/stac/core/start_datetime
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
-  end_datetime:
-    x-jsonld-id: https://w3id.org/ogc/stac/core/end_datetime
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
-  providers: https://w3id.org/ogc/stac/core/hasProvider
-  stac_version: https://w3id.org/ogc/stac/core/version
-  media_type: http://purl.org/dc/terms/format
-  extent: http://purl.org/dc/terms/extent
-  concepts:
-    x-jsonld-id: https://w3id.org/ogc/stac/themes/concepts
-    x-jsonld-container: '@set'
-    x-jsonld-context:
-      id: https://w3id.org/ogc/stac/themes/id
-      title: https://w3id.org/ogc/stac/themes/name
-      description: https://w3id.org/ogc/stac/themes/description
-      url: '@id'
-  scheme: https://w3id.org/ogc/stac/themes/scheme
-  osc:type:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/type
-    x-jsonld-type: '@vocab'
-    x-jsonld-context:
-      project: https://w3id.org/ogc/stac/osc/project-type
-      product: https://w3id.org/ogc/stac/osc/product-type
-  osc:status:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/status
-    x-jsonld-type: '@vocab'
-    x-jsonld-context:
-      planned: https://w3id.org/ogc/stac/osc/planned
-      ongoing: https://w3id.org/ogc/stac/osc/ongoing
-      completed: https://w3id.org/ogc/stac/osc/completed
-  osc:project:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/project
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#string
-  osc:region:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/region
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#string
-  osc:variables:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/variables
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#string
-    x-jsonld-container: '@set'
-  osc:missions:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/missions
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#string
-    x-jsonld-container: '@set'
-  osc:experiment:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/experiment
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#string
-  osc:workflows:
-    x-jsonld-id: https://w3id.org/ogc/stac/osc/workflows
-    x-jsonld-type: http://www.w3.org/2001/XMLSchema#string
-    x-jsonld-container: '@set'
   rights: http://www.w3.org/ns/dcat#rights
   wasInfluencedBy:
+    x-jsonld-context:
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasInfluencedBy
     x-jsonld-type: '@id'
   qualifiedInfluence:
+    x-jsonld-context:
+      influencer:
+        '@context':
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#influencer
+        '@type': '@id'
+      activity:
+        '@context':
+          wasAssociatedWith:
+            '@context':
+              rel:
+                '@context':
+                  '@base': http://www.iana.org/assignments/relation/
+                '@id': http://www.iana.org/assignments/relation
+                '@type': '@id'
+              type: http://purl.org/dc/terms/type
+              hreflang: http://purl.org/dc/terms/language
+              title: http://www.w3.org/2000/01/rdf-schema#label
+              length: http://purl.org/dc/terms/extent
+            '@id': http://www.w3.org/ns/prov#wasAssociatedWith
+            '@type': '@id'
+        '@id': http://www.w3.org/ns/prov#activity
+        '@type': '@id'
+      agent:
+        '@context':
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#agent
+        '@type': '@id'
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedInfluence
     x-jsonld-type: '@id'
   hadMember:
     x-jsonld-id: http://www.w3.org/ns/prov#hadMember
     x-jsonld-type: '@id'
   provType: '@type'
-  featureType: '@type'
-  entityType: '@type'
-  has_provenance:
-    x-jsonld-id: http://purl.org/dc/terms/provenance
+  entityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
     x-jsonld-type: '@id'
+  name: https://w3id.org/ogc/stac/cf/name
   wasGeneratedBy:
     x-jsonld-id: http://www.w3.org/ns/prov#wasGeneratedBy
     x-jsonld-type: '@id'
   wasAttributedTo:
+    x-jsonld-context:
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasAttributedTo
     x-jsonld-type: '@id'
   wasDerivedFrom:
@@ -1264,6 +1262,9 @@ x-jsonld-extra-terms:
   wasRevisionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#wasRevisionOf
     x-jsonld-type: '@id'
+  atLocation:
+    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
+    x-jsonld-type: '@id'
   generatedAtTime:
     x-jsonld-id: http://www.w3.org/ns/prov#generatedAtTime
     x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
@@ -1280,9 +1281,6 @@ x-jsonld-extra-terms:
   qualifiedRevision:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedRevision
     x-jsonld-type: '@id'
-  atLocation:
-    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
-    x-jsonld-type: '@id'
   qualifiedGeneration:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedGeneration
     x-jsonld-type: '@id'
@@ -1295,8 +1293,15 @@ x-jsonld-extra-terms:
   qualifiedAttribution:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedAttribution
     x-jsonld-type: '@id'
-  activityType: '@type'
-  agentType: '@type'
+  activityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  agentType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  influenceType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
   Activity: http://www.w3.org/ns/prov#Activity
   ActivityInfluence: http://www.w3.org/ns/prov#ActivityInfluence
   Agent: http://www.w3.org/ns/prov#Agent
@@ -1477,7 +1482,31 @@ x-jsonld-extra-terms:
   mentionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#mentionOf
     x-jsonld-type: '@id'
-  name: https://w3id.org/ogc/stac/cf/name
+  stac_extensions: https://w3id.org/ogc/stac/core/hasExtension
+  assets:
+    x-jsonld-context:
+      '@vocab': https://w3id.org/ogc/stac/assets/
+      href: '@id'
+      type: http://purl.org/dc/terms/format
+      roles:
+        '@id': https://w3id.org/ogc/stac/core/hasAssetroles
+        '@type': http://www.w3.org/2001/XMLSchema#string
+        '@container': '@set'
+    x-jsonld-id: https://w3id.org/ogc/stac/core/hasAsset
+    x-jsonld-container: '@set'
+  datetime:
+    x-jsonld-id: http://purl.org/dc/terms/date
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  start_datetime:
+    x-jsonld-id: https://w3id.org/ogc/stac/core/start_datetime
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  end_datetime:
+    x-jsonld-id: https://w3id.org/ogc/stac/core/end_datetime
+    x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
+  providers: https://w3id.org/ogc/stac/core/hasProvider
+  stac_version: https://w3id.org/ogc/stac/core/version
+  media_type: http://purl.org/dc/terms/format
+  extent: http://purl.org/dc/terms/extent
   unit:
     x-jsonld-id: http://qudt.org/schema/qudt/hasUnit
     x-jsonld-context:
@@ -1485,9 +1514,6 @@ x-jsonld-extra-terms:
   cf:parameter:
     x-jsonld-id: https://stac-extensions.github.io/cf/v0.2.0/schema.json#parameter
     x-jsonld-container: '@set'
-  schema:
-    x-jsonld-id: http://purl.org/dc/terms/conformsTo
-    x-jsonld-type: '@id'
 x-jsonld-vocab: https://w3id.org/ogc/hosted/seadots/catalog/
 x-jsonld-prefixes:
   geojson: https://purl.org/geojson/vocab#
@@ -1498,10 +1524,9 @@ x-jsonld-prefixes:
   dcat: http://www.w3.org/ns/dcat#
   skos: http://www.w3.org/2004/02/skos/core#
   thns: https://w3id.org/ogc/stac/themes/
-  stac: https://w3id.org/ogc/stac/core/
-  osc: https://w3id.org/ogc/stac/osc/
   oa: http://www.w3.org/ns/oa#
   prov: http://www.w3.org/ns/prov#
+  stac: https://w3id.org/ogc/stac/core/
   qudt: http://qudt.org/schema/qudt/
   cf: https://stac-extensions.github.io/cf/v0.2.0/schema.json#
   seadots: https://w3id.org/ogc/hosted/seadots/catalog/
@@ -1512,11 +1537,15 @@ x-jsonld-prefixes:
   dctype: http://purl.org/dc/dcmitype/
   vcard: http://www.w3.org/2006/vcard/ns#
   foaf: http://xmlns.com/foaf/0.1/
+  schema: https://schema.org/
+  wfprov: http://purl.org/wf4ever/wfprov#
+  wfdesc: http://purl.org/wf4ever/wfdesc#
+  wf4ever: http://purl.org/wf4ever/wf4ever#
 x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.catalog-data
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-05'
+  dateOfLastChange: '2026-11-30'
 
 ```
 
@@ -1656,22 +1685,22 @@ Links to the schema:
     },
     "themes": {
       "@container": "@set",
-      "@id": "thns:schemes",
+      "@id": "rec:themes",
       "@context": {
         "concepts": {
-          "@id": "thns:concepts",
+          "@id": "rec:concept",
           "@context": {
             "id": {
               "@type": "xsd:string",
-              "@id": "thns:id"
+              "@id": "rec:conceptID"
             },
             "url": {
               "@type": "@id",
-              "@id": "@id"
+              "@id": "dcat:theme"
             }
-          },
-          "@container": "@set"
-        }
+          }
+        },
+        "scheme": "rec:scheme"
       }
     },
     "formats": {
@@ -1695,95 +1724,20 @@ Links to the schema:
         "@vocab": "https://www.opengis.net/def/ogc-api/records/"
       }
     },
-    "stac_extensions": "stac:hasExtension",
-    "assets": {
-      "@context": {
-        "@vocab": "https://w3id.org/ogc/stac/assets/",
-        "href": "@id",
-        "type": "dct:format",
-        "roles": {
-          "@id": "stac:hasAssetroles",
-          "@type": "xsd:string",
-          "@container": "@set"
-        }
-      },
-      "@id": "stac:hasAsset",
-      "@container": "@set"
-    },
-    "stac_version": "stac:version",
-    "start_datetime": {
-      "@id": "stac:start_datetime",
-      "@type": "xsd:dateTime"
-    },
-    "end_datetime": {
-      "@id": "stac:end_datetime",
-      "@type": "xsd:dateTime"
-    },
-    "providers": "stac:hasProvider",
-    "media_type": "dct:format",
-    "extent": "dct:extent",
-    "datetime": {
-      "@id": "dct:date",
-      "@type": "xsd:dateTime"
-    },
-    "concepts": {
-      "@id": "thns:concepts",
-      "@container": "@set",
-      "@context": {
-        "id": "thns:id",
-        "title": "thns:name",
-        "description": "thns:description",
-        "url": "@id"
-      }
-    },
-    "scheme": "thns:scheme",
-    "osc:type": {
-      "@id": "osc:type",
-      "@type": "@vocab",
-      "@context": {
-        "project": "osc:project-type",
-        "product": "osc:product-type"
-      }
-    },
-    "osc:status": {
-      "@id": "osc:status",
-      "@type": "@vocab",
-      "@context": {
-        "planned": "osc:planned",
-        "ongoing": "osc:ongoing",
-        "completed": "osc:completed"
-      }
-    },
-    "osc:project": {
-      "@id": "osc:project",
-      "@type": "xsd:string"
-    },
-    "osc:region": {
-      "@id": "osc:region",
-      "@type": "xsd:string"
-    },
-    "osc:variables": {
-      "@id": "osc:variables",
-      "@type": "xsd:string",
-      "@container": "@set"
-    },
-    "osc:missions": {
-      "@id": "osc:missions",
-      "@type": "xsd:string",
-      "@container": "@set"
-    },
-    "osc:experiment": {
-      "@id": "osc:experiment",
-      "@type": "xsd:string"
-    },
-    "osc:workflows": {
-      "@id": "osc:workflows",
-      "@type": "xsd:string",
-      "@container": "@set"
-    },
     "wasInfluencedBy": {
       "@context": {
-        "name": "rdfs:label"
+        "name": "rdfs:label",
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
       },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
@@ -1792,20 +1746,192 @@ Links to the schema:
       "@context": {
         "influencer": {
           "@context": {
-            "name": "rdfs:label"
+            "name": "rdfs:label",
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
           },
           "@id": "prov:influencer",
           "@type": "@id"
         },
+        "entity": {
+          "@context": {
+            "name": "rdfs:label",
+            "links": {
+              "@context": {
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "rdfs:seeAlso"
+            }
+          },
+          "@id": "prov:entity",
+          "@type": "@id"
+        },
         "activity": {
           "@context": {
-            "name": "rdfs:label"
+            "name": "rdfs:label",
+            "wasAssociatedWith": {
+              "@context": {
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            },
+            "used": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "type": "dct:type",
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:used",
+              "@type": "@id"
+            },
+            "wasStartedBy": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "type": "dct:type",
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:wasStartedBy",
+              "@type": "@id"
+            },
+            "wasEndedBy": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "type": "dct:type",
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:wasEndedBy",
+              "@type": "@id"
+            },
+            "invalidated": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "type": "dct:type",
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:invalidated",
+              "@type": "@id"
+            },
+            "generated": {
+              "@context": {
+                "links": {
+                  "@context": {
+                    "rel": {
+                      "@context": {
+                        "@base": "http://www.iana.org/assignments/relation/"
+                      },
+                      "@id": "http://www.iana.org/assignments/relation",
+                      "@type": "@id"
+                    },
+                    "type": "dct:type",
+                    "hreflang": "dct:language",
+                    "title": "rdfs:label",
+                    "length": "dct:extent"
+                  },
+                  "@id": "rdfs:seeAlso"
+                }
+              },
+              "@id": "prov:generated",
+              "@type": "@id"
+            }
           },
           "@id": "prov:activity",
           "@type": "@id"
         },
         "agent": {
           "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent",
             "name": "rdfs:label"
           },
           "@id": "prov:agent",
@@ -1816,62 +1942,200 @@ Links to the schema:
       "@type": "@id"
     },
     "hadMember": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:hadMember",
       "@type": "@id"
     },
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@context": {
-        "name": "rdfs:label"
-      },
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "https://w3id.org/ogc/stac/cf/name",
     "wasGeneratedBy": {
-      "@context": {
-        "name": "rdfs:label"
-      },
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
       "@context": {
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent",
         "name": "rdfs:label"
       },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
     "wasDerivedFrom": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:wasDerivedFrom",
       "@type": "@id"
     },
     "alternateOf": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:alternateOf",
       "@type": "@id"
     },
     "hadPrimarySource": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:hadPrimarySource",
       "@type": "@id"
     },
     "specializationOf": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:specializationOf",
       "@type": "@id"
     },
     "wasInvalidatedBy": {
-      "@context": {
-        "name": "rdfs:label"
-      },
       "@id": "prov:wasInvalidatedBy",
       "@type": "@id"
     },
     "wasQuotedFrom": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:wasQuotedFrom",
       "@type": "@id"
     },
     "wasRevisionOf": {
+      "@context": {
+        "name": "rdfs:label",
+        "links": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "rdfs:seeAlso"
+        }
+      },
       "@id": "prov:wasRevisionOf",
+      "@type": "@id"
+    },
+    "atLocation": {
+      "@id": "prov:atLocation",
       "@type": "@id"
     },
     "generatedAtTime": {
@@ -1884,103 +2148,15 @@ Links to the schema:
     },
     "value": "prov:value",
     "qualifiedPrimarySource": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedPrimarySource",
       "@type": "@id"
     },
     "qualifiedQuotation": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedQuotation",
       "@type": "@id"
     },
     "qualifiedRevision": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedRevision",
-      "@type": "@id"
-    },
-    "atLocation": {
-      "@id": "prov:atLocation",
       "@type": "@id"
     },
     "qualifiedGeneration": {
@@ -1992,52 +2168,25 @@ Links to the schema:
       "@type": "@id"
     },
     "qualifiedDerivation": {
-      "@context": {
-        "hadActivity": {
-          "@context": {
-            "wasAssociatedWith": {
-              "@context": {
-                "name": "rdfs:label"
-              },
-              "@id": "prov:wasAssociatedWith",
-              "@type": "@id"
-            },
-            "qualifiedAssociation": {
-              "@context": {
-                "agent": {
-                  "@context": {
-                    "name": "rdfs:label"
-                  },
-                  "@id": "prov:agent",
-                  "@type": "@id"
-                }
-              },
-              "@id": "prov:qualifiedAssociation",
-              "@type": "@id"
-            }
-          },
-          "@id": "prov:hadActivity",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedDerivation",
       "@type": "@id"
     },
     "qualifiedAttribution": {
-      "@context": {
-        "agent": {
-          "@context": {
-            "name": "rdfs:label"
-          },
-          "@id": "prov:agent",
-          "@type": "@id"
-        }
-      },
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -2261,7 +2410,37 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "https://w3id.org/ogc/stac/cf/name",
+    "stac_extensions": "stac:hasExtension",
+    "assets": {
+      "@context": {
+        "@vocab": "https://w3id.org/ogc/stac/assets/",
+        "href": "@id",
+        "type": "dct:format",
+        "roles": {
+          "@id": "stac:hasAssetroles",
+          "@type": "xsd:string",
+          "@container": "@set"
+        }
+      },
+      "@id": "stac:hasAsset",
+      "@container": "@set"
+    },
+    "stac_version": "stac:version",
+    "start_datetime": {
+      "@id": "stac:start_datetime",
+      "@type": "xsd:dateTime"
+    },
+    "end_datetime": {
+      "@id": "stac:end_datetime",
+      "@type": "xsd:dateTime"
+    },
+    "providers": "stac:hasProvider",
+    "media_type": "dct:format",
+    "extent": "dct:extent",
+    "datetime": {
+      "@id": "dct:date",
+      "@type": "xsd:dateTime"
+    },
     "unit": {
       "@id": "qudt:hasUnit",
       "@context": {
@@ -2272,10 +2451,6 @@ Links to the schema:
     "cf:parameter": {
       "@id": "cf:parameter",
       "@container": "@set"
-    },
-    "schema": {
-      "@id": "dct:conformsTo",
-      "@type": "@id"
     },
     "href": {
       "@type": "@id",
@@ -2298,11 +2473,14 @@ Links to the schema:
     "foaf": "http://xmlns.com/foaf/0.1/",
     "thns": "https://w3id.org/ogc/stac/themes/",
     "stac": "https://w3id.org/ogc/stac/core/",
-    "osc": "https://w3id.org/ogc/stac/osc/",
     "qudt": "http://qudt.org/schema/qudt/",
     "cf": "https://stac-extensions.github.io/cf/v0.2.0/schema.json#",
     "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "role": "seadots:role",
     "convention": "seadots:metadataConvention",
     "derivedFrom": {

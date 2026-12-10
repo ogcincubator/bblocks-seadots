@@ -1,5 +1,5 @@
 Validation report for ogc.hosted.seadots.catalog-data - SeaDOTs Catalog Data
-Generated 2026-11-05T05:25:08.134137+00:00
+Generated 2026-11-30T14:29:41.518242+00:00
 === Files ===
 Using examples/output-stac-item.json from examples
 JSON-LD context is present - uplifting
@@ -10,172 +10,285 @@ Output Turtle example_3_1.ttl created
 === JSON Schema ===
 
 ** Validation error **
-ValidationError: 'cf:parameter' does not match any of the regexes: '^(?!cf:)'
+ValidationError: 'provType' is a required property
 
-Failed validating 'additionalProperties' in schema[0]['properties']['properties']['allOf'][0]:
-    {'additionalProperties': False,
-     'patternProperties': {'^(?!cf:)': {}},
-     'properties': {'cf:cell_methods': {'$ref': '#/definitions/cf:cell_methods'},
-                    'cf:standard_name': {'$ref': '#/definitions/cf:standard_name'},
-                    'description': {'$ref': '#/definitions/description'},
-                    'unit': {'$ref': '#/definitions/unit'}},
-     'type': 'object'}
+Failed validating 'required' in schema[0]:
+    {'$anchor': 'Entity',
+     'type': 'object',
+     'properties': {'id': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref',
+                           'x-jsonld-id': '@id'},
+                    'provType': {'const': 'Entity', 'x-jsonld-id': '@type'},
+                    'entityType': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreObjectref',
+                                   'x-jsonld-id': 'http://www.w3.org/ns/prov#type',
+                                   'x-jsonld-type': '@id'},
+                    'name': {'type': 'string',
+                             'x-jsonld-id': 'http://www.w3.org/2000/01/rdf-schema#label'},
+                    'hadMember': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                  'x-jsonld-id': 'http://www.w3.org/ns/prov#hadMember',
+                                  'x-jsonld-type': '@id'},
+                    'wasGeneratedBy': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreActivitiesOrRefIds',
+                                       'x-jsonld-id': 'http://www.w3.org/ns/prov#wasGeneratedBy',
+                                       'x-jsonld-type': '@id'},
+                    'wasAttributedTo': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreAgentsOrRefIds',
+                                        'x-jsonld-id': 'http://www.w3.org/ns/prov#wasAttributedTo',
+                                        'x-jsonld-type': '@id'},
+                    'wasDerivedFrom': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                       'x-jsonld-id': 'http://www.w3.org/ns/prov#wasDerivedFrom',
+                                       'x-jsonld-type': '@id'},
+                    'alternateOf': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                    'x-jsonld-id': 'http://www.w3.org/ns/prov#alternateOf',
+                                    'x-jsonld-type': '@id'},
+                    'hadPrimarySource': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                         'x-jsonld-id': 'http://www.w3.org/ns/prov#hadPrimarySource',
+                                         'x-jsonld-type': '@id'},
+                    'specializationOf': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                         'x-jsonld-id': 'http://www.w3.org/ns/prov#specializationOf',
+                                         'x-jsonld-type': '@id'},
+                    'wasInvalidatedBy': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreActivitiesOrRefIds',
+                                         'x-jsonld-id': 'http://www.w3.org/ns/prov#wasInvalidatedBy',
+                                         'x-jsonld-type': '@id'},
+                    'wasQuotedFrom': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#wasQuotedFrom',
+                                      'x-jsonld-type': '@id'},
+                    'wasRevisionOf': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#oneOrMoreEntitiesOrRefIds',
+                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#wasRevisionOf',
+                                      'x-jsonld-type': '@id'},
+                    'atLocation': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref',
+                                   'x-jsonld-id': 'http://www.w3.org/ns/prov#atLocation',
+                                   'x-jsonld-type': '@id'},
+                    'links': {'type': 'array',
+                              'items': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#externalLink'},
+                              'x-jsonld-id': 'http://www.w3.org/2000/01/rdf-schema#seeAlso'},
+                    'generatedAtTime': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#dateTime',
+                                        'x-jsonld-id': 'http://www.w3.org/ns/prov#generatedAtTime',
+                                        'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#dateTime'},
+                    'invalidatedAtTime': {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#dateTime',
+                                          'x-jsonld-id': 'http://www.w3.org/ns/prov#invalidatedAtTime',
+                                          'x-jsonld-type': 'http://www.w3.org/2001/XMLSchema#dateTime'},
+                    'value': {'x-jsonld-id': 'http://www.w3.org/ns/prov#value'},
+                    'qualifiedPrimarySource': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                         {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#PrimarySource'},
+                                                         {'type': 'array',
+                                                          'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                              {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#PrimarySource'}]}}],
+                                               'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedPrimarySource',
+                                               'x-jsonld-type': '@id'},
+                    'qualifiedQuotation': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                     {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Quotation'},
+                                                     {'type': 'array',
+                                                      'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                          {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Quotation'}]}}],
+                                           'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedQuotation',
+                                           'x-jsonld-type': '@id'},
+                    'qualifiedRevision': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                    {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Revision'},
+                                                    {'type': 'array',
+                                                     'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                         {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Revision'}]}}],
+                                          'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedRevision',
+                                          'x-jsonld-type': '@id'},
+                    'qualifiedGeneration': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                      {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Generation'},
+                                                      {'type': 'array',
+                                                       'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                           {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Generation'}]}}],
+                                            'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedGeneration',
+                                            'x-jsonld-type': '@id'},
+                    'qualifiedInvalidation': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                        {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Invalidation'},
+                                                        {'type': 'array',
+                                                         'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                             {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Invalidation'}]}}],
+                                              'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedInvalidation',
+                                              'x-jsonld-type': '@id'},
+                    'qualifiedDerivation': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                      {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Derivation'},
+                                                      {'type': 'array',
+                                                       'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                           {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Derivation'}]}}],
+                                            'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedDerivation',
+                                            'x-jsonld-type': '@id'},
+                    'qualifiedAttribution': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                       {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Attribution'},
+                                                       {'type': 'array',
+                                                        'items': {'oneOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#objectref'},
+                                                                            {'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov-activity/schema.yaml#Attribution'}]}}],
+                                             'x-jsonld-id': 'http://www.w3.org/ns/prov#qualifiedAttribution',
+                                             'x-jsonld-type': '@id'}},
+     'required': ['id', 'provType'],
+     'allOf': [{'$ref': 'https://ogcincubator.github.io/bblock-prov-schema/build/annotated/ogc-utils/prov/schema.yaml#influenced'},
+               {'if': {'properties': {'entityType': {'anyOf': [{'const': 'Collection'},
+                                                               {'type': 'array',
+                                                                'contains': {'const': 'Collection'}}]}},
+                       'required': ['entityType']},
+                'then': {'required': ['hadMember'],
+                         'properties': {'hadMember': {'type': 'array',
+                                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#hadMember',
+                                                      'x-jsonld-type': '@id'}}}},
+               {'if': {'properties': {'entityType': {'anyOf': [{'const': 'EmptyCollection'},
+                                                               {'type': 'array',
+                                                                'contains': {'const': 'EmptyCollection'}}]}},
+                       'required': ['entityType']},
+                'then': {'required': ['hadMember'],
+                         'properties': {'hadMember': {'type': 'array',
+                                                      'maxItems': 0,
+                                                      'x-jsonld-id': 'http://www.w3.org/ns/prov#hadMember',
+                                                      'x-jsonld-type': '@id'}}}}]}
 
-On instance['properties']:
-    {'cf:parameter': [{'description': 'Optional CF-style parameter '
-                                      'declaration for the output '
-                                      'quantity.',
-                       'name': 'biomass',
-                       'schema': 'http://vocab.nerc.ac.uk/standard_name/',
-                       'unit': 'kg'}],
-     'convention': 'CF-1.10',
-     'datetime': '2026-05-26T09:03:00Z',
-     'derivedFrom': ['https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira'],
-     'description': 'Example output product generated by a SeaDOTs '
-                    'execution.',
-     'role': 'output',
-     'title': 'Reef biomass result'}
+On instance:
+    {'id': 'reef-biomass-result',
+     'type': 'Feature',
+     'itemType': 'record',
+     'stac_version': '1.0.0',
+     'stac_extensions': ['https://stac-extensions.github.io/cf/v0.2.0/schema.json',
+                         'https://stac-extensions.github.io/prov/v1.0.0/schema.json'],
+     'collection': 'seadots-outputs',
+     'geometry': {'type': 'Polygon',
+                  'coordinates': [[[4.7, 59.1],
+                                   [5.0, 59.1],
+                                   [5.0, 59.4],
+                                   [4.7, 59.4],
+                                   [4.7, 59.1]]]},
+     'bbox': [4.7, 59.1, 5.0, 59.4],
+     'properties': {'title': 'Reef biomass result',
+                    'description': 'Example output product generated by a '
+                                   'SeaDOTs execution.',
+                    'datetime': '2026-05-26T09:03:00Z',
+                    'role': 'output',
+                    'convention': 'CF-1.10',
+                    'cf:parameter': [{'name': 'biomass',
+                                      'schema': 'http://vocab.nerc.ac.uk/standard_name/',
+                                      'unit': 'kg',
+                                      'description': 'Optional CF-style '
+                                                     'parameter '
+                                                     'declaration for the '
+                                                     'output quantity.'}],
+                    'derivedFrom': ['https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira']},
+     'assets': {'data': {'href': '../../reef-effect-output/examples/reef_biomass_result.json',
+                         'type': 'application/geo+json',
+                         'title': 'Reef biomass structured result',
+                         'cf:parameter': [{'name': 'biomass',
+                                           'schema': 'http://vocab.nerc.ac.uk/standard_name/',
+                                           'unit': 'kg',
+                                           'description': 'Optional '
+                                                          'CF-style '
+                                                          'parameter '
+                                                          'declaration for '
+                                                          'the output '
+                                                          'quantity.'}],
+                         'roles': ['data', 'result']}},
+     'links': [{'rel': 'collection',
+                'href': 'https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-outputs',
+                'type': 'application/json',
+                'title': 'SeaDOTs outputs'},
+               {'rel': 'describedby',
+                'href': 'bblocks://ogc.hosted.seadots.catalog-data',
+                'type': 'application/schema+json'},
+               {'rel': 'item',
+                'href': 'bblocks://ogc.hosted.seadots.reef-effect-output/examples/reef_biomass_result.json',
+                'type': 'application/geo+json',
+                'title': 'Reef biomass structured result'},
+               {'rel': 'derived_from',
+                'href': 'https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira'},
+               {'rel': 'via',
+                'href': 'https://w3id.org/ogc/hosted/seadots/catalog/execution/reef-effect-run-001'}]}
 === End JSON Schema ===
 
 === SHACL ===
-Error processing closure source ../osc-ontology/skos.ttl: [Errno 2] No such file or directory: '/osc-ontology/skos.ttl' - SHACL validation will run against an incomplete closure graph
-Error processing closure source skos.ttl: [Errno 2] No such file or directory: '/github/skos.ttl' - SHACL validation will run against an incomplete closure graph
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/core-ontology/ontology.ttl
- - https://www.w3.org/ns/dcat2.ttl
+ - https://www.w3.org/ns/dcat3.ttl
  - https://ogcincubator.github.io/bblocks-ogcapi-records/build/annotated/api/records/records-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/core-ontology/ontology.ttl
+ - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets-ontology/ontology.ttl
+ - https://www.w3.org/ns/dcat2.ttl
  - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/cf-ontology/ontology.ttl
  - https://www.w3.org/ns/prov-o
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/osc-ontology/ontology.ttl
- - https://www.w3.org/ns/dcat3.ttl
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/extensions/themes-ontology/ontology.ttl
- - https://ogcincubator.github.io/bblocks-stac/build/annotated/contrib/stac/components/assets-ontology/ontology.ttl
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/components/assets-ontology/shapes.shacl:
  - Shape assets:RolesShape: *none*
 
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/core-ontology/shapes.shacl:
- - Shape stac:ItemShape: *none*
+ - Shape stac:CatalogShape: *none*
  - Shape stac:CollectionShape: *none*
  - Shape stac:LinkShape: *none*
  - Shape stac:AssetShape: *none*
+ - Shape stac:ItemShape: *none*
 
-Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/cross-domain-model/_sources/prov/shapes.shacl:
- - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInfluence>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Invalidation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-actedOnBehalfOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-wasDerivedFrom>: *none*
  - Shape <https://www.ogc.org/rules/prov/#Start-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAssociation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedEnd>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasGeneratedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#EmptyCollection-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPrimarySource>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-wasAttributedTo>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadRole>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasEndedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedPrimarySource>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-used>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#InstantaneousEvent-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDelegation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
- - Shape <https://www.ogc.org/rules/prov/#End-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Bundle-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-entity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Entity-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-influencer>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasRevisionOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-hadGeneration>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-atLocation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasStartedBy>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-alternateOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-invalidated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedStart>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Plan-shape>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasAssociatedWith>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-hadMember>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedRevision>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-specializationOf>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-wasQuotedFrom>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-activity>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedQuotation>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
- - Shape <https://www.ogc.org/rules/prov/#prop-generated>: *none*
- - Shape <https://www.ogc.org/rules/prov/#Collection-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedCommunication>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadPlan>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Activity-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedInvalidation>: *none*
  - Shape <https://www.ogc.org/rules/prov/#prop-wasInformedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInfluencedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedAttribution>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-agent>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-hadActivity>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedDerivation>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-qualifiedUsage>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#prop-wasInvalidatedBy>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Generation-shape>: *none*
+ - Shape <https://www.ogc.org/rules/prov/#Usage-shape>: *none*
 
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/cf-ontology/shapes.shacl:
- - Shape cf:ObjectShape: *none*
  - Shape cf:ParameterShape: *none*
+ - Shape cf:ObjectShape: *none*
 
-Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results
 Focus nodes for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:
  - Shape rec:testAllVarsInTemplate: *none*
 
-Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
+Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results
 Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:
- - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
- - Shape geojson:GeometryShape: *none*
- - Shape geojson:FeatureShape: <file:///github/workspace/reef-biomass-result>
- - Shape geojson:LinkShape: *none*
  - Shape geojson:GeometryShape/sh:or/rdf:first: *none*
-
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
-Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/osc-ontology/shapes.shacl:
- - Shape osc:MissionsShape: *none*
- - Shape osc:ExperimentShape: *none*
- - Shape osc:StatusShape: *none*
- - Shape osc:RegionShape: *none*
- - Shape osc:WorkflowsShape: *none*
- - Shape osc:TypeShape: *none*
- - Shape osc:ProjectShape: *none*
- - Shape osc:VariablesShape: *none*
-
-Validation result for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl:
-  Validation Report
-  Conforms: True
-  
-Focus nodes for https://ogcincubator.github.io/bblocks-stac/_sources/extensions/themes-ontology/shapes.shacl:
- - Shape thns:ThemeShape: *none*
- - Shape thns:ConceptShape: *none*
- - Shape thns:SchemesUsageShape: *none*
+ - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*
+ - Shape geojson:FeatureShape: <file:///github/workspace/reef-biomass-result>
+ - Shape geojson:GeometryShape: *none*
+ - Shape geojson:LinkShape: *none*
 
 === End SHACL ===
 

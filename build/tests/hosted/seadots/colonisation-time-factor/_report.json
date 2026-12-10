@@ -2,8 +2,8 @@
   "title": "Validation report for ogc.hosted.seadots.colonisation-time-factor - Colonisation Time Factor (C_t)",
   "bblockName": "Colonisation Time Factor (C_t)",
   "bblockId": "ogc.hosted.seadots.colonisation-time-factor",
-  "generated": "2026-11-05T05:23:39.990902+00:00",
-  "result": true,
+  "generated": "2026-11-30T14:29:33.696549+00:00",
+  "result": false,
   "items": [
     {
       "source": {
@@ -15,7 +15,8 @@
         "snippetIndex": 1,
         "language": "application/json"
       },
-      "result": true,
+      "result": false,
+      "hasWarnings": false,
       "sections": [
         {
           "name": "FILES",
@@ -52,9 +53,11 @@
           "entries": [
             {
               "op": "validation",
-              "result": true,
-              "isError": false,
-              "message": "Validation passed"
+              "result": false,
+              "exception": "ValidationError",
+              "errorMessage": "'https://creativecommons.org/licenses/by/4.0/' does not match '^\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*(\\\\s+(AND|OR)\\\\s+\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*)*$'",
+              "isError": true,
+              "message": "ValidationError: 'https://creativecommons.org/licenses/by/4.0/' does not match '^\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*(\\\\s+(AND|OR)\\\\s+\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*)*$'\n\nFailed validating 'pattern' in schema['allOf'][0]['allOf'][0]['allOf'][0]['properties']['properties']['properties']['license']:\n    {'type': 'string',\n     'pattern': '^\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*(\\\\s+(AND|OR)\\\\s+\\\\(*\\\\s*[A-Za-z0-9.\\\\-:]+\\\\+?(\\\\s+WITH\\\\s+[A-Za-z0-9.\\\\-:]+\\\\+?)?\\\\s*\\\\)*)*$',\n     'description': 'A legal document under which the resource is made '\n                    'available.\\n'\n                    'If the resource is being made available under a '\n                    'common license\\n'\n                    'then use an SPDX license id '\n                    '(https://spdx.org/licenses/).\\n'\n                    'If the resource is being made available under '\n                    'multiple common\\n'\n                    'licenses then use an SPDX license expression v2.3 '\n                    'string\\n'\n                    '(https://spdx.github.io/spdx-spec/v2.3/SPDX-license-expressions/)\\n'\n                    'If the resource is being made available under one or '\n                    'more licenses\\n'\n                    \"that haven't been assigned an SPDX identifier or one \"\n                    'or more custom\\n'\n                    \"licenses then use a string value of 'other' and \"\n                    'include one or more\\n'\n                    'links (rel=\"license\") in the `link` section of the '\n                    'record to the\\n'\n                    'file(s) that contains the text of the license(s).\\n'\n                    'There is also the case of a resource that is private '\n                    'or unpublished\\n'\n                    'and is thus unlicensed; in this case do not register '\n                    'such a resource\\n'\n                    'in the catalog in the first place since there is no '\n                    'point in making\\n'\n                    'such a resource discoverable.',\n     'x-bblocks-metadata': {'itemIdentifier': 'ogc.api.records.v1.schemas.license',\n                            'register': 'https://ogcincubator.github.io/bblocks-ogcapi-records/build/register.json',\n                            'version': '0.1',\n                            'dateOfLastChange': '2024-04-23'}}\n\nOn instance['properties']['license']:\n    'https://creativecommons.org/licenses/by/4.0/'"
             }
           ]
         },
@@ -71,7 +74,7 @@
               "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl: no results"
             },
             {
               "shaclFile": "https://ogcincubator.github.io/bblocks-ogcapi-records/_sources/v1/schemas/linkTemplate/rules.shacl",
@@ -88,12 +91,15 @@
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n  Validation Report\n  Conforms: True\n  "
+              "message": "Validation result for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl: no results"
             },
             {
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
-                "geojson:GeometryShape": {
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "geojson:FeatureShape": {
@@ -101,18 +107,15 @@
                     "<https://example.org/norwegian-ses/colonisation-time-factor/default-sigmoid>"
                   ]
                 },
+                "geojson:GeometryShape": {
+                  "nodes": []
+                },
                 "geojson:LinkShape": {
-                  "nodes": []
-                },
-                "geojson:GeometryShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:FeatureShape: <https://example.org/norwegian-ses/colonisation-time-factor/default-sigmoid>\n - Shape geojson:LinkShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <https://example.org/norwegian-ses/colonisation-time-factor/default-sigmoid>\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             }
           ]
         }
@@ -120,9 +123,10 @@
     }
   ],
   "globalErrors": {},
+  "hasWarnings": false,
   "counts": {
     "total": 1,
-    "passed": 1,
-    "failed": 0
+    "passed": 0,
+    "failed": 1
   }
 }

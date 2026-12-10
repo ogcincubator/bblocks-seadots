@@ -697,7 +697,11 @@ Do not link to placeholder workflows that reference containers or tools that hav
             dcat:temporalResolution "P12M" ] ;
     dcterms:title "Utsira surroundings — reef-biomass experiment" ;
     dcterms:type "SoftwareSourceCode" ;
-    rdfs:seeAlso [ rdfs:label "Reproducibility script — runs the worked example end-to-end" ;
+    rdfs:seeAlso [ rdfs:label "Reef-biomass equation record" ;
+            dcterms:type "application/ld+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/cite-as> ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/equation-property-relationship/examples/reef-biomass-equation> ],
+        [ rdfs:label "Reproducibility script — runs the worked example end-to-end" ;
             dcterms:type "text/x-python" ;
             ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.reef-effect/scripts/utsira_reef_biomass.py> ],
@@ -708,11 +712,7 @@ Do not link to placeholder workflows that reference containers or tools that hav
         [ rdfs:label "ODD demonstrator that this experiment realises" ;
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/odd-protocol/examples/utsira_reef_biomass_demonstrator> ],
-        [ rdfs:label "Reef-biomass equation record" ;
-            dcterms:type "application/ld+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/cite-as> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/equation-property-relationship/examples/reef-biomass-equation> ] ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/odd-protocol/examples/utsira_reef_biomass_demonstrator> ] ;
     dcat:contactPoint [ rdfs:label "Utsira biomass upscaler v1" ;
             dcat:hadRole "author" ;
             schema:affiliation "SINTEF Ocean (SeaDOTs)" ] ;
@@ -729,10 +729,18 @@ Do not link to placeholder workflows that reference containers or tools that hav
     schema:programmingLanguage "Python" ;
     schema:softwareVersion "0.2" ;
     seadots:applicationPackage <file:///github/scripts/utsira_reef_biomass.py> ;
-    seadots:inputs [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.benthic-biomass-density-imr> ;
+    seadots:inputs [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.benthic-biomass-density-mareano> ;
+            dcterms:description "Primary MAREANO biomass-density baseline bound to D_{pre,i}." ;
+            seadots:required true ;
+            seadots:role "primary-benthic-biomass-density" ],
+        [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.benthic-biomass-density-imr> ;
             dcterms:description "IMR fallback biomass-density baseline bound to D_{pre,i}." ;
             seadots:required false ;
             seadots:role "fallback-benthic-biomass-density" ],
+        [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.colonisation-time-factor> ;
+            dcterms:description "Colonisation time factor bound to C_t." ;
+            seadots:required true ;
+            seadots:role "colonisation-time-factor" ],
         [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.area-of-interest> ;
             dcterms:description "Polygon delimiting the study area; defaults to the surroundings of Utsira island." ;
             seadots:required true ;
@@ -741,14 +749,6 @@ Do not link to placeholder workflows that reference containers or tools that hav
             dcterms:description "Floating wind infrastructure layout bound to A_{sub}." ;
             seadots:required true ;
             seadots:role "submerged-infrastructure" ],
-        [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.colonisation-time-factor> ;
-            dcterms:description "Colonisation time factor bound to C_t." ;
-            seadots:required true ;
-            seadots:role "colonisation-time-factor" ],
-        [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.benthic-biomass-density-mareano> ;
-            dcterms:description "Primary MAREANO biomass-density baseline bound to D_{pre,i}." ;
-            seadots:required true ;
-            seadots:role "primary-benthic-biomass-density" ],
         [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.reef-aggregation-index> ;
             dcterms:description "Taxon-specific aggregation factor bound to AF_i." ;
             seadots:required true ;
@@ -777,45 +777,45 @@ Do not link to placeholder workflows that reference containers or tools that hav
                             seadotsReef:seedPolicy "deterministic — equation is closed-form, no stochastic submodels" ] ;
                     seadotsReef:scheduling "single deterministic pass over taxon_groups (ODD processOverview.scheduling)" ] ;
             seadotsReef:input [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
-                    dcterms:title "Submerged infrastructure layout — Utsira Nord 60 × 15 MW" ;
-                    oa:hasTarget <https://example.org/norwegian-ses/floating-wind-infrastructure/utsira-nord-60x15mw> ;
+                    dcterms:title "MAREANO benthic biomass density — primary baseline" ;
+                    oa:hasTarget <https://example.org/norwegian-ses/benthic-biomass-density-mareano/norwegian-shelf> ;
                     seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ;
-                    seadotsReef:equationBinding "A_{sub}" ],
+                    seadotsReef:equationBinding "D_{pre,i}" ],
                 [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
                     dcterms:title "IMR benthic biomass baseline — fallback" ;
                     oa:hasTarget <https://example.org/norwegian-ses/benthic-biomass-density-imr/ices-iva-fallback> ;
                     seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ;
                     seadotsReef:equationBinding "D_{pre,i}" ],
                 [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
-                    dcterms:title "AOI — surroundings of Utsira island" ;
-                    oa:hasTarget <https://example.org/norwegian-ses/area-of-interest/utsira-surroundings> ;
-                    seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ],
-                [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
                     dcterms:title "Reef aggregation index bindings" ;
                     oa:hasTarget <https://example.org/norwegian-ses/reef-aggregation-index/degraer2020-bindings> ;
                     seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ;
                     seadotsReef:equationBinding "AF_i" ],
                 [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
-                    dcterms:title "MAREANO benthic biomass density — primary baseline" ;
-                    oa:hasTarget <https://example.org/norwegian-ses/benthic-biomass-density-mareano/norwegian-shelf> ;
-                    seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ;
-                    seadotsReef:equationBinding "D_{pre,i}" ],
-                [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
                     dcterms:title "Colonisation time factor" ;
                     oa:hasTarget <https://example.org/norwegian-ses/colonisation-time-factor/default-sigmoid> ;
                     seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ;
-                    seadotsReef:equationBinding "C_t" ] ;
+                    seadotsReef:equationBinding "C_t" ],
+                [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
+                    dcterms:title "Submerged infrastructure layout — Utsira Nord 60 × 15 MW" ;
+                    oa:hasTarget <https://example.org/norwegian-ses/floating-wind-infrastructure/utsira-nord-60x15mw> ;
+                    seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ;
+                    seadotsReef:equationBinding "A_{sub}" ],
+                [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
+                    dcterms:title "AOI — surroundings of Utsira island" ;
+                    oa:hasTarget <https://example.org/norwegian-ses/area-of-interest/utsira-surroundings> ;
+                    seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/input" ] ;
             seadotsReef:kind "computational" ;
             seadotsReef:modelledBy [ dcterms:title "ODD record for the reef-biomass demonstrator" ;
                     oa:hasTarget <https://w3id.org/ogc/hosted/seadots/odd-protocol/examples/utsira_reef_biomass_demonstrator> ;
                     seadots:rel "describedby" ] ;
             seadotsReef:output [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
-                    dcterms:title "STAC catalog for the run" ;
-                    oa:hasTarget <https://example.org/norwegian-ses/reef-effect-output/stac-catalog> ;
-                    seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/output" ],
-                [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
                     dcterms:title "Reef-associated biomass — structured result" ;
                     oa:hasTarget <https://example.org/norwegian-ses/reef-effect-output/reef-biomass-result> ;
+                    seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/output" ],
+                [ a <https://w3id.org/ogc/hosted/seadots/catalog/application/json> ;
+                    dcterms:title "STAC catalog for the run" ;
+                    oa:hasTarget <https://example.org/norwegian-ses/reef-effect-output/stac-catalog> ;
                     seadots:rel "https://w3id.org/ogc/hosted/seadots/reef-effect/output" ] ;
             seadotsReef:parameter [ rdfs:label "scenario_t0" ;
                     dcterms:title "Scenario start date" ;
@@ -825,24 +825,24 @@ Do not link to placeholder workflows that reference containers or tools that hav
                     dcterms:title "Months since installation" ;
                     seadotsReef:parameterSchema [ a seadots:integer ;
                             seadots:minimum 0 ] ],
-                [ rdfs:label "aoi" ;
-                    dcterms:description "Polygon delimiting the study area. Defaults to the surroundings of Utsira island." ;
-                    dcterms:title "Area of interest" ;
-                    skos:exactMatch <http://www.opengis.net/def/property/OGC/0/area-of-interest> ;
-                    seadotsReef:parameterSchema [ dcterms:format "application/geo+json" ] ],
                 [ rdfs:label "taxon_groups" ;
                     dcterms:description "Scientific names iterated by index i." ;
                     dcterms:title "TaxonGroup index values" ;
                     skos:exactMatch <http://rs.tdwg.org/dwc/terms/scientificName> ;
                     seadotsReef:parameterSchema [ a seadots:array ;
-                            seadots:items [ a seadots:string ] ] ] ;
+                            seadots:items [ a seadots:string ] ] ],
+                [ rdfs:label "aoi" ;
+                    dcterms:description "Polygon delimiting the study area. Defaults to the surroundings of Utsira island." ;
+                    dcterms:title "Area of interest" ;
+                    skos:exactMatch <http://www.opengis.net/def/property/OGC/0/area-of-interest> ;
+                    seadotsReef:parameterSchema [ dcterms:format "application/geo+json" ] ] ;
             seadotsReef:successCriterion "B_reef_total > 0 and finite",
                 "Every TaxonGroup has either a MAREANO primary binding or an IMR fallback for every AOI cell; uncovered cells are flagged in PROV",
                 "PROV-O record resolves the equation record and the ODD record by URI",
                 "STAC catalog validates against the SeaDOTs EDITO output conventions" ] ;
-    rec:format [ dcterms:format "application/json" ],
-        [ dcterms:format "text/x-python" ],
-        [ dcterms:format "application/geo+json" ] ;
+    rec:format [ dcterms:format "application/geo+json" ],
+        [ dcterms:format "application/json" ],
+        [ dcterms:format "text/x-python" ] ;
     rec:language [ rec:languageCode "en" ] ;
     rec:themes [ rec:concept [ skos:prefLabel "Computational experiment" ;
                     rec:conceptID "computational-experiment"^^xsd:string ],
@@ -1195,24 +1195,101 @@ x-jsonld-extra-terms:
       '@vocab': https://www.opengis.net/def/ogc-api/records/
   rights: http://www.w3.org/ns/dcat#rights
   wasInfluencedBy:
+    x-jsonld-context:
+      href:
+        '@type': '@id'
+        '@id': http://www.w3.org/ns/oa#hasTarget
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasInfluencedBy
     x-jsonld-type: '@id'
   qualifiedInfluence:
+    x-jsonld-context:
+      influencer:
+        '@context':
+          href:
+            '@type': '@id'
+            '@id': http://www.w3.org/ns/oa#hasTarget
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#influencer
+        '@type': '@id'
+      activity:
+        '@context':
+          wasAssociatedWith:
+            '@context':
+              href:
+                '@type': '@id'
+                '@id': http://www.w3.org/ns/oa#hasTarget
+              rel:
+                '@context':
+                  '@base': http://www.iana.org/assignments/relation/
+                '@id': http://www.iana.org/assignments/relation
+                '@type': '@id'
+              type: http://purl.org/dc/terms/type
+              hreflang: http://purl.org/dc/terms/language
+              title: http://www.w3.org/2000/01/rdf-schema#label
+              length: http://purl.org/dc/terms/extent
+            '@id': http://www.w3.org/ns/prov#wasAssociatedWith
+            '@type': '@id'
+        '@id': http://www.w3.org/ns/prov#activity
+        '@type': '@id'
+      agent:
+        '@context':
+          href:
+            '@type': '@id'
+            '@id': http://www.w3.org/ns/oa#hasTarget
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#agent
+        '@type': '@id'
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedInfluence
     x-jsonld-type: '@id'
   hadMember:
     x-jsonld-id: http://www.w3.org/ns/prov#hadMember
     x-jsonld-type: '@id'
   provType: '@type'
-  featureType: '@type'
-  entityType: '@type'
-  has_provenance:
-    x-jsonld-id: http://purl.org/dc/terms/provenance
+  entityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
     x-jsonld-type: '@id'
   wasGeneratedBy:
     x-jsonld-id: http://www.w3.org/ns/prov#wasGeneratedBy
     x-jsonld-type: '@id'
   wasAttributedTo:
+    x-jsonld-context:
+      href:
+        '@type': '@id'
+        '@id': http://www.w3.org/ns/oa#hasTarget
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasAttributedTo
     x-jsonld-type: '@id'
   wasDerivedFrom:
@@ -1236,6 +1313,9 @@ x-jsonld-extra-terms:
   wasRevisionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#wasRevisionOf
     x-jsonld-type: '@id'
+  atLocation:
+    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
+    x-jsonld-type: '@id'
   generatedAtTime:
     x-jsonld-id: http://www.w3.org/ns/prov#generatedAtTime
     x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
@@ -1252,9 +1332,6 @@ x-jsonld-extra-terms:
   qualifiedRevision:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedRevision
     x-jsonld-type: '@id'
-  atLocation:
-    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
-    x-jsonld-type: '@id'
   qualifiedGeneration:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedGeneration
     x-jsonld-type: '@id'
@@ -1267,8 +1344,15 @@ x-jsonld-extra-terms:
   qualifiedAttribution:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedAttribution
     x-jsonld-type: '@id'
-  activityType: '@type'
-  agentType: '@type'
+  activityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  agentType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  influenceType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
   Activity: http://www.w3.org/ns/prov#Activity
   ActivityInfluence: http://www.w3.org/ns/prov#ActivityInfluence
   Agent: http://www.w3.org/ns/prov#Agent
@@ -1502,11 +1586,14 @@ x-jsonld-prefixes:
   dctype: http://purl.org/dc/dcmitype/
   vcard: http://www.w3.org/2006/vcard/ns#
   foaf: http://xmlns.com/foaf/0.1/
+  wfprov: http://purl.org/wf4ever/wfprov#
+  wfdesc: http://purl.org/wf4ever/wfdesc#
+  wf4ever: http://purl.org/wf4ever/wf4ever#
 x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.reef-effect
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.2'
-  dateOfLastChange: '2026-11-05'
+  dateOfLastChange: '2026-11-04'
 
 ```
 
@@ -1686,10 +1773,82 @@ Links to the schema:
       }
     },
     "wasInfluencedBy": {
+      "@context": {
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasInfluencedBy",
       "@type": "@id"
     },
     "qualifiedInfluence": {
+      "@context": {
+        "influencer": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:influencer",
+          "@type": "@id"
+        },
+        "activity": {
+          "@context": {
+            "wasAssociatedWith": {
+              "@context": {
+                "rel": {
+                  "@context": {
+                    "@base": "http://www.iana.org/assignments/relation/"
+                  },
+                  "@id": "http://www.iana.org/assignments/relation",
+                  "@type": "@id"
+                },
+                "type": "dct:type",
+                "hreflang": "dct:language",
+                "title": "rdfs:label",
+                "length": "dct:extent"
+              },
+              "@id": "prov:wasAssociatedWith",
+              "@type": "@id"
+            }
+          },
+          "@id": "prov:activity",
+          "@type": "@id"
+        },
+        "agent": {
+          "@context": {
+            "rel": {
+              "@context": {
+                "@base": "http://www.iana.org/assignments/relation/"
+              },
+              "@id": "http://www.iana.org/assignments/relation",
+              "@type": "@id"
+            },
+            "type": "dct:type",
+            "hreflang": "dct:language",
+            "title": "rdfs:label",
+            "length": "dct:extent"
+          },
+          "@id": "prov:agent",
+          "@type": "@id"
+        }
+      },
       "@id": "prov:qualifiedInfluence",
       "@type": "@id"
     },
@@ -1698,17 +1857,29 @@ Links to the schema:
       "@type": "@id"
     },
     "provType": "@type",
-    "featureType": "@type",
-    "entityType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
+    "entityType": {
+      "@id": "prov:type",
       "@type": "@id"
     },
+    "name": "rdfs:label",
     "wasGeneratedBy": {
       "@id": "prov:wasGeneratedBy",
       "@type": "@id"
     },
     "wasAttributedTo": {
+      "@context": {
+        "rel": {
+          "@context": {
+            "@base": "http://www.iana.org/assignments/relation/"
+          },
+          "@id": "http://www.iana.org/assignments/relation",
+          "@type": "@id"
+        },
+        "type": "dct:type",
+        "hreflang": "dct:language",
+        "title": "rdfs:label",
+        "length": "dct:extent"
+      },
       "@id": "prov:wasAttributedTo",
       "@type": "@id"
     },
@@ -1740,6 +1911,10 @@ Links to the schema:
       "@id": "prov:wasRevisionOf",
       "@type": "@id"
     },
+    "atLocation": {
+      "@id": "prov:atLocation",
+      "@type": "@id"
+    },
     "generatedAtTime": {
       "@id": "prov:generatedAtTime",
       "@type": "xsd:dateTime"
@@ -1761,10 +1936,6 @@ Links to the schema:
       "@id": "prov:qualifiedRevision",
       "@type": "@id"
     },
-    "atLocation": {
-      "@id": "prov:atLocation",
-      "@type": "@id"
-    },
     "qualifiedGeneration": {
       "@id": "prov:qualifiedGeneration",
       "@type": "@id"
@@ -1781,8 +1952,18 @@ Links to the schema:
       "@id": "prov:qualifiedAttribution",
       "@type": "@id"
     },
-    "activityType": "@type",
-    "agentType": "@type",
+    "activityType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "agentType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
+    "influenceType": {
+      "@id": "prov:type",
+      "@type": "@id"
+    },
     "Activity": "prov:Activity",
     "ActivityInfluence": "prov:ActivityInfluence",
     "Agent": "prov:Agent",
@@ -2006,7 +2187,6 @@ Links to the schema:
       "@id": "prov:mentionOf",
       "@type": "@id"
     },
-    "name": "rdfs:label",
     "href": {
       "@type": "@id",
       "@id": "oa:hasTarget"
@@ -2067,6 +2247,9 @@ Links to the schema:
     "dcterms": "http://purl.org/dc/terms/",
     "seadots": "https://w3id.org/ogc/hosted/seadots/catalog/",
     "apkg": "https://w3id.org/apkg/terms/",
+    "wfprov": "http://purl.org/wf4ever/wfprov#",
+    "wfdesc": "http://purl.org/wf4ever/wfdesc#",
+    "wf4ever": "http://purl.org/wf4ever/wf4ever#",
     "seadotsReef": "https://w3id.org/ogc/hosted/seadots/reef-effect/",
     "softwareType": "dct:type",
     "experiment": {

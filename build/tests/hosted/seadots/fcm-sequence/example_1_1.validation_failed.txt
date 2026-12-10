@@ -1,5 +1,5 @@
 Validation report for ogc.hosted.seadots.fcm-sequence - FCM sequence
-Generated 2026-11-05T05:23:26.756264+00:00
+Generated 2026-11-30T14:29:19.660931+00:00
 === Files ===
 Using examples/sequence-researcher-proposal.json from examples
 JSON-LD context is present - uplifting
@@ -14,132 +14,453 @@ Validation passed
 === SHACL ===
 Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):
  - /github/workspace/_sources/_staging/fcm-ontology/ontology.ttl
- - /github/workspace/_sources/ontology/ontology.ttl
  - /github/workspace/_sources/_staging/fcm-activation-scheme/ontology.ttl
+ - /github/workspace/_sources/ontology/ontology.ttl
+Validation result for _sources/_staging/fcm-ontology/rules.shacl: 60 violations
 
 ** Validation error **
-Validation result for _sources/_staging/fcm-ontology/rules.shacl:
-  Validation Report
-  Conforms: False
-  Results (6):
-  Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-  	Severity: sh:Violation
-  	Source Shape: fcm:NoDanglingNodeShape
-  	Focus Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Value Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Source Constraint: [ sh:message Literal("node is dangling: it is neither source nor target of any edge.") ; sh:select Literal("
-        PREFIX fcm: <https://w3id.org/ogc/hosted/seadots/fcm/>
-        SELECT $this ?node WHERE {
-          $this fcm:hasNode ?node .
-          FILTER NOT EXISTS {
-            $this fcm:hasEdge ?edge .
-            ?edge fcm:sourceNode|fcm:targetNode ?node .
-          }
-        } ") ]
-  	Message: node is dangling: it is neither source nor target of any edge.
-  Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-  	Severity: sh:Violation
-  	Source Shape: fcm:NoDanglingNodeShape
-  	Focus Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Value Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Source Constraint: [ sh:message Literal("node is dangling: it is neither source nor target of any edge.") ; sh:select Literal("
-        PREFIX fcm: <https://w3id.org/ogc/hosted/seadots/fcm/>
-        SELECT $this ?node WHERE {
-          $this fcm:hasNode ?node .
-          FILTER NOT EXISTS {
-            $this fcm:hasEdge ?edge .
-            ?edge fcm:sourceNode|fcm:targetNode ?node .
-          }
-        } ") ]
-  	Message: node is dangling: it is neither source nor target of any edge.
-  Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-  	Severity: sh:Violation
-  	Source Shape: fcm:NoDanglingNodeShape
-  	Focus Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Value Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Source Constraint: [ sh:message Literal("node is dangling: it is neither source nor target of any edge.") ; sh:select Literal("
-        PREFIX fcm: <https://w3id.org/ogc/hosted/seadots/fcm/>
-        SELECT $this ?node WHERE {
-          $this fcm:hasNode ?node .
-          FILTER NOT EXISTS {
-            $this fcm:hasEdge ?edge .
-            ?edge fcm:sourceNode|fcm:targetNode ?node .
-          }
-        } ") ]
-  	Message: node is dangling: it is neither source nor target of any edge.
-  Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-  	Severity: sh:Violation
-  	Source Shape: fcm:NoDanglingNodeShape
-  	Focus Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Value Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Source Constraint: [ sh:message Literal("node is dangling: it is neither source nor target of any edge.") ; sh:select Literal("
-        PREFIX fcm: <https://w3id.org/ogc/hosted/seadots/fcm/>
-        SELECT $this ?node WHERE {
-          $this fcm:hasNode ?node .
-          FILTER NOT EXISTS {
-            $this fcm:hasEdge ?edge .
-            ?edge fcm:sourceNode|fcm:targetNode ?node .
-          }
-        } ") ]
-  	Message: node is dangling: it is neither source nor target of any edge.
-  Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-  	Severity: sh:Violation
-  	Source Shape: fcm:NoDanglingNodeShape
-  	Focus Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Value Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Source Constraint: [ sh:message Literal("node is dangling: it is neither source nor target of any edge.") ; sh:select Literal("
-        PREFIX fcm: <https://w3id.org/ogc/hosted/seadots/fcm/>
-        SELECT $this ?node WHERE {
-          $this fcm:hasNode ?node .
-          FILTER NOT EXISTS {
-            $this fcm:hasEdge ?edge .
-            ?edge fcm:sourceNode|fcm:targetNode ?node .
-          }
-        } ") ]
-  	Message: node is dangling: it is neither source nor target of any edge.
-  Constraint Violation in SPARQLConstraintComponent (http://www.w3.org/ns/shacl#SPARQLConstraintComponent):
-  	Severity: sh:Violation
-  	Source Shape: fcm:NoDanglingNodeShape
-  	Focus Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Value Node: [ dct:description Literal("Proposal-time scientist FCM with dark chocolate, stress, progress, and figure proliferation") ; fcm:hasEdge <file:///github/workspace/C1-C2>, <file:///github/workspace/C2-C10>, <file:///github/workspace/C2-C3>, <file:///github/workspace/C2-C7>, <file:///github/workspace/C3-C4>, <file:///github/workspace/C3-C6>, <file:///github/workspace/C4-C5>, <file:///github/workspace/C5-C10>, <file:///github/workspace/C5-C3>, <file:///github/workspace/C5-C8>, <file:///github/workspace/C6-C7>, <file:///github/workspace/C7-C5>, <file:///github/workspace/C8-C9>, <file:///github/workspace/C9-C5> ; fcm:hasNode <file:///github/workspace/C10>, <file:///github/workspace/C1>, <file:///github/workspace/C2>, <file:///github/workspace/C3>, <file:///github/workspace/C4>, <file:///github/workspace/C5>, <file:///github/workspace/C6>, <file:///github/workspace/C7>, <file:///github/workspace/C8>, <file:///github/workspace/C9> ]
-  	Source Constraint: [ sh:message Literal("node is dangling: it is neither source nor target of any edge.") ; sh:select Literal("
-        PREFIX fcm: <https://w3id.org/ogc/hosted/seadots/fcm/>
-        SELECT $this ?node WHERE {
-          $this fcm:hasNode ?node .
-          FILTER NOT EXISTS {
-            $this fcm:hasEdge ?edge .
-            ?edge fcm:sourceNode|fcm:targetNode ?node .
-          }
-        } ") ]
-  	Message: node is dangling: it is neither source nor target of any edge.
-  
-Focus nodes for _sources/_staging/fcm-ontology/rules.shacl:
- - Shape fcm:PolarityRuleShape: *none*
- - Shape fcm:HeterogeneousActivationShape: *none*
- - Shape fcm:EquilibriumShape: *none*
- - Shape fcm:SequenceSeriesShape: _:Na3770056248d4f61a6a21c7c6151358e
- - Shape fcm:EdgeEndpointsShape: _:N6f21a0d0ea274bf2bb09f91b4ca0b7c6,_:N56fbb0759edf4bdfa48b06bb01f3305a,_:Nc5ca914b25fd45aaa1bd8824c496fcd9,_:Nc92e11c423ad484ab74d28c49e790597,_:Nd844d5c319344ec892598841331fba94,_:N7f4e37d6320f4944a9e8f8d66be1bafc
- - Shape fcm:NodeKeyShape: *none*
- - Shape fcm:NodeStateShape: *none*
- - Shape fcm:SolutionShape: _:Ned5ddf9a699d412aacb26857403ef1fb,_:N34f50c42c7b243d3b70f78f197de41d1,_:Na67b8575b6c54a18971f0bda1a3bd8d7,_:N14591e94eeeb409b8725cf1a0449b7bb,_:N986209cdbec44b338c4f5d7621d62ae3,_:Ne6536249300f409d8b2f8c3b95acdf37
- - Shape fcm:UniqueNodeKeyShape: _:N6f21a0d0ea274bf2bb09f91b4ca0b7c6,_:N56fbb0759edf4bdfa48b06bb01f3305a,_:Nc5ca914b25fd45aaa1bd8824c496fcd9,_:Nc92e11c423ad484ab74d28c49e790597,_:Nd844d5c319344ec892598841331fba94,_:N7f4e37d6320f4944a9e8f8d66be1bafc
- - Shape fcm:NodeStateValueShape: *none*
- - Shape fcm:SolverCapabilityShape: *none*
- - Shape fcm:WeightMatrixShape: *none*
- - Shape fcm:SequenceStepShape: *none*
- - Shape fcm:RangeTimeSpecShape: *none*
- - Shape fcm:NoDanglingNodeShape: _:N6f21a0d0ea274bf2bb09f91b4ca0b7c6,_:N56fbb0759edf4bdfa48b06bb01f3305a,_:Nc5ca914b25fd45aaa1bd8824c496fcd9,_:Nc92e11c423ad484ab74d28c49e790597,_:Nd844d5c319344ec892598841331fba94,_:N7f4e37d6320f4944a9e8f8d66be1bafc
- - Shape fcm:MinimumNodesShape: _:N6f21a0d0ea274bf2bb09f91b4ca0b7c6,_:N56fbb0759edf4bdfa48b06bb01f3305a,_:Nc5ca914b25fd45aaa1bd8824c496fcd9,_:Nc92e11c423ad484ab74d28c49e790597,_:Nd844d5c319344ec892598841331fba94,_:N7f4e37d6320f4944a9e8f8d66be1bafc
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
 
-Validation result for _sources/ontology/rules.shacl:
-  Validation Report
-  Conforms: True
-  
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Value: _:N6fee0d01a0854a2cb3a60f4e193d989e
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Value: _:N7324beb6b9fb4b8abfd8a2184d605361
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N882017037de64c0386bf5e6ba612d6fa
+  Value: _:N882017037de64c0386bf5e6ba612d6fa
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Value: _:N9dffe3f4073b47e193cf9f907d08cd59
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:N9eb4e2181b074093ac819da8328c6b09
+  Value: _:N9eb4e2181b074093ac819da8328c6b09
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+
+** Validation error **
+Violation (sh:SPARQLConstraintComponent):
+  Source shape: fcm:NoDanglingNodeShape
+  Focus node: _:Ncbe262f0be4f42a789392436709ea3b4
+  Value: _:Ncbe262f0be4f42a789392436709ea3b4
+  Message: node is dangling: it is neither source nor target of any edge.
+Focus nodes for _sources/_staging/fcm-ontology/rules.shacl:
+ - Shape fcm:RangeTimeSpecShape: *none*
+ - Shape fcm:NodeStateShape: *none*
+ - Shape fcm:NodeKeyShape: *none*
+ - Shape fcm:NodeStateValueShape: *none*
+ - Shape fcm:SequenceSeriesShape: _:Nd213a49a38e64228a1649a692edc0c0d
+ - Shape fcm:UniqueNodeKeyShape: _:N882017037de64c0386bf5e6ba612d6fa,_:N9dffe3f4073b47e193cf9f907d08cd59,_:N6fee0d01a0854a2cb3a60f4e193d989e,_:Ncbe262f0be4f42a789392436709ea3b4,_:N7324beb6b9fb4b8abfd8a2184d605361,_:N9eb4e2181b074093ac819da8328c6b09
+ - Shape fcm:SolutionShape: _:Ndb1e2f96bf424d9492ad6a37c5933f44,_:N6c34239b6e8d468d940c4dfc5aa77fc4,_:N8381bd968185425396766c1d3cc4af1d,_:N4b1043d1abcd4f69ab74e7be97ac1f57,_:Nde71ecf9258b4ce7bb2dd97d087137a5,_:N722fc3f81eb1491bbf74f91849bd9ea3
+ - Shape fcm:HeterogeneousActivationShape: *none*
+ - Shape fcm:NoDanglingNodeShape: _:N882017037de64c0386bf5e6ba612d6fa,_:N9dffe3f4073b47e193cf9f907d08cd59,_:N6fee0d01a0854a2cb3a60f4e193d989e,_:Ncbe262f0be4f42a789392436709ea3b4,_:N7324beb6b9fb4b8abfd8a2184d605361,_:N9eb4e2181b074093ac819da8328c6b09
+ - Shape fcm:EdgeEndpointsShape: _:N882017037de64c0386bf5e6ba612d6fa,_:N9dffe3f4073b47e193cf9f907d08cd59,_:N6fee0d01a0854a2cb3a60f4e193d989e,_:Ncbe262f0be4f42a789392436709ea3b4,_:N7324beb6b9fb4b8abfd8a2184d605361,_:N9eb4e2181b074093ac819da8328c6b09
+ - Shape fcm:SequenceStepShape: *none*
+ - Shape fcm:WeightMatrixShape: *none*
+ - Shape fcm:EquilibriumShape: *none*
+ - Shape fcm:SolverCapabilityShape: *none*
+ - Shape fcm:PolarityRuleShape: *none*
+ - Shape fcm:MinimumNodesShape: _:N882017037de64c0386bf5e6ba612d6fa,_:N9dffe3f4073b47e193cf9f907d08cd59,_:N6fee0d01a0854a2cb3a60f4e193d989e,_:Ncbe262f0be4f42a789392436709ea3b4,_:N7324beb6b9fb4b8abfd8a2184d605361,_:N9eb4e2181b074093ac819da8328c6b09
+
+Validation result for _sources/ontology/rules.shacl: no results
 Focus nodes for _sources/ontology/rules.shacl:
- - Shape :ProvClosureShape: *none*
- - Shape :PrimaryEntryShape: *none*
  - Shape :SymbolInEquationShape: *none*
  - Shape :EquationByteEqualityShape: *none*
+ - Shape :PrimaryEntryShape: *none*
+ - Shape :ProvClosureShape: *none*
  - Shape :IndexedTermShape: *none*
 
 === End SHACL ===
