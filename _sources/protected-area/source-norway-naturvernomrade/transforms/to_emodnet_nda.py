@@ -5,7 +5,7 @@ Input : GeoJSON FeatureCollection in CRS84 as served by the Seadots pygeoapi
         collections `no-live-naturvern-omrade` (ESRI provider) or
         `no-snapshot-naturvern-omrade-marine` (GeoPackage), or by ArcGIS REST f=geojson.
 Output: GeoJSON FeatureCollection whose features validate against
-        ogc.hosted.seadots.emodnet-protected-area.nationally-designated-area.
+        ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area.
         Excluded / incomplete sites are reported in the collection member
         `seadotsTransformReport` (not part of the EMODnet schema; strip it if a
         strict EMODnet collection document is needed).

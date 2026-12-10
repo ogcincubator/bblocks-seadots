@@ -5,7 +5,7 @@
 unchanged as `no-live-naturvern-omrade` (live) and `no-snapshot-naturvern-omrade-marine`
 (snapshot).
 
-**Target:** `emodnet-protected-area.nationally-designated-area`, the same shape as
+**Target:** `protected-area.emodnet-nationally-designated-area`, the same shape as
 EMODnet's `nationallydesignatedareas`.
 
 ## Field mapping

@@ -1,4 +1,7 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix pa-no: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/no/> .
 @prefix pa: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/> .
 @prefix vf: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/no/verneform/> .
 @prefix noiucn: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/no/iucn/> .
@@ -7,6 +10,9 @@
 @prefix eea-desig: <http://dd.eionet.europa.eu/vocabulary/cdda/designationTypeCodeValue/> .
 
 # Generated from crosswalk/*.csv, which the transform reads. tests/test-transform.sh checks that they agree.
+# This file is the block's ontology (bblock.json): the code lists below, then the properties that only
+# the Norwegian source uses (end of file). Properties shared with the EMODnet profiles are defined by
+# ogc.hosted.seadots.protected-area.emodnet (vocabulary.ttl).
 # exactMatch = confidence "label" or "observed"; closeMatch = "inferred" (to be confirmed by step 3 of the process).
 
 pa:schemeNoVerneform a skos:ConceptScheme ; skos:prefLabel "Norwegian protection forms (verneform), Miljødirektoratet"@en .
@@ -97,3 +103,51 @@ pa:schemeNoEcosystem a skos:ConceptScheme .
 noeco:Marin a skos:Concept ; skos:inScheme pa:schemeNoEcosystem ; skos:notation "Marin" ; skos:exactMatch pa:ecosystem-marine .
 noeco:MarinOgTerrestrisk a skos:Concept ; skos:inScheme pa:schemeNoEcosystem ; skos:notation "MarinOgTerrestrisk" ; skos:exactMatch pa:ecosystem-marine-and-terrestrial .
 noeco:Terrestrisk a skos:Concept ; skos:inScheme pa:schemeNoEcosystem ; skos:notation "Terrestrisk" ; skos:exactMatch pa:ecosystem-terrestrial .
+
+# ---------------------------------------------------------------------------------------------------
+# Properties: the pa: and pa-no: IRIs that this block's JSON-LD context maps Norwegian source fields to
+# and that no EMODnet profile uses. rdfs:label is read from the IRI, rdfs:comment names the source field
+# and repeats the description from schema.yaml where it has one, rdfs:range follows the context's @type.
+# ---------------------------------------------------------------------------------------------------
+
+pa:designationDate a rdf:Property ;
+    rdfs:label "designation date"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field vernedato. Date of designation (epoch ms or ISO 8601)."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa:legalAct a rdf:Property ;
+    rdfs:label "legal act"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field verneforskrift."@en ;
+    rdfs:range rdfs:Resource ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa-no:iucn a rdf:Property ;
+    rdfs:label "iucn"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field iucn."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeNoIucn ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa-no:majorEcosystemType a rdf:Property ;
+    rdfs:label "major ecosystem type"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field majorEcosystemType."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeNoEcosystem ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa-no:municipality a rdf:Property ;
+    rdfs:label "municipality"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field kommune."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa-no:verneform a rdf:Property ;
+    rdfs:label "verneform"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field verneform."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeNoVerneform ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa:officialSiteName a rdf:Property ;
+    rdfs:label "official site name"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field offisieltNavn."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .

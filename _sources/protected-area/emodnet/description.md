@@ -16,10 +16,10 @@ EMODnet layer a source corresponds to, or how its fields and codes translate.
 
 | Block (`ogc.hosted.seadots.…`) | Role |
 |---|---|
-| `emodnet-protected-area` (this block) | Common Feature envelope and shared vocabularies: IUCN, country and ecosystem bound to INSPIRE / EU authority tables; SHACL for coded values |
-| `emodnet-protected-area.nationally-designated-area` | **Target** = EMODnet `nationallydesignatedareas` (36 attributes, EEA NatDA/CDDA), with the golden EMODnet records |
-| `emodnet-protected-area.rsc-mpa` | **Target** = EMODnet `marineprotectedareas` (17 attributes, `rsc` = HELCOM / OSPAR), with the golden EMODnet records |
-| `emodnet-protected-area.api-collection` | **API** profile of the collection description for the new EMODnet views |
+| `protected-area.emodnet` (this block) | Common Feature envelope and shared vocabularies: IUCN, country and ecosystem bound to INSPIRE / EU authority tables; SHACL for coded values |
+| `protected-area.emodnet-nationally-designated-area` | **Target** = EMODnet `nationallydesignatedareas` (36 attributes, EEA NatDA/CDDA), with the golden EMODnet records |
+| `protected-area.emodnet-rsc-mpa` | **Target** = EMODnet `marineprotectedareas` (17 attributes, `rsc` = HELCOM / OSPAR), with the golden EMODnet records |
+| `protected-area.emodnet-api-collection` | **API** profile of the collection description for the new EMODnet views |
 | `protected-area.source-norway-naturvernomrade` | **Source** profile, crosswalks (CSV + SKOS), transform, crosswalk derivation, contract test |
 | `protected-area.source-helcom-mpa` | **Source** profile (layers 54 and 190), transform with code classification and routing, contract test |
 | `protected-area.transform-report` | Schema of the `seadotsTransformReport` member every transform writes |
@@ -62,7 +62,7 @@ Each step is carried by a building block, and each block's description has the d
 - Each target ships a **golden example**, i.e. a real EMODnet record retrieved 30 Sep 2026.
 
 ### Step 2: Build the code crosswalks
-*Blocks: `emodnet-protected-area` (vocabulary.ttl), `source-norway-naturvernomrade` (crosswalk/).*
+*Blocks: `protected-area.emodnet` (vocabulary.ttl), `source-norway-naturvernomrade` (crosswalk/).*
 
 - Norwegian `verneform` (24 values) → EEA designation type (`NO01`…`NO53`, Eionet vocabulary).
 - `iucn` → `iucncatego` / `iucndesc` (EMODnet literals, bound to INSPIRE IUCNCategoriesValue).

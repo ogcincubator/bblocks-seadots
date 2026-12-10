@@ -5,9 +5,15 @@ examples:
       attributes verbatim from Miljødirektoratet's ArcGIS layer (retrieved 30 Sep 2026); geometry
       is each site's WGS 84 bounding box. Transforming it with `to-emodnet-nationally-designated-area`
       reproduces the EMODnet Tauterryggen record (reference records in
-      `emodnet-protected-area.nationally-designated-area`) on every mapped field, and reports for Møysalen
+      `protected-area.emodnet-nationally-designated-area`) on every mapped field, and reports for Møysalen
       the three fields where EMODnet itself is wrong (natdaid, designatio, iucncatego are swapped
       with the neighbouring landscape protection area in the EEA reporting chain).
     snippets:
       - language: geojson
         ref: examples/naturvern-omrade-source.geojson
+  - title: "Møysalen as served by the Seadots live proxy (source view)"
+    content: |-
+      Feature `28621` of the Seadots OGC API - Features collection `no-naturvernomrader`, retrieved 2026-12-03. pygeoapi's ESRI provider forwards the request to the Miljødirektoratet ArcGIS REST layer vern/MapServer/0 and returns its properties unchanged (dates as ArcGIS epoch milliseconds, `SHAPE.STArea()` in m²) with the true site boundary in WGS 84. The dataset is described by the record `no-naturvernomrader` (example of `linkeddata.marineProtectionRecord`); the same site in the EMODnet profile is an example of `protected-area.emodnet-nationally-designated-area`. Links point to the test instance (http://localhost:5000); re-export from the deployed instance to update them.
+    snippets:
+      - language: json
+        ref: examples/live-proxy-vv00002196-moysalen.geojson

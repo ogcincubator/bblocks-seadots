@@ -18,7 +18,7 @@ Does for the blocks under the given roots what the bblocks-postprocess CI does, 
   5. The shell contract tests in <block>/transform-tests/*.sh are run.
 
 Usage (from the repository root):
-    python tools/validate_protected_areas.py [_sources/emodnet-protected-area _sources/protected-area]
+    python tools/validate_protected_areas.py [_sources/protected-area]
 Requires: jsonschema, referencing, pyld, rdflib, pyshacl, pyyaml, requests (and jq for the shell tests).
 """
 import copy, hashlib, json, os, re, subprocess, sys, types
@@ -279,4 +279,4 @@ def main(roots):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1:] or [str(SOURCES / "emodnet-protected-area"), str(SOURCES / "protected-area")]))
+    sys.exit(main(sys.argv[1:] or [str(SOURCES / "protected-area")]))

@@ -1,0 +1,294 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix pa: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/> .
+@prefix pa-country: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/country/> .
+@prefix pa-iucn: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/iucn/> .
+@prefix eu-country: <http://publications.europa.eu/resource/authority/country/> .
+@prefix inspire-iucn: <http://inspire.ec.europa.eu/codelist/IUCNCategoriesValue/> .
+
+# Shared vocabulary bindings for the EMODnet-compliant protected-area profiles.
+# Code values are the literal strings EMODnet publishes (queried from the
+# EMODnet Human Activities WFS with GetPropertyValue, 30 Sep 2026); each is bound
+# to an external authority so that the flat EMODnet strings can be lifted to IRIs.
+
+pa:schemeIUCN a skos:ConceptScheme ;
+    skos:prefLabel "IUCN management categories as encoded in EMODnet iucncatego"@en .
+
+pa-iucn:Ia a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "Ia" ;
+    skos:prefLabel "Strict Nature Reserve"@en ; skos:exactMatch inspire-iucn:strictNatureReserve .
+pa-iucn:Ib a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "Ib" ;
+    skos:prefLabel "Wilderness Area"@en ; skos:exactMatch inspire-iucn:wildernessArea .
+pa-iucn:II a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "II" ;
+    skos:prefLabel "National Park"@en ; skos:exactMatch inspire-iucn:nationalPark .
+pa-iucn:III a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "III" ;
+    skos:prefLabel "Natural Monument or Feature"@en ; skos:exactMatch inspire-iucn:naturalMonument .
+pa-iucn:IV a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "IV" ;
+    skos:prefLabel "Habitat/Species Management Area"@en ; skos:exactMatch inspire-iucn:habitatSpeciesManagementArea .
+pa-iucn:V a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "V" ;
+    skos:prefLabel "Protected Landscape/ Seascape"@en ; skos:exactMatch inspire-iucn:protectedLandscapeOrSeascape .
+pa-iucn:VI a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "VI" ;
+    skos:prefLabel "Protected area with sustainable use of natural resources"@en ; skos:exactMatch inspire-iucn:managedResourceProtectedArea .
+pa-iucn:notReported a skos:Concept ; skos:inScheme pa:schemeIUCN ; skos:notation "notReported" ;
+    skos:prefLabel "Not reported"@en .
+
+pa:schemeCountry a skos:ConceptScheme ;
+    skos:prefLabel "Countries as encoded in EMODnet protected-area layers (alpha-2 code and English name)"@en .
+
+pa-country:NO a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "NO" ; skos:prefLabel "Norway"@en ; skos:exactMatch eu-country:NOR .
+pa-country:DK a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "DK" ; skos:prefLabel "Denmark"@en ; skos:exactMatch eu-country:DNK .
+pa-country:EE a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "EE" ; skos:prefLabel "Estonia"@en ; skos:exactMatch eu-country:EST .
+pa-country:FI a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "FI" ; skos:prefLabel "Finland"@en ; skos:exactMatch eu-country:FIN .
+pa-country:DE a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "DE" ; skos:prefLabel "Germany"@en ; skos:exactMatch eu-country:DEU .
+pa-country:LV a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "LV" ; skos:prefLabel "Latvia"@en ; skos:exactMatch eu-country:LVA .
+pa-country:LT a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "LT" ; skos:prefLabel "Lithuania"@en ; skos:exactMatch eu-country:LTU .
+pa-country:PL a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "PL" ; skos:prefLabel "Poland"@en ; skos:exactMatch eu-country:POL .
+pa-country:RU a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "RU" ; skos:prefLabel "Russia"@en ; skos:exactMatch eu-country:RUS .
+pa-country:SE a skos:Concept ; skos:inScheme pa:schemeCountry ; skos:notation "SE" ; skos:prefLabel "Sweden"@en ; skos:exactMatch eu-country:SWE .
+
+pa:schemeEcosystem a skos:ConceptScheme ;
+    skos:prefLabel "Major ecosystem type as encoded in EMODnet majorecosy"@en .
+
+pa:ecosystem-marine a skos:Concept ; skos:inScheme pa:schemeEcosystem ; skos:prefLabel "Marine"@en ; skos:notation "Marine" .
+pa:ecosystem-marine-and-terrestrial a skos:Concept ; skos:inScheme pa:schemeEcosystem ; skos:prefLabel "Marine and terrestrial"@en ; skos:notation "Marine and terrestrial" .
+pa:ecosystem-terrestrial a skos:Concept ; skos:inScheme pa:schemeEcosystem ; skos:prefLabel "Terrestrial"@en ; skos:notation "Terrestrial" .
+
+# ---------------------------------------------------------------------------------------------------
+# Properties: the pa: IRIs that the EMODnet profiles' JSON-LD contexts map their attributes to
+# (nationally-designated-area, rsc-mpa). rdfs:label is read from the IRI, rdfs:comment names the
+# EMODnet layer field and repeats the description from the profile's schema.yaml where it has one,
+# rdfs:range follows the context's @type. Source-specific properties are defined by the source blocks.
+# ---------------------------------------------------------------------------------------------------
+
+pa:coastalOrMarine a rdf:Property ;
+    rdfs:label "coastal or marine"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field coast_mar. 1 when the site is coastal or marine. EMODnet keeps only such sites."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:conventionSiteCode a rdf:Property ;
+    rdfs:label "convention site code"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field code. MPA identifier in the convention's database (HELCOM MPA database id / OSPAR code). EMODnet types it xsd:long, so non-numeric codes are not admissible here."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:countryName a rdf:Property ;
+    rdfs:label "country name"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field country. Country name in English, as published by EMODnet."@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field country. Country name in English (Denmark, Estonia, Finland, Germany, Latvia, Lithuania, Poland, Russia, Sweden; Norway etc. for OSPAR)."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:designationLabel a rdf:Property ;
+    rdfs:label "designation label"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field designatio."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:designationStatus a rdf:Property ;
+    rdfs:label "designation status"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field designated."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:designationType a rdf:Property ;
+    rdfs:label "designation type"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field designatio. EEA designation type code, bound to http://dd.eionet.europa.eu/vocabulary/cdda/designationTypeCodeValue/{code}."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso <http://dd.eionet.europa.eu/vocabulary/cdda/designationTypeCodeValue> ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:eeaRowId a rdf:Property ;
+    rdfs:label "eea row id"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field id. EEA database row id. Not derivable from national sources; null in the Seadots view. In the JSON-LD uplift it is renamed to `_emodnetRowId` first (semantic-uplift.yaml), because under the GeoJSON `@nest` context `id` would be the Feature's own `@id`."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:eeaSiteId a rdf:Property ;
+    rdfs:label "eea site id"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field natdaid. EEA site identifier (Norwegian source field cddaId). Null for sites not yet reported to the EEA."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:establishmentYear a rdf:Property ;
+    rdfs:label "establishment year"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field status_yr. Year of establishment."@en ;
+    rdfs:range xsd:gYear ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:geometryType a rdf:Property ;
+    rdfs:label "geometry type"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field geomtype."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:gisArea a rdf:Property ;
+    rdfs:label "gis area"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field gis_area."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:gisMarineArea a rdf:Property ;
+    rdfs:label "gis marine area"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field gis_m_area."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:identifierNamespace a rdf:Property ;
+    rdfs:label "identifier namespace"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field namespace. INSPIRE namespace of the local identifier."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:iucnCategory a rdf:Property ;
+    rdfs:label "iucn category"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field iucncatego."@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field iucn_cat."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeIUCN ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:iucnCategoryLabel a rdf:Property ;
+    rdfs:label "iucn category label"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field iucndesc."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:iucnCategoryReference a rdf:Property ;
+    rdfs:label "iucn category reference"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field iucnlink."@en ;
+    rdfs:range rdfs:Resource ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:legalFoundationYear a rdf:Property ;
+    rdfs:label "legal foundation year"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field legalfound. Year of the legal act that designated the site."@en ;
+    rdfs:range xsd:gYear ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:majorEcosystemType a rdf:Property ;
+    rdfs:label "major ecosystem type"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field majorecosy."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:managementAuthority a rdf:Property ;
+    rdfs:label "management authority"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field mang_auth."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:managementStatus a rdf:Property ;
+    rdfs:label "management status"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field status. For rsc = HELCOM, the HELCOM management status."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:marineAreaPercent a rdf:Property ;
+    rdfs:label "marine area percent"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field marinearea. Marine share of the site area, in per cent."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:nationalSiteId a rdf:Property ;
+    rdfs:label "national site id"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field nationalid. National site identifier (Norway naturvernId, e.g. VV00003080)."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:originalSiteName a rdf:Property ;
+    rdfs:label "original site name"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field orig_name."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:protectedSiteLocalId a rdf:Property ;
+    rdfs:label "protected site local id"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field pslocalid."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:protectedSiteNamespace a rdf:Property ;
+    rdfs:label "protected site namespace"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field psnamespac."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:protectedSiteVersionId a rdf:Property ;
+    rdfs:label "protected site version id"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field psversioni."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:regionCode a rdf:Property ;
+    rdfs:label "region code"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field regioncode. Reporting region code; for Norway equal to the country code."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:regionalSeaConvention a rdf:Property ;
+    rdfs:label "regional sea convention"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field rsc. Regional Sea Convention that reported the MPA."@en ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportedArea a rdf:Property ;
+    rdfs:label "reported area"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field rep_area."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportedMarineArea a rdf:Property ;
+    rdfs:label "reported marine area"@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field rep_m_area."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportingDataset a rdf:Property ;
+    rdfs:label "reporting dataset"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field metadata_v. EEA reporting-chain field (URL of the reported dataset snapshot). See the description for how the Seadots view fills it."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportingDate a rdf:Property ;
+    rdfs:label "reporting date"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field metadata_b. EEA reporting-chain field (date, ISO 8601, optionally suffixed with Z)."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportingFlag a rdf:Property ;
+    rdfs:label "reporting flag"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field metadata_f."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportingNote a rdf:Property ;
+    rdfs:label "reporting note"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field metadata_1."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:reportingStatus a rdf:Property ;
+    rdfs:label "reporting status"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field metadata_s."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:shapeAreaSquareDegrees a rdf:Property ;
+    rdfs:label "shape area square degrees"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field shape_area. Area in square degrees, computed planar on the CRS84 geometry (as EMODnet does)."@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field shape_area. Area in square degrees, computed planar on the CRS84 geometry."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:shapeLengthDegrees a rdf:Property ;
+    rdfs:label "shape length degrees"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field shape_leng. Perimeter in degrees, computed planar on the CRS84 geometry (as EMODnet does)."@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field shape_leng. Perimeter in degrees, computed planar on the CRS84 geometry."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:siteAreaHectares a rdf:Property ;
+    rdfs:label "site area hectares"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field sitearea. Site area in hectares."@en ;
+    rdfs:range xsd:double ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:siteName a rdf:Property ;
+    rdfs:label "site name"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field sitename."@en ;
+    rdfs:comment "EMODnet layer marineprotectedareas, field name."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:spatialDataAccess a rdf:Property ;
+    rdfs:label "spatial data access"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field spatialdat."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:spatialResolution a rdf:Property ;
+    rdfs:label "spatial resolution"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field spatialres."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .
+
+pa:versionId a rdf:Property ;
+    rdfs:label "version id"@en ;
+    rdfs:comment "EMODnet layer nationallydesignatedareas, field versionid."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet> .

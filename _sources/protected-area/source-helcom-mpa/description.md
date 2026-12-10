@@ -7,7 +7,7 @@
 | `helcom-live-mpas` | 54 *HELCOM MPAs* | one row per MPA | `MPA_ID`, the HELCOM MPA database id |
 | `helcom-live-mpa-network-2026` | 190 *Baltic Sea MPA network 2026* | one row per polygon (3,537 rows on 30 Sep 2026) | `Code`, which mixes four schemes |
 
-**Target:** `emodnet-protected-area.rsc-mpa` with `rsc = HELCOM`, the same shape as
+**Target:** `protected-area.emodnet-rsc-mpa` with `rsc = HELCOM`, the same shape as
 EMODnet's `marineprotectedareas`.
 
 ## Field mapping (layer 54)

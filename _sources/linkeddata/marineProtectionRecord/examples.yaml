@@ -8,3 +8,17 @@ examples:
     snippets:
       - language: json
         ref: examples/navigator-record.json
+  - title: "Seadots record of the Naturvernområder source view (live ArcGIS proxy)"
+    content: |-
+      The record served by the Seadots pygeoapi instance (OGC API - Records, collection `seadots-records`, retrieved 2026-12-03) for the OGC API - Features collection that proxies the Miljødirektoratet ArcGIS layer with the source's own properties. Its `items` links give the features; `describedby` links point to the feature profile `protected-area.source-norway-naturvernomrade`; a `related` link points to the record of the EMODnet view. Links point to the test instance (http://localhost:5000); re-export from the deployed instance to update them.
+    base-uri: http://localhost:5000/collections/seadots-records/items/
+    snippets:
+      - language: json
+        ref: examples/seadots-naturvernomrader-source-record.json
+  - title: "Seadots record of the Naturvernområder EMODnet view (live, transformed by a building block)"
+    content: |-
+      The record served by the Seadots pygeoapi instance (OGC API - Records, collection `seadots-records`, retrieved 2026-12-03) for the OGC API - Features collection that serves the same live layer transformed into the profile `protected-area.emodnet-nationally-designated-area`. A `prov:wasDerivedFrom` link points to the record of the source view, and `describedby` links to the target profile and to the transform. Links point to the test instance (http://localhost:5000); re-export from the deployed instance to update them.
+    base-uri: http://localhost:5000/collections/seadots-records/items/
+    snippets:
+      - language: json
+        ref: examples/seadots-naturvernomrader-emodnet-nda-record.json

@@ -26,3 +26,15 @@
   snippets:
     - language: json
       ref: examples/harvest-timeseries-scen-m3-catalog-item.json
+- title: "Seadots STAC item of the Naturvernområder source view (live ArcGIS proxy)"
+  description: |-
+    STAC Item from the static catalogue of the Seadots pygeoapi instance (`/stac/seadots-stac`, generated 2026-12-03) for the live proxy of the Miljødirektoratet ArcGIS layer with the source's own properties (`role: data`). Its assets are the OGC API - Features collection of the view; an `alternate` link points to the same dataset as an OGC API - Records record (example of `linkeddata.marineProtectionRecord`). Relative links of the static catalogue are given as the URLs under which the instance serves them. It declares the CF extension but carries no CF fields: the dataset has no CF variables. Links point to the test instance (http://localhost:5000); re-export from the deployed instance to update them.
+  snippets:
+    - language: json
+      ref: examples/seadots-naturvernomrader-source-stac-item.json
+- title: "Seadots STAC item of the Naturvernområder EMODnet view (transformed by a building block)"
+  description: |-
+    STAC Item from the static catalogue of the Seadots pygeoapi instance (`/stac/seadots-stac`, generated 2026-12-03) for the same layer transformed into `protected-area.emodnet-nationally-designated-area` (`role: output`, `derivedFrom` and a `derived_from` link to the source item). Its assets are the OGC API - Features collection of the view; an `alternate` link points to the same dataset as an OGC API - Records record (example of `linkeddata.marineProtectionRecord`). Relative links of the static catalogue are given as the URLs under which the instance serves them. It declares the CF extension but carries no CF fields: the dataset has no CF variables. Links point to the test instance (http://localhost:5000); re-export from the deployed instance to update them.
+  snippets:
+    - language: json
+      ref: examples/seadots-naturvernomrader-emodnet-nda-stac-item.json

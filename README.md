@@ -85,10 +85,10 @@ Blocks are organised into the groups below, using the `group` field in each bloc
 
 ### Protected Areas
 
-- [EMODnet-compliant protected area (common)](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.emodnet-protected-area)
-- [EMODnet-compliant nationally designated area](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.emodnet-protected-area.nationally-designated-area)
-- [EMODnet-compliant Regional Sea Convention MPA](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.emodnet-protected-area.rsc-mpa)
-- [EMODnet-view collection description](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.emodnet-protected-area.api-collection)
+- [EMODnet-compliant protected area (common)](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet)
+- [EMODnet-compliant nationally designated area](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area)
+- [EMODnet-compliant Regional Sea Convention MPA](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-rsc-mpa)
+- [EMODnet-view collection description](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-api-collection)
 - [HELCOM MPA source profile with EMODnet transform](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-helcom-mpa)
 - [Norwegian protected sites (Naturvernområder) source profile with EMODnet transform](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade)
 - [Protected-area transform report](https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.transform-report)

@@ -4,8 +4,8 @@ set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 out=$(mktemp); trap 'rm -f "$out"' EXIT
 python3 "$here/transforms/to_emodnet_nda.py" "$here/examples/naturvern-omrade-source.geojson" \
-  --retrieved 2026-09-30 --emodnet-reference "$here/../../emodnet-protected-area/nationally-designated-area/examples/emodnet-reference-no.geojson" > "$out"
-ref="$here/../../emodnet-protected-area/nationally-designated-area/examples/emodnet-reference-no.geojson"
+  --retrieved 2026-09-30 --emodnet-reference "$here/../emodnet-nationally-designated-area/examples/emodnet-reference-no.geojson" > "$out"
+ref="$here/../emodnet-nationally-designated-area/examples/emodnet-reference-no.geojson"
 
 # 1. Every feature carries exactly the 34 EMODnet attributes (+ none of the source's own fields).
 jq -e 'all(.features[]; (.properties|keys|length) == 34 and (.properties|has("verneform")|not))' "$out" >/dev/null

@@ -6,7 +6,7 @@ Input : GeoJSON FeatureCollection in CRS84 as served by the Seadots pygeoapi col
         `helcom-live-mpa-network-2026` (layer 190, "Baltic Sea MPA network 2026").
         The layer is detected per feature from its fields.
 Output: GeoJSON FeatureCollection validating against
-        ogc.hosted.seadots.emodnet-protected-area.rsc-mpa, plus a `seadotsTransformReport`
+        ogc.hosted.seadots.protected-area.emodnet-rsc-mpa, plus a `seadotsTransformReport`
         member that routes layer-190 rows which are not HELCOM MPA ids to the EMODnet layer
         where they belong (natura2000areas / nationallydesignatedareas) instead of
         forcing them into this profile.
