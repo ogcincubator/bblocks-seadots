@@ -61314,8 +61314,8 @@ repetitions ticks current_herring_season current_management_season current_TAC_h
 @prefix geo: <http://www.opengis.net/ont/geosparql#> .
 @prefix indo: <https://w3id.org/indicators/marine/obs/> .
 @prefix indp: <https://w3id.org/indicators/marine/parameters/> .
-@prefix ns1: <https://w3id.org/ogc/hosted/seadots/swedish-dt/$> .
-@prefix ns2: <http://qudt.org/schema/qudt/> .
+@prefix ns1: <http://qudt.org/schema/qudt/> .
+@prefix ns2: <https://w3id.org/ogc/hosted/seadots/swedish-dt/$> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
@@ -61334,17 +61334,17 @@ repetitions ticks current_herring_season current_management_season current_TAC_h
                                 6.58e+01 ;
                             :crs [ a :GeographicCRS ;
                                     csvw:name "WGS 84 (CRS84)" ;
-                                    ns1:schema "https://proj.org/schemas/v0.7/projjson.schema.json" ;
+                                    ns2:schema "https://proj.org/schemas/v0.7/projjson.schema.json" ;
                                     :area "World." ;
                                     :bbox [ :east_longitude 180 ;
                                             :north_latitude 90 ;
                                             :south_latitude -90 ;
                                             :west_longitude -180 ] ;
-                                    :coordinate_system [ :axis [ ns2:unit <file:///github/workspace/degree> ;
+                                    :coordinate_system [ :axis [ ns1:unit <file:///github/workspace/degree> ;
                                                     csvw:name "Geodetic latitude" ;
                                                     :abbreviation "Lat" ;
                                                     :direction "north" ],
-                                                [ ns2:unit <file:///github/workspace/degree> ;
+                                                [ ns1:unit <file:///github/workspace/degree> ;
                                                     csvw:name "Geodetic longitude" ;
                                                     :abbreviation "Lon" ;
                                                     :direction "east" ] ;
@@ -61354,26 +61354,33 @@ repetitions ticks current_herring_season current_management_season current_TAC_h
                                             :ellipsoid [ csvw:name "WGS 84" ;
                                                     :inverse_flattening 2.982572e+02 ;
                                                     :semi_major_axis 6378137 ] ;
-                                            :members [ csvw:name "World Geodetic System 1984 (G1674)" ],
-                                                [ csvw:name "World Geodetic System 1984 (G730)" ],
-                                                [ csvw:name "World Geodetic System 1984 (Transit)" ],
+                                            :members [ csvw:name "World Geodetic System 1984 (G1150)" ],
+                                                [ csvw:name "World Geodetic System 1984 (G1674)" ],
+                                                [ csvw:name "World Geodetic System 1984 (G1762)" ],
                                                 [ csvw:name "World Geodetic System 1984 (G2139)" ],
                                                 [ csvw:name "World Geodetic System 1984 (G2296)" ],
-                                                [ csvw:name "World Geodetic System 1984 (G1150)" ],
-                                                [ csvw:name "World Geodetic System 1984 (G1762)" ],
-                                                [ csvw:name "World Geodetic System 1984 (G873)" ] ] ;
+                                                [ csvw:name "World Geodetic System 1984 (G730)" ],
+                                                [ csvw:name "World Geodetic System 1984 (G873)" ],
+                                                [ csvw:name "World Geodetic System 1984 (Transit)" ] ] ;
                                     :scope "Not known." ] ;
                             :edges "planar" ;
                             :exampleGeometryGeoJSON [ a <http://www.opengis.net/ont/sf#Polygon> ;
-                                    :coordinates "[16.4, 59.0]",
-                                        "[17.0, 57.0]",
-                                        "[17.6, 63.0]",
-                                        "[19.0, 65.8]",
-                                        "[19.2, 57.0]",
-                                        "[20.6, 58.1]",
-                                        "[21.6, 60.3]",
-                                        "[21.8, 65.8]",
-                                        "[22.5, 63.4]" ] ;
+                                    :coordinates 1.64e+01,
+                                        1.7e+01,
+                                        1.76e+01,
+                                        1.9e+01,
+                                        1.92e+01,
+                                        2.06e+01,
+                                        2.16e+01,
+                                        2.18e+01,
+                                        2.25e+01,
+                                        5.7e+01,
+                                        5.81e+01,
+                                        5.9e+01,
+                                        6.03e+01,
+                                        6.3e+01,
+                                        6.34e+01,
+                                        6.58e+01 ] ;
                             :geometry_types "Polygon" ;
                             :orientation "counterclockwise" ] ] ;
             :primary_column "geometry" ;

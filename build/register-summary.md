@@ -116,13 +116,13 @@ The four interchangeable ways a fuzzy cognitive map and its solution can be plac
 
 Specialised property relationship profile for declaring that a source property is an explicit term in the canonical equation of a derived target property.
 
-### `ogc.hosted.seadots.emodnet-protected-area.api-collection` — EMODnet-view collection description
+### `ogc.hosted.seadots.protected-area.emodnet-api-collection` — EMODnet-view collection description
 
 **Type:** schema
 
 Profile of the OGC API - Features collection description for collections that serve an EMODnet-compliant view of a national or regional source. Requires links to the EMODnet profile (rel=profile), the item schema (describedby), queryables, the source collection it is derived from, the corresponding EMODnet Human Activities layer and the source licence.
 
-### `ogc.hosted.seadots.emodnet-protected-area` — EMODnet-compliant protected area (common)
+### `ogc.hosted.seadots.protected-area.emodnet` — EMODnet-compliant protected area (common)
 
 **Type:** schema
 
@@ -158,13 +158,13 @@ GeoJSON Feature type for a marine managed area in the ProtectedSeas Navigator da
 
 Result of iterating a fuzzy cognitive map to convergence: the equilibrium states found, their componentwise numerical spread, and whether the search succeeded. Source-faithful to the DeterministicFCMSolution struct of FuzzyCognitiveMapTools.jl.
 
-### `ogc.hosted.seadots.emodnet-protected-area.nationally-designated-area` — EMODnet-compliant nationally designated area
+### `ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area` — EMODnet-compliant nationally designated area
 
 **Type:** schema
 
 GeoJSON Feature profile reproducing the 36-attribute schema of the EMODnet Human Activities layer emodnet:nationallydesignatedareas (EEA Nationally Designated Areas) with unchanged field names and types. Target profile for publishing Norwegian protected sites (Miljødirektoratet Naturvernområder) through OGC API - Features in EMODnet form.
 
-### `ogc.hosted.seadots.emodnet-protected-area.rsc-mpa` — EMODnet-compliant Regional Sea Convention MPA
+### `ogc.hosted.seadots.protected-area.emodnet-rsc-mpa` — EMODnet-compliant Regional Sea Convention MPA
 
 **Type:** schema
 

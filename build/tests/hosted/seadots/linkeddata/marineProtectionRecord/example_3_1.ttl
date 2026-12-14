@@ -1,0 +1,140 @@
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix thns: <https://w3id.org/ogc/stac/themes/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vcard: <http://www.w3.org/2006/vcard/ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda> a dcat:Dataset,
+        geojson:Feature ;
+    dcterms:conformsTo <http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core> ;
+    dcterms:created "2026-12-03T21:04:49Z" ;
+    dcterms:description "The marine protected sites of the Miljødirektoratet dataset Naturvernområder, transformed on request from the live source into the EMODnet nationallydesignatedareas attribute set, as profiled by the OGC building block protected-area.emodnet-nationally-designated-area. The transform (to-emodnet-nationally-designated-area of protected-area.source-norway-naturvernomrade) maps verneform to the EEA designation type, recodes IUCN category and ecosystem, converts the area to hectares and keeps sites not yet reported to the EEA with natdaid null. Nothing is stored: every response is computed from the source." ;
+    dcterms:modified "2026-12-03T21:04:49Z" ;
+    dcterms:temporal [ time:hasTime ( "1914-11-06T00:00:00Z" ".." ) ] ;
+    dcterms:title "Norwegian marine protected sites - EMODnet nationally designated areas view" ;
+    schema1:citation "Miljødirektoratet: Naturvernområder. Licensed under NLOD 2.0. Retrieved through the SeaDOTs OGC API (http://localhost:5000)." ;
+    schema1:isAccessibleForFree true ;
+    rdfs:seeAlso [ rdfs:label "The same dataset as a STAC Item (profile catalog-data)" ;
+            dcterms:format "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader-emodnet-nda> ],
+        [ rdfs:label "Marine protected sites, EMODnet properties (GeoJSON)" ;
+            dcterms:format "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/items> ;
+            oa:hasTarget <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=json> ],
+        [ rdfs:label "Marine protected sites, EMODnet properties: national parks (designatio NO01)" ;
+            dcterms:format "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/items> ;
+            oa:hasTarget <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=json&designatio=NO01> ],
+        [ rdfs:label "This document as JSON" ;
+            dcterms:format "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/self> ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda?f=json> ],
+        [ rdfs:label "Derived from: the source view" ;
+            dcterms:format "application/geo+json" ;
+            ns1:relation prov:wasDerivedFrom ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records/items/no-naturvernomrader?f=json> ],
+        [ rdfs:label "Seadots dataset records" ;
+            dcterms:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/collection> ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records> ],
+        [ rdfs:label "The landing page of this server as JSON" ;
+            dcterms:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <http://localhost:5000?f=json> ],
+        [ rdfs:label "Collection description" ;
+            dcterms:format "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/service> ;
+            oa:hasTarget <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda?f=json> ],
+        [ rdfs:label "This document as RDF (JSON-LD)" ;
+            dcterms:format "application/ld+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda?f=jsonld> ],
+        [ rdfs:label "Feature profile: JSON Schema" ;
+            dcterms:format "application/schema+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/emodnet-nationally-designated-area/schema.json> ],
+        [ rdfs:label "Queryable properties" ;
+            dcterms:format "application/schema+json" ;
+            ns1:relation <http://www.opengis.net/def/rel/ogc/1.0/queryables> ;
+            oa:hasTarget <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/queryables?f=json> ],
+        [ rdfs:label "This document as HTML" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda?f=html> ],
+        [ rdfs:label "Feature profile: OGC building block protected-area.emodnet-nationally-designated-area" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area> ],
+        [ rdfs:label "Source metadata (Geonorge)" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://kartkatalog.geonorge.no/metadata/5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4> ],
+        [ rdfs:label "Transform to-emodnet-nationally-designated-area (OGC building block protected-area.source-norway-naturvernomrade)" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ],
+        [ rdfs:label "Marine protected sites, EMODnet properties (HTML)" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/items> ;
+            oa:hasTarget <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=html> ],
+        [ rdfs:label "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Miljødirektoratet" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/license> ;
+            oa:hasTarget <https://data.norge.no/nlod/en/2.0> ],
+        [ rdfs:label "The landing page of this server as HTML" ;
+            dcterms:format "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <http://localhost:5000?f=html> ] ;
+    dcat:contactPoint [ rdfs:seeAlso [ dcterms:format "text/html" ;
+                    ns1:relation <http://www.iana.org/assignments/relation/about> ;
+                    oa:hasTarget <https://www.miljodirektoratet.no> ] ;
+            vcard:hasEmail "post@miljodir.no" ;
+            vcard:organization-name "Miljødirektoratet (Norwegian Environment Agency)" ;
+            vcard:role "creator",
+                "owner" ],
+        [ rdfs:seeAlso [ dcterms:format "text/html" ;
+                    ns1:relation <http://www.iana.org/assignments/relation/about> ;
+                    oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/> ] ;
+            vcard:organization-name "SeaDOTs project, WP1 Data" ;
+            vcard:role "distributor",
+                "processor" ] ;
+    dcat:keyword "CDDA",
+        "EEA designation type",
+        "EMODnet",
+        "IUCN",
+        "Norway",
+        "live",
+        "marine protected areas",
+        "nationally designated areas",
+        "transformed" ;
+    dcat:license "NLOD-2.0" ;
+    dcat:rights "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Miljødirektoratet" ;
+    geojson:geometry [ a geojson:Polygon ;
+            geojson:coordinates ( ( ( -9.68e+00 5.796e+01 ) ( 3.469e+01 5.796e+01 ) ( 3.469e+01 8.103e+01 ) ( -9.68e+00 8.103e+01 ) ( -9.68e+00 5.796e+01 ) ) ) ] ;
+    rec:format [ rec:mediaType "application/geo+json" ;
+            rec:name "GeoJSON" ],
+        [ rec:mediaType "application/ld+json" ;
+            rec:name "JSON-LD" ],
+        [ rec:mediaType "text/html" ;
+            rec:name "HTML" ] ;
+    rec:language [ skos:prefLabel "Norwegian" ;
+            rec:languageCode "no" ] ;
+    rec:scopedIdentifier [ rec:id "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4" ;
+            rec:scheme "https://www.geonorge.no/metadata" ] ;
+    rec:themes [ thns:concepts <http://inspire.ec.europa.eu/theme/ps> ;
+            thns:scheme "http://inspire.ec.europa.eu/theme" ] .
+
+<http://inspire.ec.europa.eu/theme/ps> dcterms:title "Protected sites" ;
+    thns:id "ps"^^xsd:string .
+

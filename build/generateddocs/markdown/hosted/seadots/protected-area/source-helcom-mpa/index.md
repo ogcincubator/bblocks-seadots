@@ -18,7 +18,7 @@ Source-faithful profile of HELCOM marine protected areas (HELCOM MADS layer 54 '
 | `helcom-live-mpas` | 54 *HELCOM MPAs* | one row per MPA | `MPA_ID`, the HELCOM MPA database id |
 | `helcom-live-mpa-network-2026` | 190 *Baltic Sea MPA network 2026* | one row per polygon (3,537 rows on 30 Sep 2026) | `Code`, which mixes four schemes |
 
-**Target:** `emodnet-protected-area.rsc-mpa` with `rsc = HELCOM`, the same shape as
+**Target:** `protected-area.emodnet-rsc-mpa` with `rsc = HELCOM`, the same shape as
 EMODnet's `marineprotectedareas`.
 
 ## Field mapping (layer 54)
@@ -68,7 +68,7 @@ to EEA designation types would be a separate crosswalk per country, similar to t
 ## Examples
 
 ### HELCOM MPAs (layer 54)
-Hatter Barn (DK) and Jasmund National Park (DE), attributes verbatim from HELCOM MADS layer 54 (retrieved 30 Sep 2026); geometry is each site's WGS 84 bounding box. Transformed with `to-emodnet-rsc-mpa`, both equal the EMODnet reference records of `emodnet-protected-area.rsc-mpa` on every attribute except the geometry-derived shape_leng / shape_area.
+Hatter Barn (DK) and Jasmund National Park (DE), attributes verbatim from HELCOM MADS layer 54 (retrieved 30 Sep 2026); geometry is each site's WGS 84 bounding box. Transformed with `to-emodnet-rsc-mpa`, both equal the EMODnet reference records of `protected-area.emodnet-rsc-mpa` on every attribute except the geometry-derived shape_leng / shape_area.
 
 #### geojson
 ```geojson
@@ -791,7 +791,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.protected-area.source-helcom-mpa
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-10'
 
 ```
 

@@ -356,13 +356,13 @@ a service.
     dcterms:hasVersion "0.1.0" ;
     dcterms:method "Iterate x <- f(transpose(W) x) from num_trials random initial states; cluster the converged endpoints; report per-cluster centroids and componentwise spread." ;
     dcterms:title "Fuzzy cognitive map solver (FuzzyCognitiveMapTools.jl)" ;
-    rdfs:seeAlso [ rdfs:label "FuzzyCognitiveMapTools.jl source repository" ;
+    rdfs:seeAlso [ dcterms:format "application/schema+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.fcm-workflow> ],
+        [ rdfs:label "FuzzyCognitiveMapTools.jl source repository" ;
             dcterms:format "text/html" ;
             ns1:relation <http://www.iana.org/assignments/relation/related> ;
-            oa:hasTarget <https://gitlab.sintef.no/seadots-eu-project/tools/fuzzycognitivemaptools.jl> ],
-        [ dcterms:format "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.fcm-workflow> ] ;
+            oa:hasTarget <https://gitlab.sintef.no/seadots-eu-project/tools/fuzzycognitivemaptools.jl> ] ;
     dcat:keyword "digital-twin",
         "fuzzy-cognitive-map",
         "open-science",
@@ -375,14 +375,14 @@ a service.
             dcterms:description "The fuzzy cognitive map to solve. Self-contained: it carries its own activation specification." ;
             seadots:required true ;
             seadots:role "map" ] ;
-    apkg:outputs [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.fcm-solution> ;
-            dcterms:description "Equilibria of one map. Index-aligned with that map's vertex order and uninterpretable without it." ;
-            seadots:required true ;
-            seadots:role "equilibria" ],
-        [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.fcm-sequence> ;
+    apkg:outputs [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.fcm-sequence> ;
             dcterms:description "Produced only when the solver is applied stepwise over a time-indexed series of maps." ;
             seadots:required false ;
-            seadots:role "sequence" ] ;
+            seadots:role "sequence" ],
+        [ dcterms:conformsTo <file:///github/workspace/ogc.hosted.seadots.fcm-solution> ;
+            dcterms:description "Equilibria of one map. Index-aligned with that map's vertex order and uninterpretable without it." ;
+            seadots:required true ;
+            seadots:role "equilibria" ] ;
     seadots:itemType "record" ;
     fcm:solverCapability [ seadots:executionParameters [ seadots:clusteringTolerance 1e-06 ;
                     seadots:convergenceTolerance 1e-10 ;
@@ -714,24 +714,87 @@ x-jsonld-extra-terms:
       '@base': http://example.com/variables/
       '@vocab': https://www.opengis.net/def/ogc-api/records/
   wasInfluencedBy:
+    x-jsonld-context:
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasInfluencedBy
     x-jsonld-type: '@id'
   qualifiedInfluence:
+    x-jsonld-context:
+      influencer:
+        '@context':
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#influencer
+        '@type': '@id'
+      activity:
+        '@context':
+          wasAssociatedWith:
+            '@context':
+              rel:
+                '@context':
+                  '@base': http://www.iana.org/assignments/relation/
+                '@id': http://www.iana.org/assignments/relation
+                '@type': '@id'
+              type: http://purl.org/dc/terms/type
+              hreflang: http://purl.org/dc/terms/language
+              title: http://www.w3.org/2000/01/rdf-schema#label
+              length: http://purl.org/dc/terms/extent
+            '@id': http://www.w3.org/ns/prov#wasAssociatedWith
+            '@type': '@id'
+        '@id': http://www.w3.org/ns/prov#activity
+        '@type': '@id'
+      agent:
+        '@context':
+          rel:
+            '@context':
+              '@base': http://www.iana.org/assignments/relation/
+            '@id': http://www.iana.org/assignments/relation
+            '@type': '@id'
+          type: http://purl.org/dc/terms/type
+          hreflang: http://purl.org/dc/terms/language
+          title: http://www.w3.org/2000/01/rdf-schema#label
+          length: http://purl.org/dc/terms/extent
+        '@id': http://www.w3.org/ns/prov#agent
+        '@type': '@id'
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedInfluence
     x-jsonld-type: '@id'
   hadMember:
     x-jsonld-id: http://www.w3.org/ns/prov#hadMember
     x-jsonld-type: '@id'
   provType: '@type'
-  featureType: '@type'
-  entityType: '@type'
-  has_provenance:
-    x-jsonld-id: http://purl.org/dc/terms/provenance
+  entityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
     x-jsonld-type: '@id'
+  name: http://www.w3.org/2000/01/rdf-schema#label
   wasGeneratedBy:
     x-jsonld-id: http://www.w3.org/ns/prov#wasGeneratedBy
     x-jsonld-type: '@id'
   wasAttributedTo:
+    x-jsonld-context:
+      rel:
+        '@context':
+          '@base': http://www.iana.org/assignments/relation/
+        '@id': http://www.iana.org/assignments/relation
+        '@type': '@id'
+      type: http://purl.org/dc/terms/type
+      hreflang: http://purl.org/dc/terms/language
+      title: http://www.w3.org/2000/01/rdf-schema#label
+      length: http://purl.org/dc/terms/extent
     x-jsonld-id: http://www.w3.org/ns/prov#wasAttributedTo
     x-jsonld-type: '@id'
   wasDerivedFrom:
@@ -755,6 +818,9 @@ x-jsonld-extra-terms:
   wasRevisionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#wasRevisionOf
     x-jsonld-type: '@id'
+  atLocation:
+    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
+    x-jsonld-type: '@id'
   generatedAtTime:
     x-jsonld-id: http://www.w3.org/ns/prov#generatedAtTime
     x-jsonld-type: http://www.w3.org/2001/XMLSchema#dateTime
@@ -771,9 +837,6 @@ x-jsonld-extra-terms:
   qualifiedRevision:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedRevision
     x-jsonld-type: '@id'
-  atLocation:
-    x-jsonld-id: http://www.w3.org/ns/prov#atLocation
-    x-jsonld-type: '@id'
   qualifiedGeneration:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedGeneration
     x-jsonld-type: '@id'
@@ -786,8 +849,15 @@ x-jsonld-extra-terms:
   qualifiedAttribution:
     x-jsonld-id: http://www.w3.org/ns/prov#qualifiedAttribution
     x-jsonld-type: '@id'
-  activityType: '@type'
-  agentType: '@type'
+  activityType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  agentType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
+  influenceType:
+    x-jsonld-id: http://www.w3.org/ns/prov#type
+    x-jsonld-type: '@id'
   Activity: http://www.w3.org/ns/prov#Activity
   ActivityInfluence: http://www.w3.org/ns/prov#ActivityInfluence
   Agent: http://www.w3.org/ns/prov#Agent
@@ -968,7 +1038,6 @@ x-jsonld-extra-terms:
   mentionOf:
     x-jsonld-id: http://www.w3.org/ns/prov#mentionOf
     x-jsonld-type: '@id'
-  name: http://www.w3.org/2000/01/rdf-schema#label
   href:
     x-jsonld-type: '@id'
     x-jsonld-id: http://www.w3.org/ns/oa#hasTarget
@@ -1028,6 +1097,9 @@ x-jsonld-prefixes:
   foaf: http://xmlns.com/foaf/0.1/
   thns: https://w3id.org/ogc/stac/themes/
   dcterms: http://purl.org/dc/terms/
+  wfprov: http://purl.org/wf4ever/wfprov#
+  wfdesc: http://purl.org/wf4ever/wfdesc#
+  wf4ever: http://purl.org/wf4ever/wf4ever#
 x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.fcm-workflow
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
@@ -1632,11 +1704,6 @@ Links to the schema:
     },
     "rights": "dcat:rights",
     "Workflow": "prov:Plan",
-    "featureType": "@type",
-    "has_provenance": {
-      "@id": "dct:provenance",
-      "@type": "@id"
-    },
     "applicationCategory": "schema:applicationCategory",
     "version": "dct:hasVersion",
     "method": "dct:method",

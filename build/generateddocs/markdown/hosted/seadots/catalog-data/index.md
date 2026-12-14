@@ -222,9 +222,9 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/cf/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
 @prefix ns2: <https://w3id.org/ogc/stac/assets/> .
-@prefix ns3: <http://www.iana.org/assignments/> .
+@prefix ns3: <https://w3id.org/ogc/stac/cf/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -241,7 +241,7 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:title "SeaDOTs generic data item" ;
     rdfs:seeAlso [ rdfs:label "SeaDOTs Catalog Data bblock" ;
             dcterms:type "application/schema+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ] ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
@@ -249,7 +249,7 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:description "Example CF-style parameter declaration." ;
             qudt:hasUnit "K" ;
             schema: "http://vocab.nerc.ac.uk/standard_name/" ;
-            ns1:name "sea_water_temperature" ] ;
+            ns3:name "sea_water_temperature" ] ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "data" ;
@@ -263,7 +263,7 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:description "Example CF-style parameter declaration." ;
             qudt:hasUnit "K" ;
             schema: "http://vocab.nerc.ac.uk/standard_name/" ;
-            ns1:name "sea_water_temperature" ] ;
+            ns3:name "sea_water_temperature" ] ;
     stac:hasAssetroles "data"^^xsd:string .
 
 
@@ -457,9 +457,9 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix cf: <https://stac-extensions.github.io/cf/v0.2.0/schema.json#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
-@prefix ns1: <https://w3id.org/ogc/stac/assets/> .
-@prefix ns2: <https://w3id.org/ogc/stac/cf/> .
-@prefix ns3: <http://www.iana.org/assignments/> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns3: <https://w3id.org/ogc/stac/cf/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
@@ -475,14 +475,14 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:title "Utsira area of interest" ;
     rdfs:seeAlso [ rdfs:label "Utsira surroundings AOI" ;
             dcterms:type "application/geo+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/item> ;
+            ns1:relation <http://www.iana.org/assignments/relation/item> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.area-of-interest/examples/utsira_surroundings_aoi.json> ],
         [ rdfs:label "SeaDOTs inputs" ;
             dcterms:type "application/json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/collection> ;
+            ns1:relation <http://www.iana.org/assignments/relation/collection> ;
             oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-inputs> ],
         [ dcterms:type "application/schema+json" ;
-            ns3:relation <http://www.iana.org/assignments/relation/describedby> ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ] ;
     geojson:bbox ( 4.7e+00 5.91e+01 5e+00 5.94e+01 ) ;
     geojson:geometry [ a geojson:Polygon ;
@@ -490,12 +490,12 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
             qudt:hasUnit "m2" ;
             schema: "http://vocab.nerc.ac.uk/standard_name/" ;
-            ns2:name "area" ] ;
+            ns3:name "area" ] ;
     seadots:collection "seadots-inputs" ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "input" ;
-    stac:hasAsset [ ns1:data <file:///area-of-interest/examples/utsira_surroundings_aoi.json> ] ;
+    stac:hasAsset [ ns2:data <file:///area-of-interest/examples/utsira_surroundings_aoi.json> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
@@ -505,7 +505,7 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:description "Optional CF-style parameter declaration for spatial input extent." ;
             qudt:hasUnit "m2" ;
             schema: "http://vocab.nerc.ac.uk/standard_name/" ;
-            ns2:name "area" ] ;
+            ns3:name "area" ] ;
     stac:hasAssetroles "data"^^xsd:string,
         "input"^^xsd:string .
 
@@ -723,8 +723,8 @@ This block is the shared base for catalog input records, catalog output records,
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix geojson: <https://purl.org/geojson/vocab#> .
 @prefix ns1: <http://www.iana.org/assignments/> .
-@prefix ns2: <https://w3id.org/ogc/stac/cf/> .
-@prefix ns3: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns3: <https://w3id.org/ogc/stac/cf/> .
 @prefix oa: <http://www.w3.org/ns/oa#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix qudt: <http://qudt.org/schema/qudt/> .
@@ -739,12 +739,7 @@ This block is the shared base for catalog input records, catalog output records,
     dcterms:date "2026-05-26T09:03:00+00:00"^^xsd:dateTime ;
     dcterms:description "Example output product generated by a SeaDOTs execution." ;
     dcterms:title "Reef biomass result" ;
-    rdfs:seeAlso [ dcterms:type "application/schema+json" ;
-            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
-            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
-        [ ns1:relation <http://www.iana.org/assignments/relation/derived_from> ;
-            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ],
-        [ rdfs:label "Reef biomass structured result" ;
+    rdfs:seeAlso [ rdfs:label "Reef biomass structured result" ;
             dcterms:type "application/geo+json" ;
             ns1:relation <http://www.iana.org/assignments/relation/item> ;
             oa:hasTarget <bblocks://ogc.hosted.seadots.reef-effect-output/examples/reef_biomass_result.json> ],
@@ -752,6 +747,11 @@ This block is the shared base for catalog input records, catalog output records,
             dcterms:type "application/json" ;
             ns1:relation <http://www.iana.org/assignments/relation/collection> ;
             oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/collections/seadots-outputs> ],
+        [ dcterms:type "application/schema+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
+        [ ns1:relation <http://www.iana.org/assignments/relation/derived_from> ;
+            oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ],
         [ ns1:relation <http://www.iana.org/assignments/relation/via> ;
             oa:hasTarget <https://w3id.org/ogc/hosted/seadots/catalog/execution/reef-effect-run-001> ] ;
     prov:wasDerivedFrom <https://w3id.org/ogc/hosted/seadots/catalog/input/aoi-utsira> ;
@@ -761,12 +761,12 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:description "Optional CF-style parameter declaration for the output quantity." ;
             qudt:hasUnit "kg" ;
             schema: "http://vocab.nerc.ac.uk/standard_name/" ;
-            ns2:name "biomass" ] ;
+            ns3:name "biomass" ] ;
     seadots:collection "seadots-outputs" ;
     seadots:itemType "record" ;
     seadots:metadataConvention "CF-1.10" ;
     seadots:role "output" ;
-    stac:hasAsset [ ns3:data <file:///reef-effect-output/examples/reef_biomass_result.json> ] ;
+    stac:hasAsset [ ns2:data <file:///reef-effect-output/examples/reef_biomass_result.json> ] ;
     stac:hasExtension "https://stac-extensions.github.io/cf/v0.2.0/schema.json",
         "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
     stac:version "1.0.0" .
@@ -776,7 +776,7 @@ This block is the shared base for catalog input records, catalog output records,
     cf:parameter [ dcterms:description "Optional CF-style parameter declaration for the output quantity." ;
             qudt:hasUnit "kg" ;
             schema: "http://vocab.nerc.ac.uk/standard_name/" ;
-            ns2:name "biomass" ] ;
+            ns3:name "biomass" ] ;
     stac:hasAssetroles "data"^^xsd:string,
         "result"^^xsd:string .
 
@@ -949,6 +949,1227 @@ This block is the shared base for catalog input records, catalog output records,
 
 <file:///harvest-timeseries-scen-m3-source/examples/harvest-timeseries-scen-m3-sample.geojson> dcterms:format "application/geo+json" ;
     dcterms:title "Harvest time-series sample GeoJSON" .
+
+
+```
+
+
+### Seadots STAC item of the Naturvernområder source view (live ArcGIS proxy)
+#### json
+```json
+{
+  "id": "no-naturvernomrader",
+  "type": "Feature",
+  "itemType": "record",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/cf/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/prov/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+  ],
+  "collection": "naturvernomrader",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -9.68,
+          57.96
+        ],
+        [
+          34.69,
+          57.96
+        ],
+        [
+          34.69,
+          81.03
+        ],
+        [
+          -9.68,
+          81.03
+        ],
+        [
+          -9.68,
+          57.96
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -9.68,
+    57.96,
+    34.69,
+    81.03
+  ],
+  "time": {
+    "interval": [
+      "1914-11-06T00:00:00Z",
+      ".."
+    ]
+  },
+  "properties": {
+    "type": "dataset",
+    "title": "Protected sites in Norway (Naturvernområder) - source view",
+    "description": "Protected sites in Norway, Svalbard and Jan Mayen from the Miljødirektoratet dataset Naturvernområder (ArcGIS REST layer vern/MapServer/0), served live through OGC API - Features with the source's own properties, as profiled by the OGC building block protected-area.source-norway-naturvernomrade.",
+    "keywords": [
+      "protected sites",
+      "naturvernområder",
+      "marine protected areas",
+      "Norway",
+      "Miljødirektoratet",
+      "live"
+    ],
+    "datetime": null,
+    "start_datetime": "1914-11-06T00:00:00Z",
+    "end_datetime": "2026-12-03T21:04:49Z",
+    "created": "2026-12-03T21:04:49Z",
+    "updated": "2026-12-03T21:04:49Z",
+    "license": "NLOD-2.0",
+    "role": "data",
+    "providers": [
+      {
+        "name": "Miljødirektoratet (Norwegian Environment Agency)",
+        "roles": [
+          "producer",
+          "licensor"
+        ],
+        "url": "https://www.miljodirektoratet.no"
+      },
+      {
+        "name": "SeaDOTs project, WP1 Data",
+        "url": "https://ogcincubator.github.io/bblocks-seadots/",
+        "roles": [
+          "host"
+        ]
+      }
+    ],
+    "contacts": [
+      {
+        "organization": "Miljødirektoratet (Norwegian Environment Agency)",
+        "roles": [
+          "creator",
+          "owner"
+        ],
+        "emails": [
+          {
+            "value": "post@miljodir.no"
+          }
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "concepts": [
+          {
+            "id": "ps",
+            "title": "Protected sites",
+            "url": "http://inspire.ec.europa.eu/theme/ps"
+          }
+        ],
+        "scheme": "http://inspire.ec.europa.eu/theme"
+      }
+    ],
+    "externalIds": [
+      {
+        "scheme": "https://www.geonorge.no/metadata",
+        "value": "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4"
+      }
+    ]
+  },
+  "assets": {
+    "features": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader/items?f=json",
+      "type": "application/geo+json",
+      "roles": [
+        "data"
+      ],
+      "title": "Protected sites in Norway (Naturvernområder) - source view - OGC API - Features items (GeoJSON, live)"
+    },
+    "features-html": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader/items?f=html",
+      "type": "text/html",
+      "roles": [
+        "data"
+      ],
+      "title": "Protected sites in Norway (Naturvernområder) - source view - OGC API - Features items (HTML)"
+    },
+    "collection": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader?f=json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "OGC API - Features collection description"
+    },
+    "queryables": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader/queryables?f=json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Queryable properties"
+    },
+    "schema": {
+      "href": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/source-norway-naturvernomrade/schema.json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Feature profile (OGC building block JSON Schema)"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "http://localhost:5000/stac/seadots-stac",
+      "type": "application/json",
+      "title": "Seadots STAC catalogue"
+    },
+    {
+      "rel": "parent",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-data",
+      "type": "application/schema+json",
+      "title": "SeaDOTs Catalog Data bblock (this item's profile)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.catalog-data",
+      "type": "text/html",
+      "title": "SeaDOTs Catalog Data bblock (documentation)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade",
+      "type": "text/html",
+      "title": "Feature profile: protected-area.source-norway-naturvernomrade"
+    },
+    {
+      "rel": "alternate",
+      "href": "http://localhost:5000/collections/seadots-records/items/no-naturvernomrader?f=json",
+      "type": "application/geo+json",
+      "title": "The same dataset as an OGC API - Records record"
+    },
+    {
+      "rel": "license",
+      "type": "text/html",
+      "href": "https://data.norge.no/nlod/en/2.0",
+      "title": "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Miljødirektoratet"
+    },
+    {
+      "rel": "via",
+      "href": "https://kart.miljodirektoratet.no/arcgis/rest/services/vern/mapserver/0?f=json",
+      "type": "application/json",
+      "title": "Source ArcGIS REST layer (Miljødirektoratet)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://kartkatalog.geonorge.no/metadata/5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4",
+      "type": "text/html",
+      "title": "Source metadata (Geonorge)"
+    },
+    {
+      "rel": "related",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader-emodnet-nda",
+      "type": "application/geo+json",
+      "title": "The same layer in the EMODnet profile"
+    }
+  ]
+}
+
+```
+
+#### jsonld
+```jsonld
+{
+  "@context": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/catalog-data/context.jsonld",
+  "id": "no-naturvernomrader",
+  "type": "Feature",
+  "itemType": "record",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/cf/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/prov/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+  ],
+  "collection": "naturvernomrader",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -9.68,
+          57.96
+        ],
+        [
+          34.69,
+          57.96
+        ],
+        [
+          34.69,
+          81.03
+        ],
+        [
+          -9.68,
+          81.03
+        ],
+        [
+          -9.68,
+          57.96
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -9.68,
+    57.96,
+    34.69,
+    81.03
+  ],
+  "time": {
+    "interval": [
+      "1914-11-06T00:00:00Z",
+      ".."
+    ]
+  },
+  "properties": {
+    "type": "dataset",
+    "title": "Protected sites in Norway (Naturvernomr\u00e5der) - source view",
+    "description": "Protected sites in Norway, Svalbard and Jan Mayen from the Milj\u00f8direktoratet dataset Naturvernomr\u00e5der (ArcGIS REST layer vern/MapServer/0), served live through OGC API - Features with the source's own properties, as profiled by the OGC building block protected-area.source-norway-naturvernomrade.",
+    "keywords": [
+      "protected sites",
+      "naturvernomr\u00e5der",
+      "marine protected areas",
+      "Norway",
+      "Milj\u00f8direktoratet",
+      "live"
+    ],
+    "datetime": null,
+    "start_datetime": "1914-11-06T00:00:00Z",
+    "end_datetime": "2026-12-03T21:04:49Z",
+    "created": "2026-12-03T21:04:49Z",
+    "updated": "2026-12-03T21:04:49Z",
+    "license": "NLOD-2.0",
+    "role": "data",
+    "providers": [
+      {
+        "name": "Milj\u00f8direktoratet (Norwegian Environment Agency)",
+        "roles": [
+          "producer",
+          "licensor"
+        ],
+        "url": "https://www.miljodirektoratet.no"
+      },
+      {
+        "name": "SeaDOTs project, WP1 Data",
+        "url": "https://ogcincubator.github.io/bblocks-seadots/",
+        "roles": [
+          "host"
+        ]
+      }
+    ],
+    "contacts": [
+      {
+        "organization": "Milj\u00f8direktoratet (Norwegian Environment Agency)",
+        "roles": [
+          "creator",
+          "owner"
+        ],
+        "emails": [
+          {
+            "value": "post@miljodir.no"
+          }
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "concepts": [
+          {
+            "id": "ps",
+            "title": "Protected sites",
+            "url": "http://inspire.ec.europa.eu/theme/ps"
+          }
+        ],
+        "scheme": "http://inspire.ec.europa.eu/theme"
+      }
+    ],
+    "externalIds": [
+      {
+        "scheme": "https://www.geonorge.no/metadata",
+        "value": "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4"
+      }
+    ]
+  },
+  "assets": {
+    "features": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader/items?f=json",
+      "type": "application/geo+json",
+      "roles": [
+        "data"
+      ],
+      "title": "Protected sites in Norway (Naturvernomr\u00e5der) - source view - OGC API - Features items (GeoJSON, live)"
+    },
+    "features-html": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader/items?f=html",
+      "type": "text/html",
+      "roles": [
+        "data"
+      ],
+      "title": "Protected sites in Norway (Naturvernomr\u00e5der) - source view - OGC API - Features items (HTML)"
+    },
+    "collection": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader?f=json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "OGC API - Features collection description"
+    },
+    "queryables": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader/queryables?f=json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Queryable properties"
+    },
+    "schema": {
+      "href": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/source-norway-naturvernomrade/schema.json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Feature profile (OGC building block JSON Schema)"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "http://localhost:5000/stac/seadots-stac",
+      "type": "application/json",
+      "title": "Seadots STAC catalogue"
+    },
+    {
+      "rel": "parent",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-data",
+      "type": "application/schema+json",
+      "title": "SeaDOTs Catalog Data bblock (this item's profile)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.catalog-data",
+      "type": "text/html",
+      "title": "SeaDOTs Catalog Data bblock (documentation)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade",
+      "type": "text/html",
+      "title": "Feature profile: protected-area.source-norway-naturvernomrade"
+    },
+    {
+      "rel": "alternate",
+      "href": "http://localhost:5000/collections/seadots-records/items/no-naturvernomrader?f=json",
+      "type": "application/geo+json",
+      "title": "The same dataset as an OGC API - Records record"
+    },
+    {
+      "rel": "license",
+      "type": "text/html",
+      "href": "https://data.norge.no/nlod/en/2.0",
+      "title": "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Milj\u00f8direktoratet"
+    },
+    {
+      "rel": "via",
+      "href": "https://kart.miljodirektoratet.no/arcgis/rest/services/vern/mapserver/0?f=json",
+      "type": "application/json",
+      "title": "Source ArcGIS REST layer (Milj\u00f8direktoratet)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://kartkatalog.geonorge.no/metadata/5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4",
+      "type": "text/html",
+      "title": "Source metadata (Geonorge)"
+    },
+    {
+      "rel": "related",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader-emodnet-nda",
+      "type": "application/geo+json",
+      "title": "The same layer in the EMODnet profile"
+    }
+  ]
+}
+```
+
+#### ttl
+```ttl
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns3: <https://w3id.org/ogc/stac/cf/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
+@prefix schema: <https://schema.org/> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
+@prefix stac: <https://w3id.org/ogc/stac/core/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///github/workspace/no-naturvernomrader> a geojson:Feature,
+        seadots:dataset ;
+    dcterms:conformsTo <http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core> ;
+    dcterms:created "2026-12-03T21:04:49Z" ;
+    dcterms:description "Protected sites in Norway, Svalbard and Jan Mayen from the Miljødirektoratet dataset Naturvernområder (ArcGIS REST layer vern/MapServer/0), served live through OGC API - Features with the source's own properties, as profiled by the OGC building block protected-area.source-norway-naturvernomrade." ;
+    dcterms:license "NLOD-2.0" ;
+    dcterms:modified "2026-12-03T21:04:49Z" ;
+    dcterms:subject "Miljødirektoratet",
+        "Norway",
+        "live",
+        "marine protected areas",
+        "naturvernområder",
+        "protected sites" ;
+    dcterms:temporal [ seadots:interval "..",
+                "1914-11-06T00:00:00Z" ] ;
+    dcterms:title "Protected sites in Norway (Naturvernområder) - source view" ;
+    rdfs:seeAlso [ rdfs:label "The same dataset as an OGC API - Records record" ;
+            dcterms:type "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records/items/no-naturvernomrader?f=json> ],
+        [ rdfs:label "The same layer in the EMODnet profile" ;
+            dcterms:type "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/related> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader-emodnet-nda> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/collection> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader> ],
+        [ rdfs:label "Seadots STAC catalogue" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac> ],
+        [ rdfs:label "Source ArcGIS REST layer (Miljødirektoratet)" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/via> ;
+            oa:hasTarget <https://kart.miljodirektoratet.no/arcgis/rest/services/vern/mapserver/0?f=json> ],
+        [ rdfs:label "SeaDOTs Catalog Data bblock (this item's profile)" ;
+            dcterms:type "application/schema+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
+        [ rdfs:label "Feature profile: protected-area.source-norway-naturvernomrade" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ],
+        [ rdfs:label "SeaDOTs Catalog Data bblock (documentation)" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.catalog-data> ],
+        [ rdfs:label "Source metadata (Geonorge)" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://kartkatalog.geonorge.no/metadata/5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4> ],
+        [ rdfs:label "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Miljødirektoratet" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/license> ;
+            oa:hasTarget <https://data.norge.no/nlod/en/2.0> ] ;
+    dcat:contactPoint [ seadots:emails [ prov:value "post@miljodir.no" ] ;
+            seadots:organization "Miljødirektoratet (Norwegian Environment Agency)" ;
+            seadots:roles "creator",
+                "owner" ] ;
+    geojson:bbox ( -9.68e+00 5.796e+01 3.469e+01 8.103e+01 ) ;
+    geojson:geometry [ a geojson:Polygon ;
+            geojson:coordinates ( ( ( -9.68e+00 5.796e+01 ) ( 3.469e+01 5.796e+01 ) ( 3.469e+01 8.103e+01 ) ( -9.68e+00 8.103e+01 ) ( -9.68e+00 5.796e+01 ) ) ) ] ;
+    seadots:collection "naturvernomrader" ;
+    seadots:itemType "record" ;
+    seadots:role "data" ;
+    stac:end_datetime "2026-12-03T21:04:49+00:00"^^xsd:dateTime ;
+    stac:hasAsset [ geojson:features <http://localhost:5000/collections/no-naturvernomrader/items?f=json> ;
+            schema: <https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/source-norway-naturvernomrade/schema.json> ;
+            ns2:collection <http://localhost:5000/collections/no-naturvernomrader?f=json> ;
+            ns2:features-html <http://localhost:5000/collections/no-naturvernomrader/items?f=html> ;
+            ns2:queryables <http://localhost:5000/collections/no-naturvernomrader/queryables?f=json> ] ;
+    stac:hasExtension "https://stac-extensions.github.io/cf/v1.0.0/schema.json",
+        "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
+    stac:hasProvider [ seadots:roles "host" ;
+            seadots:url "https://ogcincubator.github.io/bblocks-seadots/" ;
+            ns3:name "SeaDOTs project, WP1 Data" ],
+        [ seadots:roles "licensor",
+                "producer" ;
+            seadots:url "https://www.miljodirektoratet.no" ;
+            ns3:name "Miljødirektoratet (Norwegian Environment Agency)" ] ;
+    stac:start_datetime "1914-11-06T00:00:00+00:00"^^xsd:dateTime ;
+    stac:version "1.0.0" ;
+    rec:scopedIdentifier [ rec:id "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4" ;
+            rec:scheme "https://www.geonorge.no/metadata" ] ;
+    rec:themes [ rec:concept [ dcterms:title "Protected sites" ;
+                    dcat:theme <http://inspire.ec.europa.eu/theme/ps> ;
+                    rec:conceptID "ps"^^xsd:string ] ;
+            rec:scheme "http://inspire.ec.europa.eu/theme" ] .
+
+<http://localhost:5000/collections/no-naturvernomrader/items?f=html> dcterms:format "text/html" ;
+    dcterms:title "Protected sites in Norway (Naturvernområder) - source view - OGC API - Features items (HTML)" ;
+    stac:hasAssetroles "data"^^xsd:string .
+
+<http://localhost:5000/collections/no-naturvernomrader/items?f=json> dcterms:format "application/geo+json" ;
+    dcterms:title "Protected sites in Norway (Naturvernområder) - source view - OGC API - Features items (GeoJSON, live)" ;
+    stac:hasAssetroles "data"^^xsd:string .
+
+<http://localhost:5000/collections/no-naturvernomrader/queryables?f=json> dcterms:format "application/schema+json" ;
+    dcterms:title "Queryable properties" ;
+    stac:hasAssetroles "metadata"^^xsd:string .
+
+<http://localhost:5000/collections/no-naturvernomrader?f=json> dcterms:format "application/json" ;
+    dcterms:title "OGC API - Features collection description" ;
+    stac:hasAssetroles "metadata"^^xsd:string .
+
+<https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/source-norway-naturvernomrade/schema.json> dcterms:format "application/schema+json" ;
+    dcterms:title "Feature profile (OGC building block JSON Schema)" ;
+    stac:hasAssetroles "metadata"^^xsd:string .
+
+
+```
+
+
+### Seadots STAC item of the Naturvernområder EMODnet view (transformed by a building block)
+#### json
+```json
+{
+  "id": "no-naturvernomrader-emodnet-nda",
+  "type": "Feature",
+  "itemType": "record",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/cf/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/prov/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+  ],
+  "collection": "naturvernomrader",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -9.68,
+          57.96
+        ],
+        [
+          34.69,
+          57.96
+        ],
+        [
+          34.69,
+          81.03
+        ],
+        [
+          -9.68,
+          81.03
+        ],
+        [
+          -9.68,
+          57.96
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -9.68,
+    57.96,
+    34.69,
+    81.03
+  ],
+  "time": {
+    "interval": [
+      "1914-11-06T00:00:00Z",
+      ".."
+    ]
+  },
+  "properties": {
+    "type": "dataset",
+    "title": "Norwegian marine protected sites - EMODnet nationally designated areas view",
+    "description": "The marine protected sites of the Miljødirektoratet dataset Naturvernområder, transformed on request from the live source into the EMODnet nationallydesignatedareas attribute set by the building-block transform to-emodnet-nationally-designated-area, as profiled by protected-area.emodnet-nationally-designated-area. Nothing is stored: every response is computed from the source.",
+    "keywords": [
+      "nationally designated areas",
+      "CDDA",
+      "EMODnet",
+      "marine protected areas",
+      "Norway",
+      "transformed",
+      "live"
+    ],
+    "datetime": null,
+    "start_datetime": "1914-11-06T00:00:00Z",
+    "end_datetime": "2026-12-03T21:04:49Z",
+    "created": "2026-12-03T21:04:49Z",
+    "updated": "2026-12-03T21:04:49Z",
+    "license": "NLOD-2.0",
+    "role": "output",
+    "providers": [
+      {
+        "name": "Miljødirektoratet (Norwegian Environment Agency)",
+        "roles": [
+          "producer",
+          "licensor"
+        ],
+        "url": "https://www.miljodirektoratet.no"
+      },
+      {
+        "name": "SeaDOTs project, WP1 Data",
+        "url": "https://ogcincubator.github.io/bblocks-seadots/",
+        "roles": [
+          "processor",
+          "host"
+        ]
+      }
+    ],
+    "contacts": [
+      {
+        "organization": "Miljødirektoratet (Norwegian Environment Agency)",
+        "roles": [
+          "creator",
+          "owner"
+        ],
+        "emails": [
+          {
+            "value": "post@miljodir.no"
+          }
+        ]
+      },
+      {
+        "organization": "SeaDOTs project, WP1 Data",
+        "roles": [
+          "processor"
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "concepts": [
+          {
+            "id": "ps",
+            "title": "Protected sites",
+            "url": "http://inspire.ec.europa.eu/theme/ps"
+          }
+        ],
+        "scheme": "http://inspire.ec.europa.eu/theme"
+      }
+    ],
+    "externalIds": [
+      {
+        "scheme": "https://www.geonorge.no/metadata",
+        "value": "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4"
+      }
+    ],
+    "derivedFrom": [
+      "http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader"
+    ]
+  },
+  "assets": {
+    "features": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=json",
+      "type": "application/geo+json",
+      "roles": [
+        "data"
+      ],
+      "title": "Norwegian marine protected sites - EMODnet nationally designated areas view - OGC API - Features items (GeoJSON, live)"
+    },
+    "features-html": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=html",
+      "type": "text/html",
+      "roles": [
+        "data"
+      ],
+      "title": "Norwegian marine protected sites - EMODnet nationally designated areas view - OGC API - Features items (HTML)"
+    },
+    "collection": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda?f=json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "OGC API - Features collection description"
+    },
+    "queryables": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/queryables?f=json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Queryable properties"
+    },
+    "schema": {
+      "href": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/emodnet-nationally-designated-area/schema.json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Feature profile (OGC building block JSON Schema)"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "http://localhost:5000/stac/seadots-stac",
+      "type": "application/json",
+      "title": "Seadots STAC catalogue"
+    },
+    {
+      "rel": "parent",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-data",
+      "type": "application/schema+json",
+      "title": "SeaDOTs Catalog Data bblock (this item's profile)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.catalog-data",
+      "type": "text/html",
+      "title": "SeaDOTs Catalog Data bblock (documentation)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area",
+      "type": "text/html",
+      "title": "Feature profile: protected-area.emodnet-nationally-designated-area"
+    },
+    {
+      "rel": "alternate",
+      "href": "http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda?f=json",
+      "type": "application/geo+json",
+      "title": "The same dataset as an OGC API - Records record"
+    },
+    {
+      "rel": "license",
+      "type": "text/html",
+      "href": "https://data.norge.no/nlod/en/2.0",
+      "title": "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Miljødirektoratet"
+    },
+    {
+      "rel": "derived_from",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader",
+      "type": "application/geo+json",
+      "title": "Derived from: the source view"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade",
+      "type": "text/html",
+      "title": "Transform to-emodnet-nationally-designated-area (protected-area.source-norway-naturvernomrade)"
+    }
+  ]
+}
+
+```
+
+#### jsonld
+```jsonld
+{
+  "@context": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/catalog-data/context.jsonld",
+  "id": "no-naturvernomrader-emodnet-nda",
+  "type": "Feature",
+  "itemType": "record",
+  "stac_version": "1.0.0",
+  "stac_extensions": [
+    "https://stac-extensions.github.io/cf/v1.0.0/schema.json",
+    "https://stac-extensions.github.io/prov/v1.0.0/schema.json"
+  ],
+  "conformsTo": [
+    "http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core"
+  ],
+  "collection": "naturvernomrader",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -9.68,
+          57.96
+        ],
+        [
+          34.69,
+          57.96
+        ],
+        [
+          34.69,
+          81.03
+        ],
+        [
+          -9.68,
+          81.03
+        ],
+        [
+          -9.68,
+          57.96
+        ]
+      ]
+    ]
+  },
+  "bbox": [
+    -9.68,
+    57.96,
+    34.69,
+    81.03
+  ],
+  "time": {
+    "interval": [
+      "1914-11-06T00:00:00Z",
+      ".."
+    ]
+  },
+  "properties": {
+    "type": "dataset",
+    "title": "Norwegian marine protected sites - EMODnet nationally designated areas view",
+    "description": "The marine protected sites of the Milj\u00f8direktoratet dataset Naturvernomr\u00e5der, transformed on request from the live source into the EMODnet nationallydesignatedareas attribute set by the building-block transform to-emodnet-nationally-designated-area, as profiled by protected-area.emodnet-nationally-designated-area. Nothing is stored: every response is computed from the source.",
+    "keywords": [
+      "nationally designated areas",
+      "CDDA",
+      "EMODnet",
+      "marine protected areas",
+      "Norway",
+      "transformed",
+      "live"
+    ],
+    "datetime": null,
+    "start_datetime": "1914-11-06T00:00:00Z",
+    "end_datetime": "2026-12-03T21:04:49Z",
+    "created": "2026-12-03T21:04:49Z",
+    "updated": "2026-12-03T21:04:49Z",
+    "license": "NLOD-2.0",
+    "role": "output",
+    "providers": [
+      {
+        "name": "Milj\u00f8direktoratet (Norwegian Environment Agency)",
+        "roles": [
+          "producer",
+          "licensor"
+        ],
+        "url": "https://www.miljodirektoratet.no"
+      },
+      {
+        "name": "SeaDOTs project, WP1 Data",
+        "url": "https://ogcincubator.github.io/bblocks-seadots/",
+        "roles": [
+          "processor",
+          "host"
+        ]
+      }
+    ],
+    "contacts": [
+      {
+        "organization": "Milj\u00f8direktoratet (Norwegian Environment Agency)",
+        "roles": [
+          "creator",
+          "owner"
+        ],
+        "emails": [
+          {
+            "value": "post@miljodir.no"
+          }
+        ]
+      },
+      {
+        "organization": "SeaDOTs project, WP1 Data",
+        "roles": [
+          "processor"
+        ]
+      }
+    ],
+    "themes": [
+      {
+        "concepts": [
+          {
+            "id": "ps",
+            "title": "Protected sites",
+            "url": "http://inspire.ec.europa.eu/theme/ps"
+          }
+        ],
+        "scheme": "http://inspire.ec.europa.eu/theme"
+      }
+    ],
+    "externalIds": [
+      {
+        "scheme": "https://www.geonorge.no/metadata",
+        "value": "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4"
+      }
+    ],
+    "derivedFrom": [
+      "http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader"
+    ]
+  },
+  "assets": {
+    "features": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=json",
+      "type": "application/geo+json",
+      "roles": [
+        "data"
+      ],
+      "title": "Norwegian marine protected sites - EMODnet nationally designated areas view - OGC API - Features items (GeoJSON, live)"
+    },
+    "features-html": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=html",
+      "type": "text/html",
+      "roles": [
+        "data"
+      ],
+      "title": "Norwegian marine protected sites - EMODnet nationally designated areas view - OGC API - Features items (HTML)"
+    },
+    "collection": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda?f=json",
+      "type": "application/json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "OGC API - Features collection description"
+    },
+    "queryables": {
+      "href": "http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/queryables?f=json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Queryable properties"
+    },
+    "schema": {
+      "href": "https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/emodnet-nationally-designated-area/schema.json",
+      "type": "application/schema+json",
+      "roles": [
+        "metadata"
+      ],
+      "title": "Feature profile (OGC building block JSON Schema)"
+    }
+  },
+  "links": [
+    {
+      "rel": "root",
+      "href": "http://localhost:5000/stac/seadots-stac",
+      "type": "application/json",
+      "title": "Seadots STAC catalogue"
+    },
+    {
+      "rel": "parent",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "collection",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader",
+      "type": "application/json"
+    },
+    {
+      "rel": "describedby",
+      "href": "bblocks://ogc.hosted.seadots.catalog-data",
+      "type": "application/schema+json",
+      "title": "SeaDOTs Catalog Data bblock (this item's profile)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.catalog-data",
+      "type": "text/html",
+      "title": "SeaDOTs Catalog Data bblock (documentation)"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area",
+      "type": "text/html",
+      "title": "Feature profile: protected-area.emodnet-nationally-designated-area"
+    },
+    {
+      "rel": "alternate",
+      "href": "http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda?f=json",
+      "type": "application/geo+json",
+      "title": "The same dataset as an OGC API - Records record"
+    },
+    {
+      "rel": "license",
+      "type": "text/html",
+      "href": "https://data.norge.no/nlod/en/2.0",
+      "title": "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Milj\u00f8direktoratet"
+    },
+    {
+      "rel": "derived_from",
+      "href": "http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader",
+      "type": "application/geo+json",
+      "title": "Derived from: the source view"
+    },
+    {
+      "rel": "describedby",
+      "href": "https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade",
+      "type": "text/html",
+      "title": "Transform to-emodnet-nationally-designated-area (protected-area.source-norway-naturvernomrade)"
+    }
+  ]
+}
+```
+
+#### ttl
+```ttl
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix geojson: <https://purl.org/geojson/vocab#> .
+@prefix ns1: <http://www.iana.org/assignments/> .
+@prefix ns2: <https://w3id.org/ogc/stac/assets/> .
+@prefix ns3: <https://w3id.org/ogc/stac/cf/> .
+@prefix oa: <http://www.w3.org/ns/oa#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rec: <https://www.opengis.net/def/ogc-api/records/> .
+@prefix schema: <https://schema.org/> .
+@prefix seadots: <https://w3id.org/ogc/hosted/seadots/catalog/> .
+@prefix stac: <https://w3id.org/ogc/stac/core/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<file:///github/workspace/no-naturvernomrader-emodnet-nda> a geojson:Feature,
+        seadots:dataset ;
+    dcterms:conformsTo <http://www.opengis.net/spec/ogcapi-records-1/1.0/req/record-core> ;
+    dcterms:created "2026-12-03T21:04:49Z" ;
+    dcterms:description "The marine protected sites of the Miljødirektoratet dataset Naturvernområder, transformed on request from the live source into the EMODnet nationallydesignatedareas attribute set by the building-block transform to-emodnet-nationally-designated-area, as profiled by protected-area.emodnet-nationally-designated-area. Nothing is stored: every response is computed from the source." ;
+    dcterms:license "NLOD-2.0" ;
+    dcterms:modified "2026-12-03T21:04:49Z" ;
+    dcterms:subject "CDDA",
+        "EMODnet",
+        "Norway",
+        "live",
+        "marine protected areas",
+        "nationally designated areas",
+        "transformed" ;
+    dcterms:temporal [ seadots:interval "..",
+                "1914-11-06T00:00:00Z" ] ;
+    dcterms:title "Norwegian marine protected sites - EMODnet nationally designated areas view" ;
+    rdfs:seeAlso [ rdfs:label "The same dataset as an OGC API - Records record" ;
+            dcterms:type "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/alternate> ;
+            oa:hasTarget <http://localhost:5000/collections/seadots-records/items/no-naturvernomrader-emodnet-nda?f=json> ],
+        [ rdfs:label "Derived from: the source view" ;
+            dcterms:type "application/geo+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/derived_from> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/collection> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader> ],
+        [ dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/parent> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac/naturvernomrader> ],
+        [ rdfs:label "Seadots STAC catalogue" ;
+            dcterms:type "application/json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/root> ;
+            oa:hasTarget <http://localhost:5000/stac/seadots-stac> ],
+        [ rdfs:label "SeaDOTs Catalog Data bblock (this item's profile)" ;
+            dcterms:type "application/schema+json" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <bblocks://ogc.hosted.seadots.catalog-data> ],
+        [ rdfs:label "Feature profile: protected-area.emodnet-nationally-designated-area" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.emodnet-nationally-designated-area> ],
+        [ rdfs:label "SeaDOTs Catalog Data bblock (documentation)" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.catalog-data> ],
+        [ rdfs:label "Transform to-emodnet-nationally-designated-area (protected-area.source-norway-naturvernomrade)" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/describedby> ;
+            oa:hasTarget <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ],
+        [ rdfs:label "Norwegian Licence for Open Government Data (NLOD) 2.0 - attribution: Miljødirektoratet" ;
+            dcterms:type "text/html" ;
+            ns1:relation <http://www.iana.org/assignments/relation/license> ;
+            oa:hasTarget <https://data.norge.no/nlod/en/2.0> ] ;
+    dcat:contactPoint [ seadots:emails [ prov:value "post@miljodir.no" ] ;
+            seadots:organization "Miljødirektoratet (Norwegian Environment Agency)" ;
+            seadots:roles "creator",
+                "owner" ],
+        [ seadots:organization "SeaDOTs project, WP1 Data" ;
+            seadots:roles "processor" ] ;
+    prov:wasDerivedFrom <http://localhost:5000/stac/seadots-stac/naturvernomrader/no-naturvernomrader> ;
+    geojson:bbox ( -9.68e+00 5.796e+01 3.469e+01 8.103e+01 ) ;
+    geojson:geometry [ a geojson:Polygon ;
+            geojson:coordinates ( ( ( -9.68e+00 5.796e+01 ) ( 3.469e+01 5.796e+01 ) ( 3.469e+01 8.103e+01 ) ( -9.68e+00 8.103e+01 ) ( -9.68e+00 5.796e+01 ) ) ) ] ;
+    seadots:collection "naturvernomrader" ;
+    seadots:itemType "record" ;
+    seadots:role "output" ;
+    stac:end_datetime "2026-12-03T21:04:49+00:00"^^xsd:dateTime ;
+    stac:hasAsset [ geojson:features <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=json> ;
+            schema: <https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/emodnet-nationally-designated-area/schema.json> ;
+            ns2:collection <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda?f=json> ;
+            ns2:features-html <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=html> ;
+            ns2:queryables <http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/queryables?f=json> ] ;
+    stac:hasExtension "https://stac-extensions.github.io/cf/v1.0.0/schema.json",
+        "https://stac-extensions.github.io/prov/v1.0.0/schema.json" ;
+    stac:hasProvider [ seadots:roles "host",
+                "processor" ;
+            seadots:url "https://ogcincubator.github.io/bblocks-seadots/" ;
+            ns3:name "SeaDOTs project, WP1 Data" ],
+        [ seadots:roles "licensor",
+                "producer" ;
+            seadots:url "https://www.miljodirektoratet.no" ;
+            ns3:name "Miljødirektoratet (Norwegian Environment Agency)" ] ;
+    stac:start_datetime "1914-11-06T00:00:00+00:00"^^xsd:dateTime ;
+    stac:version "1.0.0" ;
+    rec:scopedIdentifier [ rec:id "5857ec0a-8d2c-4cd8-baa2-0dc54ae213b4" ;
+            rec:scheme "https://www.geonorge.no/metadata" ] ;
+    rec:themes [ rec:concept [ dcterms:title "Protected sites" ;
+                    dcat:theme <http://inspire.ec.europa.eu/theme/ps> ;
+                    rec:conceptID "ps"^^xsd:string ] ;
+            rec:scheme "http://inspire.ec.europa.eu/theme" ] .
+
+<http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=html> dcterms:format "text/html" ;
+    dcterms:title "Norwegian marine protected sites - EMODnet nationally designated areas view - OGC API - Features items (HTML)" ;
+    stac:hasAssetroles "data"^^xsd:string .
+
+<http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/items?f=json> dcterms:format "application/geo+json" ;
+    dcterms:title "Norwegian marine protected sites - EMODnet nationally designated areas view - OGC API - Features items (GeoJSON, live)" ;
+    stac:hasAssetroles "data"^^xsd:string .
+
+<http://localhost:5000/collections/no-naturvernomrader-emodnet-nda/queryables?f=json> dcterms:format "application/schema+json" ;
+    dcterms:title "Queryable properties" ;
+    stac:hasAssetroles "metadata"^^xsd:string .
+
+<http://localhost:5000/collections/no-naturvernomrader-emodnet-nda?f=json> dcterms:format "application/json" ;
+    dcterms:title "OGC API - Features collection description" ;
+    stac:hasAssetroles "metadata"^^xsd:string .
+
+<https://ogcincubator.github.io/bblocks-seadots/build/annotated/hosted/seadots/protected-area/emodnet-nationally-designated-area/schema.json> dcterms:format "application/schema+json" ;
+    dcterms:title "Feature profile (OGC building block JSON Schema)" ;
+    stac:hasAssetroles "metadata"^^xsd:string .
 
 
 ```
@@ -1545,7 +2766,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.catalog-data
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-30'
+  dateOfLastChange: '2026-12-10'
 
 ```
 

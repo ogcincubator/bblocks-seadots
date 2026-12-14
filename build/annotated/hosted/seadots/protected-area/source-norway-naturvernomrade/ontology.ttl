@@ -3,8 +3,22 @@
 @prefix noiucn: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/no/iucn/> .
 @prefix pa: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/> .
 @prefix pa-iucn: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/iucn/> .
+@prefix pa-no: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/no/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix vf: <https://w3id.org/ogc/hosted/seadots/emodnet-protected-area/no/verneform/> .
+
+pa:designationDate a rdf:Property ;
+    rdfs:label "designation date"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field vernedato. Date of designation (epoch ms or ISO 8601)."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa:legalAct a rdf:Property ;
+    rdfs:label "legal act"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field verneforskrift."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ;
+    rdfs:range rdfs:Resource .
 
 noeco:Marin a skos:Concept ;
     skos:exactMatch pa:ecosystem-marine ;
@@ -20,6 +34,13 @@ noeco:Terrestrisk a skos:Concept ;
     skos:exactMatch pa:ecosystem-terrestrial ;
     skos:inScheme pa:schemeNoEcosystem ;
     skos:notation "Terrestrisk" .
+
+pa-no:iucn a rdf:Property ;
+    rdfs:label "iucn"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field iucn."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeNoIucn .
 
 noiucn:IUCN_IA a skos:Concept ;
     skos:exactMatch pa-iucn:Ia ;
@@ -60,6 +81,25 @@ noiucn:IkkeVurdert a skos:Concept ;
     skos:exactMatch pa-iucn:notReported ;
     skos:inScheme pa:schemeNoIucn ;
     skos:notation "IkkeVurdert" .
+
+pa-no:majorEcosystemType a rdf:Property ;
+    rdfs:label "major ecosystem type"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field majorEcosystemType."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeNoEcosystem .
+
+pa-no:municipality a rdf:Property ;
+    rdfs:label "municipality"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field kommune."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
+
+pa-no:verneform a rdf:Property ;
+    rdfs:label "verneform"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field verneform."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> ;
+    rdfs:range skos:Concept ;
+    rdfs:seeAlso pa:schemeNoVerneform .
 
 vf:Biotopvern a skos:Concept ;
     skos:closeMatch eea-desig:NO04 ;
@@ -203,6 +243,11 @@ vf:Plantelivsfredning a skos:Concept ;
     skos:exactMatch eea-desig:NO13 ;
     skos:inScheme pa:schemeNoVerneform ;
     skos:notation "Plantelivsfredning" .
+
+pa:officialSiteName a rdf:Property ;
+    rdfs:label "official site name"@en ;
+    rdfs:comment "Miljødirektoratet Naturvernområder (vern/MapServer/0), field offisieltNavn."@en ;
+    rdfs:isDefinedBy <https://ogcincubator.github.io/bblocks-seadots/bblock/ogc.hosted.seadots.protected-area.source-norway-naturvernomrade> .
 
 pa:schemeNoEcosystem a skos:ConceptScheme .
 

@@ -2,7 +2,6 @@
   "title": "Validation report for ogc.hosted.seadots.protected-area.source-helcom-mpa - HELCOM MPA source profile with EMODnet transform",
   "bblockName": "HELCOM MPA source profile with EMODnet transform",
   "bblockId": "ogc.hosted.seadots.protected-area.source-helcom-mpa",
-  "generated": "2026-11-30T14:29:20.128668+00:00",
   "result": true,
   "items": [
     {
@@ -65,7 +64,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/emodnet-protected-area/vocabulary.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/protected-area/emodnet/vocabulary.ttl"
             },
             {
               "op": "shacl-report",
@@ -77,17 +76,17 @@
             {
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
-                "geojson:GeometryShape/sh:or/rdf:first": {
-                  "nodes": []
-                },
-                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
-                  "nodes": []
-                },
                 "geojson:FeatureShape": {
                   "nodes": [
                     "<file:///github/workspace/109>",
                     "<file:///github/workspace/17>"
                   ]
+                },
+                "geojson:GeometryShape/sh:or/rdf:first": {
+                  "nodes": []
+                },
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                  "nodes": []
                 },
                 "geojson:GeometryShape": {
                   "nodes": []
@@ -97,7 +96,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/109>,<file:///github/workspace/17>\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <file:///github/workspace/109>,<file:///github/workspace/17>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -111,16 +110,16 @@
               "focusNodes": {
                 "geojson:FeatureCollectionShape": {
                   "nodes": [
-                    "_:N6f78703bffa14c49956e677ce1fcaa0b"
+                    "_:cb56f48a873dabeb1cx34"
                   ]
                 },
-                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                "geojson:FeatureShape": {
                   "nodes": []
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "geojson:FeatureShape": {
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "geojson:GeometryShape": {
@@ -131,39 +130,42 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n - Shape geojson:FeatureCollectionShape: _:N6f78703bffa14c49956e677ce1fcaa0b\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n - Shape geojson:FeatureCollectionShape: _:cb56f48a873dabeb1cx34\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
-              "shaclFile": "_sources/emodnet-protected-area/rsc-mpa/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet-rsc-mpa/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/emodnet-protected-area/rsc-mpa/rules.shacl: no results"
+              "message": "Validation result for _sources/protected-area/emodnet-rsc-mpa/rules.shacl: no results"
             },
             {
-              "shaclFile": "_sources/emodnet-protected-area/rsc-mpa/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet-rsc-mpa/rules.shacl",
               "focusNodes": {
                 "pa:RSCMPAShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/emodnet-protected-area/rsc-mpa/rules.shacl:\n - Shape pa:RSCMPAShape: *none*\n"
+              "message": "Focus nodes for _sources/protected-area/emodnet-rsc-mpa/rules.shacl:\n - Shape pa:RSCMPAShape: *none*\n"
             },
             {
               "op": "shacl-report",
-              "shaclFile": "_sources/emodnet-protected-area/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/emodnet-protected-area/rules.shacl: no results"
+              "message": "Validation result for _sources/protected-area/emodnet/rules.shacl: no results"
             },
             {
-              "shaclFile": "_sources/emodnet-protected-area/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet/rules.shacl",
               "focusNodes": {
+                "pa:DesignationTypeShape": {
+                  "nodes": []
+                },
                 "pa:EcosystemShape": {
                   "nodes": []
                 },
-                "pa:DesignationTypeShape": {
+                "pa:IUCNShape": {
                   "nodes": []
                 },
                 "pa:SiteNameShape": {
@@ -171,13 +173,10 @@
                     "<file:///github/workspace/109>",
                     "<file:///github/workspace/17>"
                   ]
-                },
-                "pa:IUCNShape": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/emodnet-protected-area/rules.shacl:\n - Shape pa:EcosystemShape: *none*\n - Shape pa:DesignationTypeShape: *none*\n - Shape pa:SiteNameShape: <file:///github/workspace/109>,<file:///github/workspace/17>\n - Shape pa:IUCNShape: *none*\n"
+              "message": "Focus nodes for _sources/protected-area/emodnet/rules.shacl:\n - Shape pa:DesignationTypeShape: *none*\n - Shape pa:EcosystemShape: *none*\n - Shape pa:IUCNShape: *none*\n - Shape pa:SiteNameShape: <file:///github/workspace/109>,<file:///github/workspace/17>\n"
             }
           ]
         }
@@ -243,7 +242,7 @@
           "entries": [
             {
               "isError": false,
-              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/emodnet-protected-area/vocabulary.ttl"
+              "message": "Using SHACL closure graph sources (declared closures, ontologies and RDF data resources):\n - /github/workspace/_sources/protected-area/emodnet/vocabulary.ttl"
             },
             {
               "op": "shacl-report",
@@ -255,18 +254,18 @@
             {
               "shaclFile": "https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl",
               "focusNodes": {
+                "geojson:FeatureShape": {
+                  "nodes": [
+                    "<file:///github/workspace/1>",
+                    "<file:///github/workspace/2740>",
+                    "<file:///github/workspace/2857>"
+                  ]
+                },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
                 },
                 "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
-                },
-                "geojson:FeatureShape": {
-                  "nodes": [
-                    "<file:///github/workspace/2857>",
-                    "<file:///github/workspace/2740>",
-                    "<file:///github/workspace/1>"
-                  ]
                 },
                 "geojson:GeometryShape": {
                   "nodes": []
@@ -276,7 +275,7 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:FeatureShape: <file:///github/workspace/2857>,<file:///github/workspace/2740>,<file:///github/workspace/1>\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/feature/shapes.shacl:\n - Shape geojson:FeatureShape: <file:///github/workspace/1>,<file:///github/workspace/2740>,<file:///github/workspace/2857>\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
@@ -290,16 +289,16 @@
               "focusNodes": {
                 "geojson:FeatureCollectionShape": {
                   "nodes": [
-                    "_:N1c0824a767184dfc866fc7f10390d783"
+                    "_:cb6d07906166330624x51"
                   ]
                 },
-                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
+                "geojson:FeatureShape": {
                   "nodes": []
                 },
                 "geojson:GeometryShape/sh:or/rdf:first": {
                   "nodes": []
                 },
-                "geojson:FeatureShape": {
+                "geojson:GeometryShape/sh:or/rdf:rest/rdf:first": {
                   "nodes": []
                 },
                 "geojson:GeometryShape": {
@@ -310,54 +309,54 @@
                 }
               },
               "isError": false,
-              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n - Shape geojson:FeatureCollectionShape: _:N1c0824a767184dfc866fc7f10390d783\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
+              "message": "Focus nodes for https://opengeospatial.github.io/bblocks/registereditems/geo/features/featureCollection/shapes.shacl:\n - Shape geojson:FeatureCollectionShape: _:cb6d07906166330624x51\n - Shape geojson:FeatureShape: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:first: *none*\n - Shape geojson:GeometryShape/sh:or/rdf:rest/rdf:first: *none*\n - Shape geojson:GeometryShape: *none*\n - Shape geojson:LinkShape: *none*\n"
             },
             {
               "op": "shacl-report",
-              "shaclFile": "_sources/emodnet-protected-area/rsc-mpa/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet-rsc-mpa/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/emodnet-protected-area/rsc-mpa/rules.shacl: no results"
+              "message": "Validation result for _sources/protected-area/emodnet-rsc-mpa/rules.shacl: no results"
             },
             {
-              "shaclFile": "_sources/emodnet-protected-area/rsc-mpa/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet-rsc-mpa/rules.shacl",
               "focusNodes": {
                 "pa:RSCMPAShape": {
                   "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/emodnet-protected-area/rsc-mpa/rules.shacl:\n - Shape pa:RSCMPAShape: *none*\n"
+              "message": "Focus nodes for _sources/protected-area/emodnet-rsc-mpa/rules.shacl:\n - Shape pa:RSCMPAShape: *none*\n"
             },
             {
               "op": "shacl-report",
-              "shaclFile": "_sources/emodnet-protected-area/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet/rules.shacl",
               "graph": "@prefix sh: <http://www.w3.org/ns/shacl#> .\n@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .\n\n[] a sh:ValidationReport ;\n    sh:conforms true .\n\n",
               "isError": false,
-              "message": "Validation result for _sources/emodnet-protected-area/rules.shacl: no results"
+              "message": "Validation result for _sources/protected-area/emodnet/rules.shacl: no results"
             },
             {
-              "shaclFile": "_sources/emodnet-protected-area/rules.shacl",
+              "shaclFile": "_sources/protected-area/emodnet/rules.shacl",
               "focusNodes": {
+                "pa:DesignationTypeShape": {
+                  "nodes": []
+                },
                 "pa:EcosystemShape": {
                   "nodes": []
                 },
-                "pa:DesignationTypeShape": {
+                "pa:IUCNShape": {
                   "nodes": []
                 },
                 "pa:SiteNameShape": {
                   "nodes": [
-                    "<file:///github/workspace/2857>",
+                    "<file:///github/workspace/1>",
                     "<file:///github/workspace/2740>",
-                    "<file:///github/workspace/1>"
+                    "<file:///github/workspace/2857>"
                   ]
-                },
-                "pa:IUCNShape": {
-                  "nodes": []
                 }
               },
               "isError": false,
-              "message": "Focus nodes for _sources/emodnet-protected-area/rules.shacl:\n - Shape pa:EcosystemShape: *none*\n - Shape pa:DesignationTypeShape: *none*\n - Shape pa:SiteNameShape: <file:///github/workspace/2857>,<file:///github/workspace/2740>,<file:///github/workspace/1>\n - Shape pa:IUCNShape: *none*\n"
+              "message": "Focus nodes for _sources/protected-area/emodnet/rules.shacl:\n - Shape pa:DesignationTypeShape: *none*\n - Shape pa:EcosystemShape: *none*\n - Shape pa:IUCNShape: *none*\n - Shape pa:SiteNameShape: <file:///github/workspace/1>,<file:///github/workspace/2740>,<file:///github/workspace/2857>\n"
             }
           ]
         }

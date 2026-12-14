@@ -37,7 +37,7 @@ The examples are the real reports produced by running each transform on its bloc
 ## Examples
 
 ### Report of the Norwegian transform (to-emodnet-nationally-designated-area)
-Produced by running `to-emodnet-nationally-designated-area` on the example of `protected-area.source-norway-naturvernomrade` (Tauterryggen and Møysalen, retrieved 30 Sep 2026) with the EMODnet records of `emodnet-protected-area.nationally-designated-area` as reference. It records the Møysalen error in the EEA reporting chain: natdaid, designatio and iucncatego are swapped with the neighbouring site in EMODnet.
+Produced by running `to-emodnet-nationally-designated-area` on the example of `protected-area.source-norway-naturvernomrade` (Tauterryggen and Møysalen, retrieved 30 Sep 2026) with the EMODnet records of `protected-area.emodnet-nationally-designated-area` as reference. It records the Møysalen error in the EEA reporting chain: natdaid, designatio and iucncatego are swapped with the neighbouring site in EMODnet.
 
 #### json
 ```json
@@ -386,7 +386,7 @@ x-bblocks-metadata:
   itemIdentifier: ogc.hosted.seadots.protected-area.transform-report
   register: https://ogcincubator.github.io/bblocks-seadots/build/register.json
   version: '0.1'
-  dateOfLastChange: '2026-11-04'
+  dateOfLastChange: '2026-12-10'
 
 ```
 
