@@ -1,5 +1,7 @@
 #!/bin/bash
 # View the register locally
+# Keep Git Bash on Windows from rewriting the container paths below (e.g. /register) into Windows paths
+export MSYS_NO_PATHCONV=1
 # Extra volumes (e.g. local URL mappings; see build.sh) are mounted here too, so the
 # viewer can serve them
 if [ -f '.volumes' ]; then

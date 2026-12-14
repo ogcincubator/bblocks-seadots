@@ -1,5 +1,7 @@
 #!/bin/bash
 # Process building blocks
+# Keep Git Bash on Windows from rewriting the container paths below (e.g. /workspace) into Windows paths
+export MSYS_NO_PATHCONV=1
 if [ -f '.volumes' ]; then
   VOLUMES=$(while read -r line; do
     if [[ "${line}" != /* ]]; then
@@ -9,6 +11,8 @@ if [ -f '.volumes' ]; then
     fi
   done < .volumes)
 fi
-docker run -it --pull=always --rm --workdir /workspace -v "$(pwd):/workspace" ${VOLUMES} \
+# -it only when stdin is a terminal, so permission prompts can be answered; without one
+# (agents, CI, scripted runs) pass --skip-permissions true instead
+docker run $([ -t 0 ] && echo -it ) --pull=always --rm --workdir /workspace -v "$(pwd):/workspace" ${VOLUMES} \
   ghcr.io/opengeospatial/bblocks-postprocess:${BBP_IMAGE_TAG:-latest} \
   --clean true --base-url http://localhost:9090/register/ "$@"
